@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="LoginTitle" xml:space="preserve">
+        <value>Вход</value>
+    </data>
+    <data name="LoginButtonText" xml:space="preserve">
+        <value>Вход</value>
+    </data>
+    <data name="ForgotPasswordLinkText" xml:space="preserve">
+        <value>Забравена парола?</value>
+    </data>
+    <data name="RememberMeLabelText" xml:space="preserve">
+        <value>Запомни ме</value>
+    </data>
+    <data name="PasswordText" xml:space="preserve">
+        <value>Парола</value>
+    </data>
+    <data name="EmailText" xml:space="preserve">
+        <value>Имейл адрес</value>
+    </data>
+    <data name="EmailIsRequiredErrorMessage" xml:space="preserve">
+        <value>Имейлът е задължително поле</value>
+    </data>
+    <data name="PasswordIsRequiredErrorMessage" xml:space="preserve">
+        <value>Паролата е задължително поле</value>
+    </data>
+    <data name="ForgotPasswordTitle" xml:space="preserve">
+        <value>Забравена парола</value>
+    </data>
+    <data name="SendResetRequestButtonText" xml:space="preserve">
+        <value>Изпрати заявка за промяна на парола</value>
+    </data>
+    <data name="IRememberedMyPasswordLinkText" xml:space="preserve">
+        <value>Спомних си паролата</value>
+    </data>
+    <data name="RegistrationLinkText" xml:space="preserve">
+        <value>Регистрация</value>
+    </data>
+    <data name="EmailIsInvalidErrorMessage" xml:space="preserve">
+        <value>Имейлът е в невалиден формат</value>
+    </data>
+    <data name="PasswordIsDifferentThanConfirmedErrorMessage" xml:space="preserve">
+        <value>Потвърдената парола не съвпада</value>
+    </data>
+    <data name="RegisterButtonText" xml:space="preserve">
+        <value>Регистрация</value>
+    </data>
+    <data name="RegisterTitle" xml:space="preserve">
+        <value>Регистрация</value>
+    </data>
+    <data name="ConfirmPasswordText" xml:space="preserve">
+        <value>Потвърждаване на парола</value>
+    </data>
+    <data name="LoginLinkText" xml:space="preserve">
+        <value>Вход</value>
+    </data>
+    <data name="PasswordTooShortErrorMessage" xml:space="preserve">
+        <value>Паролата трябва да е поне 6 символа</value>
+    </data>
+    <data name="PasswordRequiresNonAlphanumericErrorMessage" xml:space="preserve">
+        <value>Паролата трябва да съдържа символ</value>
+    </data>
+    <data name="PasswordRequiresLowerErrorMessage" xml:space="preserve">
+        <value>Паролата трябва да съдържа малка буква</value>
+    </data>
+    <data name="PasswordRequiresUpperErrorMessage" xml:space="preserve">
+        <value>Паролата трябва да съдържа голяма буква</value>
+    </data>
+    <data name="InvalidLoginErrorMessage" xml:space="preserve">
+        <value>Имейлът или паролата не съвпадат</value>
+    </data>
+    <data name="UserLockedOutErrorMessage" xml:space="preserve">
+        <value>Профилът Ви е временно заключен</value>
+    </data>
+    <data name="LogoutButtonText" xml:space="preserve">
+        <value>Изход</value>
+    </data>
+    <data name="LogoutModalTitle" xml:space="preserve">
+        <value>Изход от системата</value>
+    </data>
+    <data name="LogoutModalMessage" xml:space="preserve">
+        <value>Сигурни ли сте, че искате да излезете от Вашия профил?</value>
+    </data>
+    <data name="ResetPasswordButtonText" xml:space="preserve">
+        <value>Смени паролата</value>
+    </data>
+    <data name="ResetPasswordTitle" xml:space="preserve">
+        <value>Смяна на парола</value>
+    </data>
+    <data name="ForgotPasswordSuccessMessage" xml:space="preserve">
+        <value>Вашата заявка беше успешна. Моля проверете имейл адреса си за линк за промяна на парола.</value>
+    </data>
+    <data name="RegisterSuccessMessage" xml:space="preserve">
+        <value>Вашата регистрация беше успешна. Изпозвайте данните си, за да влезете в системата.</value>
+    </data>
+</root>

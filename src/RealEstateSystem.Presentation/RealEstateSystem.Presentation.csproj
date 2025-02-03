@@ -1,0 +1,70 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net8.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <UserSecretsId>aspnet-RealEstateSystem.Presentation-EA78F55B-7050-45BA-A491-E53024F007C6</UserSecretsId>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <CodeAnalysisRuleSet>../../RealEstateSystem.ruleset</CodeAnalysisRuleSet>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\RealEstateSystem.Services\RealEstateSystem.Services.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Areas\Identity\Pages\_ViewStart.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Tables\BasicTables.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Forms\BasicForms1.cshtml" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\demo\style.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\demo\_dashboard.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\demo\_footer.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\demo\_layout.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\demo\_navbar.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\demo\_sidebar.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\demo\_variables.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\components\plugin-overides\_code-mirror.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\components\_buttons.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\components\_cards.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\components\_checkbox.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\components\_forms.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\components\_menu.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\components\_select.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\components\_switch.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\components\_tables.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\components\_tabs.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\components\_textfield.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\mixins\_buttons.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\mixins\_color.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\sample-screens\_auth.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\sample-screens\_error.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\_demo.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\_fonts.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\_functions.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\_reset.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\_theme.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\_typography.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\shared\_utilities.scss" />
+      <_ContentIncludedByDefault Remove="wwwroot\scss\vertical\_vertical-wrapper.scss" />
+      <_ContentIncludedByDefault Remove="Views\Home\UIFeatures\Buttons.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Home\UIFeatures\Typography.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Home\UIFeatures\Typography1.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Home\Tables\BasicTables.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Home\Samples\403.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Home\Samples\404.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Home\Samples\500.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Home\Samples\505.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Home\Samples\BlankPage.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Home\Samples\Register.cshtml" />
+      <_ContentIncludedByDefault Remove="Views\Home\Charts\Chartjs.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.2"/>
+        <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+    </ItemGroup>
+
+</Project>

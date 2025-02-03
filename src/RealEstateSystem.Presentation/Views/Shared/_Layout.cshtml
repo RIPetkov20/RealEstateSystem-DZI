@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - RealEstateSystem.Presentation</title>
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="images/favicon.ico">
+
+    <!-- Library / Plugin Css Build -->
+    <link rel="stylesheet" href="css/core/libs.min.css">
+
+    <!-- Aos Animation Css -->
+    <link rel="stylesheet" href="vendor/aos/dist/aos.css">
+
+    <!-- Hope Ui Design System Css -->
+    <link rel="stylesheet" href="css/hope-ui.min.css?v=5.0.0">
+
+    <!-- Custom Css -->
+    <link rel="stylesheet" href="css/custom.min.css?v=5.0.0">
+
+    <!-- Customizer Css -->
+    <link rel="stylesheet" href="css/customizer.min.css?v=5.0.0">
+
+    <!-- RTL Css -->
+    <link rel="stylesheet" href="css/rtl.min.css?v=5.0.0">
+
+</head>
+<body>
+<div id="loading">
+    <div class="loader simple-loader">
+        <div class="loader-body">
+        </div>
+    </div>    </div>
+
+<aside class="sidebar sidebar-default sidebar-white sidebar-base navs-rounded-all ">
+<partial name="_SideBar"/>
+</aside>
+<main class="main-content">
+    <div class="position-relative iq-banner">
+        <partial name="_NavBar"/>
+    </div>
+        @RenderBody()
+    <partial name ="_Footer"/>
+    <partial name="_LogoutModal"/>
+</main>
+
+<!-- Library Bundle Script -->
+<script src="js/core/libs.min.js" asp-append-version="true"></script>
+
+<!-- External Library Bundle Script -->
+<script src="js/core/external.min.js" asp-append-version="true"></script>
+
+<!-- Widgetchart Script -->
+<script src="js/charts/widgetcharts.js" asp-append-version="true"></script>
+
+<!-- mapchart Script -->
+<script src="js/charts/vectore-chart.js" asp-append-version="true"></script>
+<script src="js/charts/dashboard.js" asp-append-version="true"></script>
+
+<!-- fslightbox Script -->
+<script src="js/plugins/fslightbox.js" asp-append-version="true"></script>
+
+<!-- Settings Script -->
+<script src="js/plugins/setting.js" asp-append-version="true"></script>
+
+<!-- Slider-tab Script -->
+<script src="js/plugins/slider-tabs.js" asp-append-version="true"></script>
+
+<!-- Form Wizard Script -->
+<script src="js/plugins/form-wizard.js" asp-append-version="true"></script>
+
+<!-- AOS Animation Plugin-->
+<script src="vendor/aos/dist/aos.js" asp-append-version="true"></script>
+
+<!-- App Script -->
+<script src="js/hope-ui.js" defer asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

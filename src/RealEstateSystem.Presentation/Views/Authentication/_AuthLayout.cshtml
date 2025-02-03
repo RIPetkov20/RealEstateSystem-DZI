@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - RealEstateSystem.Presentation</title>
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="images/favicon.ico">
+
+    <!-- Library / Plugin Css Build -->
+    <link rel="stylesheet" href="css/core/libs.min.css">
+    
+    <!-- Hope Ui Design System Css -->
+    <link rel="stylesheet" href="css/hope-ui.min.css?v=5.0.0">
+
+    <!-- Custom Css -->
+    <link rel="stylesheet" href="css/custom.min.css?v=5.0.0">
+
+    <!-- Customizer Css -->
+    <link rel="stylesheet" href="css/customizer.min.css?v=5.0.0">
+
+    <!-- RTL Css -->
+    <link rel="stylesheet" href="css/rtl.min.css?v=5.0.0">
+</head>
+<body>
+<div class="body-wrapper">
+    @RenderBody()
+</div>
+
+<!-- Library Bundle Script -->
+<script src="js/core/libs.min.js"></script>
+
+<!-- External Library Bundle Script -->
+<script src="js/core/external.min.js"></script>
+
+<!-- Widgetchart Script -->
+<script src="js/charts/widgetcharts.js"></script>
+
+<!-- mapchart Script -->
+<script src="js/charts/vectore-chart.js"></script>
+<script src="js/charts/dashboard.js" ></script>
+
+<!-- fslightbox Script -->
+<script src="js/plugins/fslightbox.js"></script>
+
+<!-- Settings Script -->
+<script src="js/plugins/setting.js"></script>
+
+<!-- Slider-tab Script -->
+<script src="js/plugins/slider-tabs.js"></script>
+
+<!-- Form Wizard Script -->
+<script src="js/plugins/form-wizard.js"></script>
+
+<!-- AOS Animation Plugin-->
+
+<!-- App Script -->
+<script src="js/hope-ui.js" defer></script>
+<partial name="_ValidationScriptsPartial"/>
+
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
