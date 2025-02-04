@@ -11,7 +11,7 @@ using RealEstateSystem.Data;
 
 namespace RealEstateSystem.Data.Migrations
 {
-    [DbContext(typeof(EntityContext))]
+    [DbContext(typeof(RealEstateDbContext))]
     [Migration("20250108033134_EditApplicationUserTable")]
     partial class EditApplicationUserTable
     {

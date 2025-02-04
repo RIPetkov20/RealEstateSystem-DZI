@@ -4,12 +4,13 @@ using Microsoft.EntityFrameworkCore;
 
 namespace RealEstateSystem.Data;
 
-public class EntityContext : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>
+public class RealEstateDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>
 {
-    public EntityContext(DbContextOptions<EntityContext> options)
+    public RealEstateDbContext(DbContextOptions<RealEstateDbContext> options)
         : base(options)
     {
     }
 
     public DbSet<ApplicationUser> ApplicationUsers { get; set; }
+    public DbSet<Property> Properties { get; set; }
 }

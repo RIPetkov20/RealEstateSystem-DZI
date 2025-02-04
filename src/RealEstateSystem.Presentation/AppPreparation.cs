@@ -14,7 +14,7 @@ public static class AppPreparation
         try
         {
             using var scope = app.ApplicationServices.CreateScope();
-            var dbContext = scope.ServiceProvider.GetRequiredService<EntityContext>();
+            var dbContext = scope.ServiceProvider.GetRequiredService<RealEstateDbContext>();
 
             await dbContext.Database.MigrateAsync();
         }

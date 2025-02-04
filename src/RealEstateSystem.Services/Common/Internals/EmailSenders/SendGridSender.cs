@@ -9,7 +9,8 @@ using RealEstateSystem.Services.Common.Options;
 using SendGrid;
 using SendGrid.Helpers.Mail;
 
-namespace RealEstateSystem.Services.Common.Internals;
+namespace RealEstateSystem.Services.Common.Internals.EmailSenders;
+
 internal class SendGridSender : IEmailSender
 {
     private readonly IOptions<EmailSendGridOptions> optionsAccessor;

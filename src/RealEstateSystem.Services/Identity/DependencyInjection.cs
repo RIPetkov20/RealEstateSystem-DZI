@@ -16,7 +16,7 @@ internal static class DependencyInjection
                 options.SignIn.RequireConfirmedEmail = false;
                 options.Password.RequiredLength = 6;
             })
-            .AddEntityFrameworkStores<EntityContext>()
+            .AddEntityFrameworkStores<RealEstateDbContext>()
             .AddDefaultTokenProviders();
 
         return services;

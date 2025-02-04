@@ -166,17 +166,17 @@ public class AuthenticationController : Controller
                 var resetPasswordUrl = this.HttpContext
                     .GetAbsoluteRoute($"/reset-password?email={user.Email}&token={resetPasswordEncodedToken}");
 
-                var result = await this.emailService.SendEmailAsync(
+                /*var result = await this.emailService.SendEmailAsync(
                     new EmailModel
                     {
                         Email = user.Email!,
                         Subject = T.ResetPasswordTitle,
                         Message = $"{Emails.ResetPassword}" + resetPasswordUrl,
                     },
-                    EmailSenderStrategies.NoOps);
-                /*var result = await this.emailService.SendResetPasswordEmailAsync(
+                    EmailSenderStrategies.SendGrid);*/
+                var result = await this.emailService.SendResetPasswordEmailAsync(
                     user.Email!,
-                    resetPasswordUrl);*/
+                    resetPasswordUrl);
 
                 this.logger.LogInformation("Reset password email send result {Result}", result);
             }

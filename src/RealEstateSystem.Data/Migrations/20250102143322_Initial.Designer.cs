@@ -11,7 +11,7 @@ using RealEstateSystem.Data;
 
 namespace RealEstateSystem.Data.Migrations
 {
-    [DbContext(typeof(EntityContext))]
+    [DbContext(typeof(RealEstateDbContext))]
     [Migration("20250102143322_Initial")]
     partial class Initial
     {

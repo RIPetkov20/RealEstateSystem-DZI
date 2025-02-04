@@ -10,7 +10,7 @@ using RealEstateSystem.Data;
 
 namespace RealEstateSystem.Data.Migrations
 {
-    [DbContext(typeof(EntityContext))]
+    [DbContext(typeof(RealEstateDbContext))]
     partial class EntityContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)

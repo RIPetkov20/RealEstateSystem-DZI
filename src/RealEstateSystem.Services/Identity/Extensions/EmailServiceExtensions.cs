@@ -20,6 +20,6 @@ public static class EmailServiceExtensions
                 Subject = RealEstateSystem.Common.T.ResetPasswordTitle,
                 Message = string.Format($"{RealEstateSystem.Common.Emails.ResetPassword} ", token),
             },
-            EmailSenderStrategies.NoOps);
+            EmailSenderStrategies.SendGrid);
     }
 }

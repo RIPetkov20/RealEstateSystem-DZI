@@ -19,7 +19,6 @@ public static class DependencyInjection
         services.AddKeyedScoped<IEmailSender, SendGridSender>(EmailSenderStrategies.SendGrid);
 
         services.AddScoped<IEmailService, EmailService>();
-        services.AddKeyedScoped<IEmailSender, NoOpsSender>(EmailSenderStrategies.NoOps);
 
         return services;
     }
