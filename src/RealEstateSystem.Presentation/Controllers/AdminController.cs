@@ -1,4 +1,4 @@
-using System.Threading.Tasks;
+/*using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using RealEstateSystem.Presentation.Models;
 using RealEstateSystem.Services.Property.Contract;
@@ -62,4 +62,4 @@ public class AdminController : Controller
         await this.propertyService.DeletePropertyAsync(id);
         return RedirectToAction("Dashboard");
     }
-}
+}*/

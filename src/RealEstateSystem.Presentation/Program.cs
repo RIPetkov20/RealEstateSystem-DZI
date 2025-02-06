@@ -6,6 +6,7 @@ using Microsoft.Extensions.Hosting;
 using RealEstateSystem.Data;
 using RealEstateSystem.Presentation;
 using RealEstateSystem.Services;
+using RealEstateSystem.Services.Mapping;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -23,6 +24,8 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddData(builder.Configuration);
 builder.Services.AddServices(builder.Configuration);
+
+builder.Services.AddAutoMapper(typeof(MappingProfile));
 
 builder.Services.AddMvc();
 
