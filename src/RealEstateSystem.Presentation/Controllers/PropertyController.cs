@@ -34,10 +34,16 @@ public class PropertyController : Controller
     }
 
     [HttpPost("/create")]
-    public async Task<IActionResult> Create(PropertyViewModel viewModel)
+    public IActionResult Create(PropertyViewModel viewModel)
     {
         if (this.ModelState.IsValid)
         {
+            var property = await this.userManager.FindByEmailAsync(model.Email!);
+            if (name == null || !(await this.userManager.CheckPasswordAsync(user, model.Password!)))
+            {
+                this.ModelState.AddModelError(string.Empty, Common.T.InvalidLoginErrorMessage);
+                return this.View(model);
+            }
             var dto = this.mapper.Map<PropertyDTO>(viewModel);
             this.propertyService.AddProperty(dto);
             return this.RedirectToAction("Index");
@@ -55,7 +61,7 @@ public class PropertyController : Controller
     }
 
     [HttpPost("/edit")]
-    public async Task<IActionResult> Edit(PropertyViewModel viewModel)
+    public IActionResult Edit(PropertyViewModel viewModel)
     {
         if (this.ModelState.IsValid)
         {
@@ -76,7 +82,7 @@ public class PropertyController : Controller
     }
 
     [HttpPost("/delete")]
-    public async Task<IActionResult> ConfirmDelete(int id)
+    public IActionResult ConfirmDelete(int id)
     {
         this.propertyService.DeleteProperty(id);
         return this.RedirectToAction("Index");

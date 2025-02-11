@@ -8,8 +8,11 @@ using RealEstateSystem.Presentation;
 using RealEstateSystem.Presentation.Mapping;
 using RealEstateSystem.Services;
 using RealEstateSystem.Services.Mapping;
+//using RealEstateSystem.Services.Mapping;
 using RealEstateSystem.Services.Property.Contract;
 using RealEstateSystem.Services.Property.Internal;
+
+//using RealEstateSystem.Services.Property.Internal;
 
 var builder = WebApplication.CreateBuilder(args);
 
