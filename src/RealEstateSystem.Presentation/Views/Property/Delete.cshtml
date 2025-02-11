@@ -1,0 +1,32 @@
+@model RealEstateSystem.Presentation.Models.PropertyViewModel
+
+<h2>Delete Property</h2>
+
+<div class="alert alert-danger">
+    <p>Are you sure you want to delete the following property?</p>
+</div>
+
+<table class="table">
+    <tr>
+        <th>Name:</th>
+        <td>@Model.Name</td>
+    </tr>
+    <tr>
+        <th>Address:</th>
+        <td>@Model.Address</td>
+    </tr>
+    <tr>
+        <th>Owner:</th>
+        <td>@Model.Owner</td>
+    </tr>
+    <tr>
+        <th>Rent:</th>
+        <td>@Model.RentAmount</td>
+    </tr>
+</table>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

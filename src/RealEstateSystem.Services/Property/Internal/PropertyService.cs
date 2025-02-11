@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using AutoMapper;
 using Microsoft.EntityFrameworkCore;
@@ -19,22 +20,39 @@ public class PropertyService : IPropertyService
         this.mapper = mapper;
     }
 
-    public async Task<IEnumerable<PropertyDto>> GetAllPropertiesAsync()
+    public IEnumerable<PropertyDTO> GetAllProperties()
     {
-        var properties = await this.context.Properties.ToListAsync();
-        return this.mapper.Map<IEnumerable<PropertyDto>>(properties);
+        var properties = this.context.Properties.ToList();
+        return this.mapper.Map<IEnumerable<PropertyDTO>>(properties);
     }
 
-    public async Task<PropertyDto> GetPropertyByIdAsync(int id)
+    public PropertyDTO GetPropertyById(int id)
     {
-        var property = await this.context.Properties.FindAsync(id);
-        return this.mapper.Map<PropertyDto>(property);
+        var property = this.context.Properties.Find(id);
+        return this.mapper.Map<PropertyDTO>(property);
     }
 
-    public async Task AddPropertyAsync(PropertyDto propertyDto)
+    public void AddProperty(PropertyDTO propertyDTO)
     {
-        var property = this.mapper.Map<Data.Property>(propertyDto);
+        var property = this.mapper.Map<Data.Property>(propertyDTO);
         this.context.Properties.Add(property);
-        await this.context.SaveChangesAsync();
+        this.context.SaveChanges();
+    }
+
+    public void UpdateProperty(PropertyDTO propertyDTO)
+    {
+        var property = this.mapper.Map<Data.Property>(propertyDTO);
+        this.context.Properties.Update(property);
+        this.context.SaveChanges();
+    }
+
+    public void DeleteProperty(int id)
+    {
+        var property = this.context.Properties.Find(id);
+        if (property != null)
+        {
+            this.context.Properties.Remove(property);
+            this.context.SaveChanges();
+        }
     }
 }

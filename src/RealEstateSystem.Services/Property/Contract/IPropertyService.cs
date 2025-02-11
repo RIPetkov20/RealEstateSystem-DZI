@@ -6,7 +6,9 @@ namespace RealEstateSystem.Services.Property.Contract;
 
 public interface IPropertyService
 {
-    Task<IEnumerable<PropertyDto>> GetAllPropertiesAsync();
-    Task<PropertyDto> GetPropertyByIdAsync(int id);
-    Task AddPropertyAsync(PropertyDto propertyDto);
+    IEnumerable<PropertyDTO> GetAllProperties();
+    PropertyDTO GetPropertyById(int id);
+    void AddProperty(PropertyDTO property);
+    void UpdateProperty(PropertyDTO property);
+    void DeleteProperty(int id);
 }

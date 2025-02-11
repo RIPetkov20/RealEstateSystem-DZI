@@ -5,8 +5,11 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using RealEstateSystem.Data;
 using RealEstateSystem.Presentation;
+using RealEstateSystem.Presentation.Mapping;
 using RealEstateSystem.Services;
 using RealEstateSystem.Services.Mapping;
+using RealEstateSystem.Services.Property.Contract;
+using RealEstateSystem.Services.Property.Internal;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,12 +23,15 @@ builder.Services
             options.LogoutPath = "/logout";
         });
 
+builder.Services.AddControllersWithViews();
+
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddData(builder.Configuration);
 builder.Services.AddServices(builder.Configuration);
+builder.Services.AddScoped<IPropertyService, PropertyService>();
 
-builder.Services.AddAutoMapper(typeof(MappingProfile));
+builder.Services.AddAutoMapper(typeof(MappingProfile), typeof(DTOToViewModelMappingProfile));
 
 builder.Services.AddMvc();
 
