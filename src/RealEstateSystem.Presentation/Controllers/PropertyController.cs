@@ -9,82 +9,129 @@ using RealEstateSystem.Services.Property.Contract;
 namespace RealEstateSystem.Presentation.Controllers;
 
 public class PropertyController : Controller
-{
-    private readonly IPropertyService propertyService;
-    private readonly IMapper mapper;
-
-    public PropertyController(IPropertyService propertyService, IMapper mapper)
     {
-        this.propertyService = propertyService;
-        this.mapper = mapper;
-    }
+        private readonly IPropertyService propertyService;
 
-    [HttpGet("/index")]
-    public IActionResult Index()
-    {
-        var properties = this.propertyService.GetAllProperties();
-        var viewModels = this.mapper.Map<IEnumerable<PropertyViewModel>>(properties);
-        return this.View(viewModels);
-    }
-
-    [HttpGet("/create")]
-    public IActionResult Create()
-    {
-        return this.View();
-    }
-
-    [HttpPost("/create")]
-    public IActionResult Create(PropertyViewModel viewModel)
-    {
-        if (this.ModelState.IsValid)
+        public PropertyController(IPropertyService propertyService)
         {
-            var property = await this.userManager.FindByEmailAsync(model.Email!);
-            if (name == null || !(await this.userManager.CheckPasswordAsync(user, model.Password!)))
+            this.propertyService = propertyService;
+        }
+
+        [HttpGet("/index")]
+        public async Task<IActionResult> Index()
+        {
+            var properties = await this.propertyService.GetAllPropertiesAsync();
+            var viewModels = new List<PropertyViewModel>();
+
+            foreach (var property in properties)
             {
-                this.ModelState.AddModelError(string.Empty, Common.T.InvalidLoginErrorMessage);
-                return this.View(model);
+                viewModels.Add(new PropertyViewModel
+                {
+                    Id = property.Id,
+                    Name = property.Name,
+                    Address = property.Address,
+                    Owner = property.Owner,
+                    RentAmount = property.RentAmount,
+                });
             }
-            var dto = this.mapper.Map<PropertyDTO>(viewModel);
-            this.propertyService.AddProperty(dto);
-            return this.RedirectToAction("Index");
+
+            return this.View(viewModels);
         }
 
-        return this.View(viewModel);
-    }
-
-    [HttpGet("/edit")]
-    public IActionResult Edit(int id)
-    {
-        var dto = this.propertyService.GetPropertyById(id);
-        var viewModel = this.mapper.Map<PropertyViewModel>(dto);
-        return this.View(viewModel);
-    }
-
-    [HttpPost("/edit")]
-    public IActionResult Edit(PropertyViewModel viewModel)
-    {
-        if (this.ModelState.IsValid)
+        [HttpGet("/create")]
+        public IActionResult Create()
         {
-            var dto = this.mapper.Map<PropertyDTO>(viewModel);
-            this.propertyService.UpdateProperty(dto);
+            return this.View();
+        }
+
+        [HttpPost("/create")]
+        public async Task<IActionResult> Create(PropertyViewModel viewModel)
+        {
+            if (!this.ModelState.IsValid)
+            {
+                return this.View(viewModel);
+            }
+
+            var dto = new PropertyDTO
+            {
+                Id = viewModel.Id,
+                Name = viewModel.Name,
+                Address = viewModel.Address,
+                Owner = viewModel.Owner,
+                RentAmount = viewModel.RentAmount,
+            };
+
+            await this.propertyService.AddPropertyAsync(dto);
             return this.RedirectToAction("Index");
         }
 
-        return this.View(viewModel);
-    }
+        [HttpGet("/edit")]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var dto = await this.propertyService.GetPropertyByIdAsync(id);
+            if (dto == null)
+            {
+                return this.NotFound();
+            }
 
-    [HttpGet("/delete")]
-    public IActionResult Delete(int id)
-    {
-        var dto = this.propertyService.GetPropertyById(id);
-        var viewModel = this.mapper.Map<PropertyViewModel>(dto);
-        return this.View(viewModel);
-    }
+            var viewModel = new PropertyViewModel
+                {
+                    Id = dto.Id,
+                    Name = dto.Name,
+                    Address = dto.Address,
+                    Owner = dto.Owner,
+                    RentAmount = dto.RentAmount,
+                };
 
-    [HttpPost("/delete")]
-    public IActionResult ConfirmDelete(int id)
-    {
-        this.propertyService.DeleteProperty(id);
-        return this.RedirectToAction("Index");
+            return this.View(viewModel);
+        }
+
+        [HttpPost("/edit")]
+        public async Task<IActionResult> Edit(PropertyViewModel viewModel)
+        {
+            if (!this.ModelState.IsValid)
+            {
+                return this.View(viewModel);
+            }
+
+            var dto = new PropertyDTO
+            {
+                Id = viewModel.Id,
+                Name = viewModel.Name,
+                Address = viewModel.Address,
+                Owner = viewModel.Owner,
+                RentAmount = viewModel.RentAmount,
+            };
+
+            await this.propertyService.UpdatePropertyAsync(dto);
+            return this.RedirectToAction("Index");
+        }
+
+        [HttpGet("/delete")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var dto = await this.propertyService.GetPropertyByIdAsync(id);
+            if (dto == null)
+            {
+                return this.NotFound();
+            }
+
+            var viewModel = new PropertyViewModel
+                {
+                    Id = dto.Id,
+                    Name = dto.Name,
+                    Address = dto.Address,
+                    Owner = dto.Owner,
+                    RentAmount = dto.RentAmount,
+                };
+
+            return this.View(viewModel);
+        }
+
+        [HttpPost("/delete")]
+        public async Task<IActionResult> ConfirmDelete(int id)
+        {
+            await this.propertyService.DeletePropertyAsync(id);
+            return this.RedirectToAction("Index");
+        }
     }
-}

@@ -10,49 +10,83 @@ using RealEstateSystem.Services.Property.Contract;
 namespace RealEstateSystem.Services.Property.Internal;
 
 public class PropertyService : IPropertyService
-{
-    private readonly RealEstateDbContext context;
-    private readonly IMapper mapper;
-
-    public PropertyService(RealEstateDbContext context, IMapper mapper)
     {
-        this.context = context;
-        this.mapper = mapper;
-    }
+        private readonly RealEstateDbContext context;
 
-    public IEnumerable<PropertyDTO> GetAllProperties()
-    {
-        var properties = this.context.Properties.ToList();
-        return this.mapper.Map<IEnumerable<PropertyDTO>>(properties);
-    }
-
-    public PropertyDTO GetPropertyById(int id)
-    {
-        var property = this.context.Properties.Find(id);
-        return this.mapper.Map<PropertyDTO>(property);
-    }
-
-    public void AddProperty(PropertyDTO propertyDTO)
-    {
-        var property = this.mapper.Map<Data.Property>(propertyDTO);
-        this.context.Properties.Add(property);
-        this.context.SaveChanges();
-    }
-
-    public void UpdateProperty(PropertyDTO propertyDTO)
-    {
-        var property = this.mapper.Map<Data.Property>(propertyDTO);
-        this.context.Properties.Update(property);
-        this.context.SaveChanges();
-    }
-
-    public void DeleteProperty(int id)
-    {
-        var property = this.context.Properties.Find(id);
-        if (property != null)
+        public PropertyService(RealEstateDbContext context)
         {
-            this.context.Properties.Remove(property);
-            this.context.SaveChanges();
+            this.context = context;
+        }
+
+        public async Task<IEnumerable<PropertyDTO>> GetAllPropertiesAsync()
+        {
+            var properties = await this.context.Properties.ToListAsync();
+            return properties.Select(p => new PropertyDTO
+            {
+                Id = p.Id,
+                Name = p.Name,
+                Address = p.Address,
+                Owner = p.Owner,
+                RentAmount = p.RentAmount,
+            });
+        }
+
+        public async Task<PropertyDTO?> GetPropertyByIdAsync(int id)
+        {
+            var property = await this.context.Properties.FindAsync(id);
+            if (property == null)
+            {
+                return null;
+            }
+
+            return new PropertyDTO
+            {
+                Id = property.Id,
+                Name = property.Name,
+                Address = property.Address,
+                Owner = property.Owner,
+                RentAmount = property.RentAmount,
+            };
+        }
+
+        public async Task AddPropertyAsync(PropertyDTO propertyDTO)
+        {
+            var property = new Data.Property
+            {
+                Name = propertyDTO.Name,
+                Address = propertyDTO.Address,
+                Owner = propertyDTO.Owner,
+                RentAmount = propertyDTO.RentAmount,
+            };
+
+            await this.context.Properties.AddAsync(property);
+            await this.context.SaveChangesAsync();
+        }
+
+        public async Task UpdatePropertyAsync(PropertyDTO propertyDTO)
+        {
+            var property = await this.context.Properties.FindAsync(propertyDTO.Id);
+            if (property == null)
+            {
+                return;
+            }
+
+            property.Name = propertyDTO.Name;
+            property.Address = propertyDTO.Address;
+            property.Owner = propertyDTO.Owner;
+            property.RentAmount = propertyDTO.RentAmount;
+
+            this.context.Properties.Update(property);
+            await this.context.SaveChangesAsync();
+        }
+
+        public async Task DeletePropertyAsync(int id)
+        {
+            var property = await this.context.Properties.FindAsync(id);
+            if (property != null)
+            {
+                this.context.Properties.Remove(property);
+                await this.context.SaveChangesAsync();
+            }
         }
     }
-}
