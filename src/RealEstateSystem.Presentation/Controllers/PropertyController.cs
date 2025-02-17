@@ -1,13 +1,16 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using AutoMapper;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RealEstateSystem.Presentation.Models;
-using RealEstateSystem.Services.DTOs;
 using RealEstateSystem.Services.Property.Contract;
+using RealEstateSystem.Services.Property.Models;
 
 namespace RealEstateSystem.Presentation.Controllers;
 
+[Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
 public class PropertyController : Controller
     {
         private readonly IPropertyService propertyService;
@@ -52,7 +55,7 @@ public class PropertyController : Controller
                 return this.View(viewModel);
             }
 
-            var dto = new PropertyDTO
+            var model = new Property
             {
                 Id = viewModel.Id,
                 Name = viewModel.Name,
@@ -61,7 +64,7 @@ public class PropertyController : Controller
                 RentAmount = viewModel.RentAmount,
             };
 
-            await this.propertyService.AddPropertyAsync(dto);
+            await this.propertyService.AddPropertyAsync(model);
             return this.RedirectToAction("Index");
         }
 
@@ -94,7 +97,7 @@ public class PropertyController : Controller
                 return this.View(viewModel);
             }
 
-            var dto = new PropertyDTO
+            var model = new Property
             {
                 Id = viewModel.Id,
                 Name = viewModel.Name,
@@ -103,7 +106,7 @@ public class PropertyController : Controller
                 RentAmount = viewModel.RentAmount,
             };
 
-            await this.propertyService.UpdatePropertyAsync(dto);
+            await this.propertyService.UpdatePropertyAsync(model);
             return this.RedirectToAction("Index");
         }
 

@@ -337,5 +337,14 @@ namespace RealEstateSystem.Common {
                 return ResourceManager.GetString("UserLockedOutErrorMessage", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Потребителско име.
+        /// </summary>
+        public static string UserNameText {
+            get {
+                return ResourceManager.GetString("UserNameText", resourceCulture);
+            }
+        }
     }
 }

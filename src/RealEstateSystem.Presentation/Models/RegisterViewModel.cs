@@ -4,6 +4,8 @@ namespace RealEstateSystem.Presentation.Models;
 
 public class RegisterViewModel
 {
+    public string? UserName { get; set; }
+
     [Required(
         ErrorMessageResourceType = typeof(Common.T),
         ErrorMessageResourceName = "EmailIsRequiredErrorMessage")]

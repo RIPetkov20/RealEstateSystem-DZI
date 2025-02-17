@@ -1,14 +1,13 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using RealEstateSystem.Services.DTOs;
 
 namespace RealEstateSystem.Services.Property.Contract;
 
 public interface IPropertyService
 {
-    Task<IEnumerable<PropertyDTO>> GetAllPropertiesAsync();
-    Task<PropertyDTO?> GetPropertyByIdAsync(int id);
-    Task AddPropertyAsync(PropertyDTO propertyDTO);
-    Task UpdatePropertyAsync(PropertyDTO propertyDTO);
+    Task<IEnumerable<Models.Property>> GetAllPropertiesAsync();
+    Task<Models.Property?> GetPropertyByIdAsync(int id);
+    Task AddPropertyAsync(Models.Property propertyDTO);
+    Task UpdatePropertyAsync(Models.Property propertyDTO);
     Task DeletePropertyAsync(int id);
 }

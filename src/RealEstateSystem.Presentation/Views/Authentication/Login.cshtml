@@ -4,169 +4,68 @@
   Layout = "_AuthLayout";
   var globalError = this.ViewContext.ModelState.GetFirstGlobalErrors();
 }
-<head>
-<style>
 
-  .btn:hover {
-    background-color: #0056b3; /* Changes color on hover */
-  }
-</style>
-</head>
 <!--<body class=" " data-bs-spy="scroll" data-bs-target="#elements-section" data-bs-offset="0" tabindex="0">-->
+<body class="d-flex align-items-center justify-content-center">
 <div class="wrapper">
   <section class="login-content">
-    <div class="row m-0 align-items-center bg-white vh-100">
-      <div class="col-md-6">
-        <div class="row justify-content-center">
-          <div class="col-md-10">
-            <div class="card card-transparent shadow-none d-flex justify-content-center mb-0 auth-card">
-              <div class="card-body z-3 px-md-0 px-lg-4">
-                <a href="dashboard/index.html" class="navbar-brand d-flex align-items-center mb-3">
-
-                  <!--Logo start-->
-                  <div class="logo-main">
-                    <div class="logo-normal">
-                      <svg class="text-primary icon-30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="-0.757324" y="19.2427" width="28" height="4" rx="2" transform="rotate(-45 -0.757324 19.2427)" fill="currentColor"/>
-                        <rect x="7.72803" y="27.728" width="28" height="4" rx="2" transform="rotate(-45 7.72803 27.728)" fill="currentColor"/>
-                        <rect x="10.5366" y="16.3945" width="16" height="4" rx="2" transform="rotate(45 10.5366 16.3945)" fill="currentColor"/>
-                        <rect x="10.5562" y="-0.556152" width="28" height="4" rx="2" transform="rotate(45 10.5562 -0.556152)" fill="currentColor"/>
-                      </svg>
-                    </div>
-                    <div class="logo-mini">
-                      <svg class="text-primary icon-30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="-0.757324" y="19.2427" width="28" height="4" rx="2" transform="rotate(-45 -0.757324 19.2427)" fill="currentColor"/>
-                        <rect x="7.72803" y="27.728" width="28" height="4" rx="2" transform="rotate(-45 7.72803 27.728)" fill="currentColor"/>
-                        <rect x="10.5366" y="16.3945" width="16" height="4" rx="2" transform="rotate(45 10.5366 16.3945)" fill="currentColor"/>
-                        <rect x="10.5562" y="-0.556152" width="28" height="4" rx="2" transform="rotate(45 10.5562 -0.556152)" fill="currentColor"/>
-                      </svg>
-                    </div>
-                  </div>
-                  <!--logo End-->
-
-                  @*<h4 class="logo-title ms-3">Hope UI</h4>*@
-                </a>
-                <h2 class="mb-2 text-center">@T.LoginTitle</h2>
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-12">
+          <div class="card auth-card">
+            <div class="card-body">
+              <h2 class="mb-2 text-center">@T.LoginTitle</h2>
                 
-                @if (TempData.ContainsKey("MessageText"))
-                {
-                  <span class="d-block text-small alert alert-@TempData["MessageVariant"]">
-                    @TempData["MessageText"]
-                  </span>
-                }
+              @if (TempData.ContainsKey("MessageText"))
+              {
+                <span class="d-block text-small alert alert-@TempData["MessageVariant"]">
+                  @TempData["MessageText"]
+                </span>
+              }
 
-                @if (!string.IsNullOrWhiteSpace(globalError))
-                {
-                  <span class="d-block text-small alert alert-danger">
-                    @globalError
-                  </span>
-                }
+              @if (!string.IsNullOrWhiteSpace(globalError))
+              {
+                <span class="d-block text-small alert alert-danger">
+                  @globalError
+                </span>
+              }
 
-                <form class="user" asp-action="Login" method="post">
-                  <div class="row">
-                    <div class="col-lg-12">
-                      <div class="form-group">
-                        <label for="email" class="form-label">@T.EmailText</label>
-                        <input asp-for="Email" class="form-control" id="email" aria-describedby="email" placeholder=" ">
-                        <span class="text-danger text-small" asp-validation-for="Email"></span>
-                      </div>
-                    </div>
-                    <div class="col-lg-12">
-                      <div class="form-group">
-                        <label for="password" class="form-label">@T.PasswordText</label>
-                        <input type="password" asp-for="Password" class="form-control" id="password" aria-describedby="password" placeholder=" ">
-                        <span class="text-danger text-small" asp-validation-for="Password"></span>
-                        </div>
-                    </div>
-                    <div class="col-lg-12 d-flex justify-content-between">
-                      <div class="form-check mb-3">
-                        <input type="checkbox" asp-for="RememberMe" class="form-check-input" id="customCheck1">
-                        <label class="form-check-label" for="customCheck1">@T.RememberMeLabelText</label>
-                      </div>
-                      <a href="@Url.Action("ForgotPassword")">@T.ForgotPasswordLinkText</a>
+              <form class="user" asp-action="Login" method="post">
+                <div class="row">
+                  <div class="col-lg-12">
+                    <div class="form-group">
+                      <label for="email" class="form-label">@T.EmailText</label>
+                      <input asp-for="Email" class="form-control" id="email" aria-describedby="email" placeholder=" ">
+                      <span class="text-danger text-small" asp-validation-for="Email"></span>
                     </div>
                   </div>
-                  <div class="d-flex justify-content-center">
-                    <button type="submit" class="btn btn-primary">@T.LoginButtonText</button>
+                  <div class="col-lg-12">
+                    <div class="form-group">
+                      <label for="password" class="form-label">@T.PasswordText</label>
+                      <input type="password" asp-for="Password" class="form-control" id="password" aria-describedby="password" placeholder=" ">
+                      <span class="text-danger text-small" asp-validation-for="Password"></span>
+                    </div>
                   </div>
-                  <p class="mt-3 text-center">
-                    Нямате акаунт? <a href="@Url.Action("Register")" class="text-underline">@T.RegistrationLinkText</a>
-                  </p>
-                </form>
-              </div>
+                  <div class="col-lg-12 d-flex justify-content-between">
+                    <div class="form-check mb-3">
+                      <input type="checkbox" asp-for="RememberMe" class="form-check-input" id="customCheck1">
+                      <label class="form-check-label" for="customCheck1">@T.RememberMeLabelText</label>
+                    </div>
+                    <a href="@Url.Action("ForgotPassword")">@T.ForgotPasswordLinkText</a>
+                  </div>
+                </div>
+                <div class="d-flex justify-content-center">
+                  <button type="submit" class="btn btn-primary">@T.LoginButtonText</button>
+                </div>
+                <p class="mt-3 text-center">
+                  Нямате акаунт? <a href="@Url.Action("Register")" class="text-underline">@T.RegistrationLinkText</a>
+                </p>
+              </form>
             </div>
           </div>
         </div>
-        <div class="sign-bg">
-          <svg width="280" height="230" viewBox="0 0 431 398" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <g opacity="0.05">
-              <rect x="-157.085" y="193.773" width="543" height="77.5714" rx="38.7857" transform="rotate(-45 -157.085 193.773)" fill="#3B8AFF"/>
-              <rect x="7.46875" y="358.327" width="543" height="77.5714" rx="38.7857" transform="rotate(-45 7.46875 358.327)" fill="#3B8AFF"/>
-              <rect x="61.9355" y="138.545" width="310.286" height="77.5714" rx="38.7857" transform="rotate(45 61.9355 138.545)" fill="#3B8AFF"/>
-              <rect x="62.3154" y="-190.173" width="543" height="77.5714" rx="38.7857" transform="rotate(45 62.3154 -190.173)" fill="#3B8AFF"/>
-            </g>
-          </svg>
-        </div>
-      </div>
-      <div class="col-md-6 d-md-block d-none bg-primary p-0 mt-n1 vh-100 overflow-hidden">
-        <img src="images/auth/01.png" class="img-fluid gradient-main animated-scaleX" alt="images">
       </div>
     </div>
   </section>
 </div>
-
-<!--</body>-->
-@*<div class="text-center">
-  <h1 class="h4 text-gray-900 mb-4">@T.LoginTitle</h1>
-</div>
-
-<form class="user" asp-action="Login" method="post">
-  <div class="">
-    <div class="">
-      <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-12">
-        <div class="mdc-text-field mdc-text-field--outlined w-100">
-          <input asp-for="Email"
-                 class="mdc-text-field__input">
-          <label asp-for="Email" class="mdc-floating-label">@T.EmailText</label>
-        </div>
-      </div>
-      <span class="text-danger my-2" asp-validation-for="Email"></span>
-      <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-12">
-        <div class="mdc-text-field w-100">
-          <input type="password"
-                 asp-for="Password"
-                 class="mdc-text-field__input">
-          <label asp-for="Password" class="mdc-floating-label">@T.PasswordText</label>
-        </div>
-        <span class="text-danger my-2" asp-validation-for="Password"></span>
-      </div>
-      <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-6-desktop">
-        <div class="mdc-form-field">
-          <div class="mdc-checkbox">
-            <input type="checkbox"
-                   class="mdc-checkbox__native-control"
-                   asp-for="RememberMe"/>
-            <div class="mdc-checkbox__background">
-              <svg class="mdc-checkbox__checkmark"
-                   viewBox="0 0 24 24">
-                <path class="mdc-checkbox__checkmark-path"
-                      fill="none"
-                      d="M1.73,12.91 8.1,19.28 22.79,4.59"/>
-              </svg>
-              <div class="mdc-checkbox__mixedmark"></div>
-            </div>
-          </div>
-          <label for="checkbox-1">@T.RememberMeLabelText</label>
-        </div>
-      </div>
-      <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-6-desktop d-flex align-items-center justify-content-end">
-        <a href="@Url.Action("ForgotPassword")">@T.ForgotPasswordLinkText</a>
-      </div>
-      <div class="mdc-layout-grid__cell stretch-card mdc-layout-grid__cell--span-12">
-        <button type="submit" class="mdc-button mdc-button--raised w-100">
-          @T.LoginButtonText
-        </button>
-      </div>
-    </div>
-  </div>
-</form>*@
+</body>

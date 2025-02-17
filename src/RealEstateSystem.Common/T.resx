@@ -111,4 +111,7 @@
     <data name="RegisterSuccessMessage" xml:space="preserve">
         <value>Вашата регистрация беше успешна. Изпозвайте данните си, за да влезете в системата.</value>
     </data>
+    <data name="UserNameText" xml:space="preserve">
+        <value>Потребителско име</value>
+    </data>
 </root>

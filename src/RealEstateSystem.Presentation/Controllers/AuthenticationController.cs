@@ -114,7 +114,7 @@ public class AuthenticationController : Controller
             var result = await this.userManager.CreateAsync(
                 new ApplicationUser
             {
-                UserName = model.Email,
+                UserName = model.UserName,
                 Email = model.Email,
             },
                 model.Password!);

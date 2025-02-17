@@ -1,0 +1,68 @@
+body {
+    background: #3a57e8;
+    font-family: 'Poppins', sans-serif;
+}
+
+.login-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.auth-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px; /* Reduced padding */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px; /* Reduced max width */
+}
+
+.auth-card:hover {
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+.form-control {
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    padding: 8px; /* Reduced padding */
+    font-size: 14px; /* Smaller font */
+}
+
+.form-control:focus {
+    border-color: #6a11cb;
+    box-shadow: 0 0 8px rgba(106, 17, 203, 0.2);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    border: none;
+    padding: 10px; /* Reduced padding */
+    font-weight: bold;
+    border-radius: 10px;
+    transition: background 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    font-size: 14px; /* Smaller button text */
+}
+
+.btn-primary:hover {
+    background: linear-gradient(to right, #2575fc, #6a11cb);
+    box-shadow: 0 4px 10px rgba(106, 17, 203, 0.3);
+}
+
+
+.text-underline {
+    font-size: 13px; /* Smaller text */
+}
+
+.text-underline:hover {
+    text-decoration: underline;
+    color: #2575fc;
+}

@@ -1,6 +1,6 @@
-namespace RealEstateSystem.Services.DTOs;
+namespace RealEstateSystem.Services.Property.Models;
 
-public class PropertyDTO
+public class Property
 {
     public int Id { get; set; }
     public string? Name { get; set; }
