@@ -23,9 +23,43 @@
             <td>@property.RentAmount</td>
             <td>
                 <a asp-action="Edit" asp-route-id="@property.Id" class="btn btn-warning">Edit</a>
-                <a asp-action="Delete" asp-route-id="@property.Id" class="btn btn-danger">Delete</a>
-            </td>
+                @*<a asp-action="Delete" asp-route-id="@property.Id" class="btn btn-danger">Delete</a>*@
+                <button type="button" class="btn btn-danger delete-property-btn" data-id="@property.Id">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+                </td>
         </tr>
     }
     </tbody>
 </table>
+
+@section Scripts
+{
+    <script>
+        $(".delete-property-btn").on("click", function () {
+            const propertyId = $(this).data("id");
+            Swal.fire({
+                title: "Are you sure?",
+                text: "Do you really want to delete this course?",
+                icon: "warning",
+                showCancelButton: true,
+                confirmButtonText: "Yes, delete it!",
+                cancelButtonText: "Cancel",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch(`/property/${propertyId}`, {
+                        method: "DELETE",
+                    })
+                    .then(r => r.json().then(result => {
+                        if (result.succeeded) {
+                            window.location.reload();
+                        }
+                        else {
+                            console.log(result)
+                        }
+                    }));
+                }
+            });
+        })
+    </script>
+}

@@ -1,7 +1,9 @@
+@using Microsoft.AspNetCore.Components.Web
 @model RegisterViewModel
 
 @{
-Layout = "_AuthLayout";
+   Layout = "_AuthLayout";
+   ViewData["Title"] = @T.RegisterTitle;
 }
 
 <body class="d-flex align-items-center justify-content-center">
@@ -35,6 +37,7 @@ Layout = "_AuthLayout";
                                  <input type="password" asp-for="Password" class="form-control" id="password">
                                  <span class="text-danger text-small" asp-validation-for="Password"></span>
                               </div>
+                              <p>Your password must be at least 6 characters with at least one upper letter and one special character</p>
                            </div>
                            <div class="col-12">
                               <div class="form-group">
