@@ -9,8 +9,6 @@ using RealEstateSystem.Services;
 using RealEstateSystem.Services.Property.Contract;
 using RealEstateSystem.Services.Property.Internal;
 
-//using RealEstateSystem.Services.Property.Internal;
-
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services

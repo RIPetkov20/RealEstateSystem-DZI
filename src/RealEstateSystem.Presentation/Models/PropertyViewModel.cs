@@ -6,9 +6,9 @@ public class PropertyViewModel
 {
     public int Id { get; set; }
 
-    /*[Required(
-    ErrorMessageResourceType = typeof(Common.T),
-    ErrorMessageResourceName = "EmailIsRequiredErrorMessage")]*/
+    [Required(
+    ErrorMessageResourceType = typeof(Common.Properties),
+    ErrorMessageResourceName = "PropertyNameIsRequiredErrorMessage")]
     public string? Name { get; set; }
 
     [Required]
