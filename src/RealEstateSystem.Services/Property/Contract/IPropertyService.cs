@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Essentials.Results;
 
 namespace RealEstateSystem.Services.Property.Contract;
 
@@ -9,5 +10,5 @@ public interface IPropertyService
     Task<Models.Property?> GetPropertyByIdAsync(int id);
     Task AddPropertyAsync(Models.Property propertyDTO);
     Task UpdatePropertyAsync(Models.Property propertyDTO);
-    Task DeletePropertyAsync(int id);
+    Task<StandardResult> DeletePropertyAsync(int id);
 }

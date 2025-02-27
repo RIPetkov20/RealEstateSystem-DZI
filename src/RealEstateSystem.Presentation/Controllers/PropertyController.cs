@@ -131,10 +131,9 @@ public class PropertyController : Controller
             return this.View(viewModel);
         }
 
-        [HttpPost("/delete")]
+        [HttpDelete("{id}")]
         public async Task<IActionResult> ConfirmDelete(int id)
         {
-            await this.propertyService.DeletePropertyAsync(id);
-            return this.RedirectToAction("Index");
+            return this.Ok(await this.propertyService.DeletePropertyAsync(id));
         }
     }

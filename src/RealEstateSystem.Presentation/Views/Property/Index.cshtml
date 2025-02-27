@@ -40,24 +40,26 @@
             const propertyId = $(this).data("id");
             Swal.fire({
                 title: "Are you sure?",
-                text: "Do you really want to delete this course?",
-                icon: "warning",
+                text: "Do you really want to delete this property?",
+                icon: "question",
                 showCancelButton: true,
+                confirmButtonColor: "green",
+                cancelButtonColor: "red",
                 confirmButtonText: "Yes, delete it!",
                 cancelButtonText: "Cancel",
             }).then((result) => {
                 if (result.isConfirmed) {
-                    fetch(`/property/${propertyId}`, {
+                    fetch(`${propertyId}`, {
                         method: "DELETE",
                     })
-                    .then(r => r.json().then(result => {
-                        if (result.succeeded) {
-                            window.location.reload();
-                        }
-                        else {
-                            console.log(result)
-                        }
-                    }));
+                        .then(r => r.json().then(result => {
+                            if (result.succeeded) {
+                                window.location.reload();
+                            }
+                            else {
+                                console.log(result)
+                            }
+                        }));
                 }
             });
         })

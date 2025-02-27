@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using AutoMapper;
+using Essentials.Results;
 using Microsoft.EntityFrameworkCore;
 using RealEstateSystem.Data;
 using RealEstateSystem.Services.Property.Contract;
@@ -79,13 +80,16 @@ public class PropertyService : IPropertyService
             await this.context.SaveChangesAsync();
         }
 
-        public async Task DeletePropertyAsync(int id)
+        public async Task<StandardResult> DeletePropertyAsync(int id)
         {
             var property = await this.context.Properties.FindAsync(id);
             if (property != null)
             {
                 this.context.Properties.Remove(property);
                 await this.context.SaveChangesAsync();
+                return StandardResult.SuccessfulResult();
             }
+
+            return StandardResult.UnsuccessfulResult("Error during deleting course");
         }
     }
