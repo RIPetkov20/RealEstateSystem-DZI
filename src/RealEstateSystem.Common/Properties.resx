@@ -21,4 +21,16 @@
     <data name="PropertyNameIsRequiredErrorMessage" xml:space="preserve">
         <value>Името на имота е задължително поле</value>
     </data>
+    <data name="AddressIsRequiredErrorMessage" xml:space="preserve">
+        <value>Адресът е задължително поле</value>
+    </data>
+    <data name="OwnerIsRequiredErrorMessage" xml:space="preserve">
+        <value>Собственикът е задължително поле</value>
+    </data>
+    <data name="RentAmountIsRequiredErrorMessage" xml:space="preserve">
+        <value>Наемът е задължително поле</value>
+    </data>
+    <data name="RentAmountMustBePositiveNumberIsRequiredErrorMessage" xml:space="preserve">
+        <value>Наемът трябва да бъде положително число</value>
+    </data>
 </root>

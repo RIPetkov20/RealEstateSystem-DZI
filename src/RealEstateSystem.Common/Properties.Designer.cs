@@ -35,7 +35,7 @@ namespace RealEstateSystem.Common {
         ///   Returns the cached ResourceManager instance used by this class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Resources.ResourceManager ResourceManager {
+        public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
                     global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("RealEstateSystem.Common.Properties", typeof(Properties).Assembly);
@@ -50,7 +50,7 @@ namespace RealEstateSystem.Common {
         ///   resource lookups using this strongly typed resource class.
         /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
-        internal static global::System.Globalization.CultureInfo Culture {
+        public static global::System.Globalization.CultureInfo Culture {
             get {
                 return resourceCulture;
             }
@@ -60,11 +60,47 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Адресът е задължително поле.
+        /// </summary>
+        public static string AddressIsRequiredErrorMessage {
+            get {
+                return ResourceManager.GetString("AddressIsRequiredErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Собственикът е задължително поле.
+        /// </summary>
+        public static string OwnerIsRequiredErrorMessage {
+            get {
+                return ResourceManager.GetString("OwnerIsRequiredErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Името на имота е задължително поле.
         /// </summary>
-        internal static string PropertyNameIsRequiredErrorMessage {
+        public static string PropertyNameIsRequiredErrorMessage {
             get {
                 return ResourceManager.GetString("PropertyNameIsRequiredErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Наемът е задължително поле.
+        /// </summary>
+        public static string RentAmountIsRequiredErrorMessage {
+            get {
+                return ResourceManager.GetString("RentAmountIsRequiredErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Наемът трябва да бъде положително число.
+        /// </summary>
+        public static string RentAmountMustBePositiveNumberIsRequiredErrorMessage {
+            get {
+                return ResourceManager.GetString("RentAmountMustBePositiveNumberIsRequiredErrorMessage", resourceCulture);
             }
         }
     }

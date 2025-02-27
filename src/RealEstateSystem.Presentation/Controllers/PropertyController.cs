@@ -61,7 +61,7 @@ public class PropertyController : Controller
                 Name = viewModel.Name,
                 Address = viewModel.Address,
                 Owner = viewModel.Owner,
-                RentAmount = viewModel.RentAmount,
+                RentAmount = viewModel.RentAmount!.Value,
             };
 
             await this.propertyService.AddPropertyAsync(model);
@@ -103,7 +103,7 @@ public class PropertyController : Controller
                 Name = viewModel.Name,
                 Address = viewModel.Address,
                 Owner = viewModel.Owner,
-                RentAmount = viewModel.RentAmount,
+                RentAmount = viewModel.RentAmount!.Value,
             };
 
             await this.propertyService.UpdatePropertyAsync(model);

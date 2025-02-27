@@ -239,7 +239,7 @@ namespace RealEstateSystem.Data.Migrations
                     b.Property<string>("Owner")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<decimal>("RentAmount")
+                    b.Property<decimal?>("RentAmount")
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");

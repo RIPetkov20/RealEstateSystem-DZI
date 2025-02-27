@@ -27,7 +27,7 @@ public class PropertyService : IPropertyService
                 Name = p.Name,
                 Address = p.Address,
                 Owner = p.Owner,
-                RentAmount = p.RentAmount,
+                RentAmount = p.RentAmount!.Value,
             });
         }
 
@@ -45,7 +45,7 @@ public class PropertyService : IPropertyService
                 Name = property.Name,
                 Address = property.Address,
                 Owner = property.Owner,
-                RentAmount = property.RentAmount,
+                RentAmount = property.RentAmount!.Value,
             };
         }
 
