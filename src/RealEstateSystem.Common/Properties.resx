@@ -21,16 +21,76 @@
     <data name="PropertyNameIsRequiredErrorMessage" xml:space="preserve">
         <value>Името на имота е задължително поле</value>
     </data>
-    <data name="AddressIsRequiredErrorMessage" xml:space="preserve">
-        <value>Адресът е задължително поле</value>
+    <data name="PropertyPriceMustBePositiveNumberIsRequiredErrorMessage" xml:space="preserve">
+        <value>Цената/Наемът трябва да бъде положително число</value>
     </data>
-    <data name="OwnerIsRequiredErrorMessage" xml:space="preserve">
-        <value>Собственикът е задължително поле</value>
+    <data name="CreatePropertyTitle" xml:space="preserve">
+        <value>Създаване на имот</value>
     </data>
-    <data name="RentAmountIsRequiredErrorMessage" xml:space="preserve">
-        <value>Наемът е задължително поле</value>
+    <data name="PropertyName" xml:space="preserve">
+        <value>Име</value>
     </data>
-    <data name="RentAmountMustBePositiveNumberIsRequiredErrorMessage" xml:space="preserve">
-        <value>Наемът трябва да бъде положително число</value>
+    <data name="PropertyDescription" xml:space="preserve">
+        <value>Описание</value>
+    </data>
+    <data name="PropertyType" xml:space="preserve">
+        <value>Вид</value>
+    </data>
+    <data name="PropertyLocation" xml:space="preserve">
+        <value>Местоположение</value>
+    </data>
+    <data name="PropertyOwner" xml:space="preserve">
+        <value>Собственик</value>
+    </data>
+    <data name="PropertyPrice" xml:space="preserve">
+        <value>Цена/Наем</value>
+    </data>
+    <data name="PropertyIsForRent" xml:space="preserve">
+        <value>Под наем</value>
+    </data>
+    <data name="PropertyIsForSale" xml:space="preserve">
+        <value>В продажба</value>
+    </data>
+    <data name="CreateProperty" xml:space="preserve">
+        <value>Създай</value>
+    </data>
+    <data name="SavePropertyChanges" xml:space="preserve">
+        <value>Запази промените</value>
+    </data>
+    <data name="CancelPropertyChanges" xml:space="preserve">
+        <value>Отхвърли промените</value>
+    </data>
+    <data name="EditPropertyDetailsTitle" xml:space="preserve">
+        <value>Редактиране на данни за имота</value>
+    </data>
+    <data name="PropertyDescriptionIsRequiredErrorMessage" xml:space="preserve">
+        <value>Описанието на имота е задължително поле</value>
+    </data>
+    <data name="PropertyTypeIsRequiredErrorMessage" xml:space="preserve">
+        <value>Видът на имота е задължително поле</value>
+    </data>
+    <data name="PropertyLocationIsRequiredErrorMessage" xml:space="preserve">
+        <value>Местоположението на имота е задължително поле</value>
+    </data>
+    <data name="PropertyOwnerIsRequiredErrorMessage" xml:space="preserve">
+        <value>Собственикът на имота е задължително поле</value>
+    </data>
+    <data name="PropertyPriceIsRequiredErrorMessage" xml:space="preserve">
+        <value>Цената/Наемът на имота е задължително поле</value>
+    </data>
+    <data name="EditPropertyDetails" xml:space="preserve">
+        <value>Редактирай</value>
+    </data>
+    <data name="DeleteProperty" xml:space="preserve">
+        <value>Изтрий</value>
+    </data>
+    <data name="PropertiesTitle" xml:space="preserve">
+        <value>Имоти</value>
+    </data>
+    <data name="AddProperty" xml:space="preserve">
+        <value>Добави имот</value>
+    </data>
+    <data name="PropertiesTabTitle" xml:space="preserve">
+        <value>Имоти</value>
     </data>
 </root>

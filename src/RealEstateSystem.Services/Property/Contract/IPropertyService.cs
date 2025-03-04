@@ -8,7 +8,7 @@ public interface IPropertyService
 {
     Task<IEnumerable<Models.Property>> GetAllPropertiesAsync();
     Task<Models.Property?> GetPropertyByIdAsync(int id);
-    Task AddPropertyAsync(Models.Property propertyDTO);
-    Task UpdatePropertyAsync(Models.Property propertyDTO);
+    Task AddPropertyAsync(Models.Property propertyDto);
+    Task UpdatePropertyAsync(Models.Property propertyDto);
     Task<StandardResult> DeletePropertyAsync(int id);
 }

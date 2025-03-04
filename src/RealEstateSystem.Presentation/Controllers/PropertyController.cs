@@ -32,9 +32,13 @@ public class PropertyController : Controller
                 {
                     Id = property.Id,
                     Name = property.Name,
-                    Address = property.Address,
+                    Description = property.Description,
+                    Type = property.Type,
+                    Location = property.Location,
                     Owner = property.Owner,
-                    RentAmount = property.RentAmount,
+                    Price = property.Price,
+                    IsForRent = property.IsForRent,
+                    IsForSale = property.IsForSale,
                 });
             }
 
@@ -59,9 +63,13 @@ public class PropertyController : Controller
             {
                 Id = viewModel.Id,
                 Name = viewModel.Name,
-                Address = viewModel.Address,
+                Description = viewModel.Description,
+                Type = viewModel.Type,
+                Location = viewModel.Location,
                 Owner = viewModel.Owner,
-                RentAmount = viewModel.RentAmount!.Value,
+                Price = viewModel.Price!.Value,
+                IsForRent = viewModel.IsForRent,
+                IsForSale = viewModel.IsForSale,
             };
 
             await this.propertyService.AddPropertyAsync(model);
@@ -81,9 +89,13 @@ public class PropertyController : Controller
                 {
                     Id = dto.Id,
                     Name = dto.Name,
-                    Address = dto.Address,
+                    Description = dto.Description,
+                    Type = dto.Type,
+                    Location = dto.Location,
                     Owner = dto.Owner,
-                    RentAmount = dto.RentAmount,
+                    Price = dto.Price,
+                    IsForRent = dto.IsForRent,
+                    IsForSale = dto.IsForSale,
                 };
 
             return this.View(viewModel);
@@ -101,9 +113,13 @@ public class PropertyController : Controller
             {
                 Id = viewModel.Id,
                 Name = viewModel.Name,
-                Address = viewModel.Address,
+                Description = viewModel.Description,
+                Type = viewModel.Type,
+                Location = viewModel.Location,
                 Owner = viewModel.Owner,
-                RentAmount = viewModel.RentAmount!.Value,
+                Price = viewModel.Price!.Value,
+                IsForRent = viewModel.IsForRent,
+                IsForSale = viewModel.IsForSale,
             };
 
             await this.propertyService.UpdatePropertyAsync(model);
@@ -123,9 +139,13 @@ public class PropertyController : Controller
                 {
                     Id = dto.Id,
                     Name = dto.Name,
-                    Address = dto.Address,
+                    Description = dto.Description,
+                    Type = dto.Type,
+                    Location = dto.Location,
                     Owner = dto.Owner,
-                    RentAmount = dto.RentAmount,
+                    Price = dto.Price!.Value,
+                    IsForRent = dto.IsForRent,
+                    IsForSale = dto.IsForSale,
                 };
 
             return this.View(viewModel);

@@ -25,9 +25,13 @@ public class PropertyService : IPropertyService
             {
                 Id = p.Id,
                 Name = p.Name,
-                Address = p.Address,
+                Description = p.Description,
+                Type = p.Type,
+                Location = p.Location,
                 Owner = p.Owner,
-                RentAmount = p.RentAmount!.Value,
+                Price = p.Price!.Value,
+                IsForRent = p.IsForRent,
+                IsForSale = p.IsForSale,
             });
         }
 
@@ -43,9 +47,13 @@ public class PropertyService : IPropertyService
             {
                 Id = property.Id,
                 Name = property.Name,
-                Address = property.Address,
+                Description = property.Description,
+                Type = property.Type,
+                Location = property.Location,
                 Owner = property.Owner,
-                RentAmount = property.RentAmount!.Value,
+                Price = property.Price!.Value,
+                IsForRent = property.IsForRent,
+                IsForSale = property.IsForSale,
             };
         }
 
@@ -54,9 +62,13 @@ public class PropertyService : IPropertyService
             var property = new Data.Property
             {
                 Name = propertyModel.Name,
-                Address = propertyModel.Address,
+                Description = propertyModel.Description,
+                Type = propertyModel.Type,
+                Location = propertyModel.Location,
                 Owner = propertyModel.Owner,
-                RentAmount = propertyModel.RentAmount,
+                Price = propertyModel.Price!.Value,
+                IsForRent = propertyModel.IsForRent,
+                IsForSale = propertyModel.IsForSale,
             };
 
             await this.context.Properties.AddAsync(property);
@@ -72,9 +84,13 @@ public class PropertyService : IPropertyService
             }
 
             property.Name = propertyModel.Name;
-            property.Address = propertyModel.Address;
+            property.Description = propertyModel.Description;
+            property.Type = propertyModel.Type;
+            property.Location = propertyModel.Location;
             property.Owner = propertyModel.Owner;
-            property.RentAmount = propertyModel.RentAmount;
+            property.Price = propertyModel.Price;
+            property.IsForRent = propertyModel.IsForRent;
+            property.IsForSale = propertyModel.IsForSale;
 
             this.context.Properties.Update(property);
             await this.context.SaveChangesAsync();

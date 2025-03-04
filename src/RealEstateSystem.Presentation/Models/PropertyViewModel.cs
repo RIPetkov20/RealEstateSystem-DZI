@@ -13,17 +13,30 @@ public class PropertyViewModel
 
     [Required(
         ErrorMessageResourceType = typeof(Common.Properties),
-        ErrorMessageResourceName = "AddressIsRequiredErrorMessage")]
-    public string? Address { get; set; }
+        ErrorMessageResourceName = "PropertyDescriptionIsRequiredErrorMessage")]
+    public string? Description { get; set; }
 
     [Required(
         ErrorMessageResourceType = typeof(Common.Properties),
-        ErrorMessageResourceName = "OwnerIsRequiredErrorMessage")]
+        ErrorMessageResourceName = "PropertyTypeIsRequiredErrorMessage")]
+    public string? Type { get; set; }
+
+    [Required(
+        ErrorMessageResourceType = typeof(Common.Properties),
+        ErrorMessageResourceName = "PropertyLocationIsRequiredErrorMessage")]
+    public string? Location { get; set; }
+
+    [Required(
+        ErrorMessageResourceType = typeof(Common.Properties),
+        ErrorMessageResourceName = "PropertyOwnerIsRequiredErrorMessage")]
     public string? Owner { get; set; }
 
     [Required(
         ErrorMessageResourceType = typeof(Common.Properties),
-        ErrorMessageResourceName = "RentAmountIsRequiredErrorMessage")]
-    [Range(0.01, double.MaxValue, ErrorMessageResourceType = typeof(Common.Properties), ErrorMessageResourceName = "RentAmountMustBePositiveNumberIsRequiredErrorMessage")]
-    public decimal? RentAmount { get; set; }
+        ErrorMessageResourceName = "PropertyPriceIsRequiredErrorMessage")]
+    [Range(0.01, double.MaxValue, ErrorMessageResourceType = typeof(Common.Properties), ErrorMessageResourceName = "PropertyPriceMustBePositiveNumberIsRequiredErrorMessage")]
+    public decimal? Price { get; set; }
+
+    public bool IsForRent { get; set; }
+    public bool IsForSale { get; set; }
 }

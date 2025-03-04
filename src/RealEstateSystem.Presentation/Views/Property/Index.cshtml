@@ -1,16 +1,19 @@
 @model IEnumerable<RealEstateSystem.Presentation.Models.PropertyViewModel>
 
-<h2>Properties</h2>
-<a asp-action="Create" class="btn btn-primary">Add Property</a>
+<h2>@Properties.PropertiesTitle</h2>
+<a asp-action="Create" class="btn btn-primary">@Properties.AddProperty</a>
 
 <table class="table">
     <thead>
     <tr>
-        <th>Name</th>
-        <th>Address</th>
-        <th>Owner</th>
-        <th>Rent</th>
-        <th>Actions</th>
+        <th>@Properties.PropertyName</th>
+        <th>@Properties.PropertyDescription</th>
+        <th>@Properties.PropertyType</th>
+        <th>@Properties.PropertyLocation</th>
+        <th>@Properties.PropertyOwner</th>
+        <th>@Properties.PropertyPrice</th>
+        <th>@Properties.PropertyIsForRent</th>
+        <th>@Properties.PropertyIsForSale</th>
     </tr>
     </thead>
     <tbody>
@@ -18,14 +21,18 @@
     {
         <tr>
             <td>@property.Name</td>
-            <td>@property.Address</td>
+            <td>@property.Description</td>
+            <td>@property.Type</td>
+            <td>@property.Location</td>
             <td>@property.Owner</td>
-            <td>@property.RentAmount</td>
+            <td>@property.Price</td>
+            <td>@property.IsForRent</td>
+            <td>@property.IsForSale</td>
             <td>
-                <a asp-action="Edit" asp-route-id="@property.Id" class="btn btn-warning">Edit</a>
+                <a asp-action="Edit" asp-route-id="@property.Id" class="btn btn-warning">@Properties.EditPropertyDetails</a>
                 @*<a asp-action="Delete" asp-route-id="@property.Id" class="btn btn-danger">Delete</a>*@
                 <button type="button" class="btn btn-danger delete-property-btn" data-id="@property.Id">
-                    <i class="fas fa-trash"></i> Delete
+                    <i class="fas fa-trash"></i>@Properties.DeleteProperty
                 </button>
                 </td>
         </tr>
