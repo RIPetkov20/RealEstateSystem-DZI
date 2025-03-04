@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using AutoMapper;
@@ -108,6 +109,8 @@ public class PropertyController : Controller
             {
                 return this.View(viewModel);
             }
+
+            Console.WriteLine($"Editing property with ID: {viewModel.Id}, Name: {viewModel.Name}");
 
             var model = new Property
             {

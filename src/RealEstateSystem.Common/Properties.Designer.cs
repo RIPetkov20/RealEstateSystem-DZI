@@ -78,6 +78,15 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Изберете една от опциите за дейността на имота.
+        /// </summary>
+        public static string ChooseFromPropertyOptions {
+            get {
+                return ResourceManager.GetString("ChooseFromPropertyOptions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Създай.
         /// </summary>
         public static string CreateProperty {
@@ -159,11 +168,29 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Под наем.
+        ///   Looks up a localized string similar to Отдаване под наем.
         /// </summary>
         public static string PropertyIsForRent {
             get {
                 return ResourceManager.GetString("PropertyIsForRent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Под наем/В продажба.
+        /// </summary>
+        public static string PropertyIsForRentOrForSale {
+            get {
+                return ResourceManager.GetString("PropertyIsForRentOrForSale", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Под наем.
+        /// </summary>
+        public static string PropertyIsForRentTd {
+            get {
+                return ResourceManager.GetString("PropertyIsForRentTd", resourceCulture);
             }
         }
         
@@ -173,6 +200,15 @@ namespace RealEstateSystem.Common {
         public static string PropertyIsForSale {
             get {
                 return ResourceManager.GetString("PropertyIsForSale", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to В продажба.
+        /// </summary>
+        public static string PropertyIsForSaleTd {
+            get {
+                return ResourceManager.GetString("PropertyIsForSaleTd", resourceCulture);
             }
         }
         
@@ -281,6 +317,15 @@ namespace RealEstateSystem.Common {
         public static string SavePropertyChanges {
             get {
                 return ResourceManager.GetString("SavePropertyChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Изберете вид.
+        /// </summary>
+        public static string SelectType {
+            get {
+                return ResourceManager.GetString("SelectType", resourceCulture);
             }
         }
     }

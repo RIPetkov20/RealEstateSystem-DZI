@@ -17003,7 +17003,6 @@ option:disabled {
 .table thead tr th {
   text-transform: Capitalize;
   letter-spacing: 0.2px;
-  background-color: var(--bs-body-bg);
 }
 .table tbody tr td {
   vertical-align: middle;

@@ -46,7 +46,7 @@
         <value>Цена/Наем</value>
     </data>
     <data name="PropertyIsForRent" xml:space="preserve">
-        <value>Под наем</value>
+        <value>Отдаване под наем</value>
     </data>
     <data name="PropertyIsForSale" xml:space="preserve">
         <value>В продажба</value>
@@ -92,5 +92,20 @@
     </data>
     <data name="PropertiesTabTitle" xml:space="preserve">
         <value>Имоти</value>
+    </data>
+    <data name="ChooseFromPropertyOptions" xml:space="preserve">
+        <value>Изберете една от опциите за дейността на имота</value>
+    </data>
+    <data name="SelectType" xml:space="preserve">
+        <value>Изберете вид</value>
+    </data>
+    <data name="PropertyIsForRentOrForSale" xml:space="preserve">
+        <value>Под наем/В продажба</value>
+    </data>
+    <data name="PropertyIsForSaleTd" xml:space="preserve">
+        <value>В продажба</value>
+    </data>
+    <data name="PropertyIsForRentTd" xml:space="preserve">
+        <value>Под наем</value>
     </data>
 </root>

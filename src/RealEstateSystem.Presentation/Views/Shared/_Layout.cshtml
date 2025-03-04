@@ -24,6 +24,9 @@
 
     <!-- RTL Css -->
     <link rel="stylesheet" href="css/rtl.css?v=5.0.0">
+    
+    
+    <link rel="stylesheet" href="css/propertiesTable.css">
     <style>
 
         .btn:hover {
@@ -40,15 +43,17 @@
     </div>*@
 
 <aside class="sidebar sidebar-default sidebar-white sidebar-base navs-rounded-all ">
-<partial name="_SideBar"/>
+    <partial name="_SideBar"/>
 </aside>
 <main class="main-content">
     <div class="position-relative iq-banner">
         <partial name="_NavBar"/>
     </div>
-        @RenderBody()
-    <partial name ="_Footer"/>
+    
+    @RenderBody()
+    
     <partial name="_LogoutModal"/>
+    <partial name ="_Footer"/>
 </main>
 
 <!-- Library Bundle Script -->

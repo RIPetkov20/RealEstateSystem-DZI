@@ -1,74 +1,234 @@
 @model IEnumerable<RealEstateSystem.Presentation.Models.PropertyViewModel>
+@{
+    Layout = "_Layout";
+}
+@*<head>
+    <style>
+        /* Custom Styles */
+        body {
+            background-color: #f8f9fa;
+        }
 
-<h2>@Properties.PropertiesTitle</h2>
-<a asp-action="Create" class="btn btn-primary">@Properties.AddProperty</a>
+        .card {
+            border-radius: 10px;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
 
-<table class="table">
-    <thead>
-    <tr>
-        <th>@Properties.PropertyName</th>
-        <th>@Properties.PropertyDescription</th>
-        <th>@Properties.PropertyType</th>
-        <th>@Properties.PropertyLocation</th>
-        <th>@Properties.PropertyOwner</th>
-        <th>@Properties.PropertyPrice</th>
-        <th>@Properties.PropertyIsForRent</th>
-        <th>@Properties.PropertyIsForSale</th>
-    </tr>
-    </thead>
-    <tbody>
-    @foreach (var property in Model)
-    {
-        <tr>
-            <td>@property.Name</td>
-            <td>@property.Description</td>
-            <td>@property.Type</td>
-            <td>@property.Location</td>
-            <td>@property.Owner</td>
-            <td>@property.Price</td>
-            <td>@property.IsForRent</td>
-            <td>@property.IsForSale</td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@property.Id" class="btn btn-warning">@Properties.EditPropertyDetails</a>
-                @*<a asp-action="Delete" asp-route-id="@property.Id" class="btn btn-danger">Delete</a>*@
-                <button type="button" class="btn btn-danger delete-property-btn" data-id="@property.Id">
-                    <i class="fas fa-trash"></i>@Properties.DeleteProperty
-                </button>
-                </td>
-        </tr>
-    }
-    </tbody>
-</table>
+        .table {
+            margin-bottom: 0;
+        }
 
-@section Scripts
-{
-    <script>
-        $(".delete-property-btn").on("click", function () {
-            const propertyId = $(this).data("id");
-            Swal.fire({
-                title: "Are you sure?",
-                text: "Do you really want to delete this property?",
-                icon: "question",
-                showCancelButton: true,
-                confirmButtonColor: "green",
-                cancelButtonColor: "red",
-                confirmButtonText: "Yes, delete it!",
-                cancelButtonText: "Cancel",
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    fetch(`${propertyId}`, {
-                        method: "DELETE",
-                    })
-                        .then(r => r.json().then(result => {
-                            if (result.succeeded) {
+        .table thead th {
+            background-color: #001F4D;
+            color: white;
+            font-weight: 600;
+            padding: 1rem;
+            text-align: center;
+            white-space: normal;
+            word-wrap: break-word;
+        }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: rgba(58, 87, 232, 0.05);
+        }
+
+        .table-striped tbody tr:nth-of-type(odd) {
+            background-color: rgba(0, 0, 0, 0.02);
+        }
+
+        .badge {
+            font-size: 0.9rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 8px;
+        }
+
+        .btn {
+            font-size: 0.875rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: #3a57e8;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #2a46d0;
+        }
+
+        .btn-warning {
+            background-color: #f16a1b;
+            border: none;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background-color: #d45a15;
+        }
+
+        .btn-danger {
+            background-color: #c03221;
+            border: none;
+        }
+
+        .btn-danger:hover {
+            background-color: #a82a1b;
+        }
+
+        .fas {
+            font-size: 0.875rem;
+        }
+
+        /* Scrollable Description Column */
+        td:nth-child(2) {
+            max-width: 150px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* On Hover, Enable Scrolling */
+        td:nth-child(2):hover {
+            white-space: normal;
+            overflow-y: auto;
+            max-height: 100px;
+            display: block;
+        }
+    </style>
+</head>*@
+<div class="container mt-5">
+    <!-- Page Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="display-5 fw-bold text-primary">@Properties.PropertiesTitle</h2>
+        <a asp-action="Create" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus-circle me-2"></i>@Properties.AddProperty
+        </a>
+    </div>
+
+    <!-- Property Table -->
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                    <tr>
+                        <th>@Properties.PropertyName</th>
+                        <th>@Properties.PropertyDescription</th>
+                        <th>@Properties.PropertyType</th>
+                        <th>@Properties.PropertyLocation</th>
+                        <th>@Properties.PropertyOwner</th>
+                        <th>@Properties.PropertyPrice</th>
+                        <th>@Properties.PropertyIsForRentOrForSale</th>
+                        @*<th>@Properties.PropertyIsForSale</th>*@
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var property in Model)
+                    {
+                    <tr>
+                        <td>@property.Name</td>
+                        <td>@property.Description</td>
+                        <td>@property.Type</td>
+                        <td>@property.Location</td>
+                        <td>@property.Owner</td>
+                        <td>@property.Price</td>
+                        <td>
+                            @if (property.IsForSale)
+                            {
+                            <span>@Properties.PropertyIsForSaleTd</span>
+                            }
+                            else
+                            {
+                            <span>@Properties.PropertyIsForRentTd</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@property.Id" class="btn btn-sm btn-icon text-primary flex-end" data-bs-toggle="tooltip" aria-label="Edit" data-bs-original-title="@Properties.EditPropertyDetails">
+                                        <span class="btn-inner">
+                                            <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M11.4925 2.78906H7.75349C4.67849 2.78906 2.75049 4.96606 2.75049 8.04806V16.3621C2.75049 19.4441 4.66949 21.6211 7.75349 21.6211H16.5775C19.6625 21.6211 21.5815 19.4441 21.5815 16.3621V12.3341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.82812 10.921L16.3011 3.44799C17.2321 2.51799 18.7411 2.51799 19.6721 3.44799L20.8891 4.66499C21.8201 5.59599 21.8201 7.10599 20.8891 8.03599L13.3801 15.545C12.9731 15.952 12.4211 16.181 11.8451 16.181H8.09912L8.19312 12.401C8.20712 11.845 8.43412 11.315 8.82812 10.921Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                <path d="M15.1655 4.60254L19.7315 9.16854" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </svg>
+                                        </span>
+                                </a>
+                                @*<a asp-action="Edit" asp-route-id="@property.Id" class="btn btn-warning btn-sm">
+                                    <i class="fas fa-edit me-1"></i>@Properties.EditPropertyDetails
+                                </a>*@
+                                <a class="delete-property-btn" data-id="@property.Id">
+                                    <i class="btn btn-sm btn-icon text-danger" data-bs-toggle="tooltip" href="#" aria-label="Delete User" data-bs-original-title="@Properties.DeleteProperty">
+                                        <span class="btn-inner">
+                                            <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
+                                                <path d="M19.3248 9.46826C19.3248 9.46826 18.7818 16.2033 18.4668 19.0403C18.3168 20.3953 17.4798 21.1893 16.1088 21.2143C13.4998 21.2613 10.8878 21.2643 8.27979 21.2093C6.96079 21.1823 6.13779 20.3783 5.99079 19.0473C5.67379 16.1853 5.13379 9.46826 5.13379 9.46826" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                <path d="M20.708 6.23975H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                <path d="M17.4406 6.23973C16.6556 6.23973 15.9796 5.68473 15.8256 4.91573L15.5826 3.69973C15.4326 3.13873 14.9246 2.75073 14.3456 2.75073H10.1126C9.53358 2.75073 9.02558 3.13873 8.87558 3.69973L8.63258 4.91573C8.47858 5.68473 7.80258 6.23973 7.01758 6.23973" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </svg>
+                                        </span>
+                                    </i>
+                                    @*<i class="fas fa-trash me-1"></i>@Properties.DeleteProperty*@
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    $(".delete-property-btn").on("click", function () {
+        const propertyId = $(this).data("id");
+        Swal.fire({
+            title: "Are you sure?",
+            text: "Do you really want to delete this property?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonColor: "#3a57e8",
+            cancelButtonColor: "#c03221",
+            confirmButtonText: "Yes, delete it!",
+            cancelButtonText: "Cancel",
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch(`${propertyId}`, {
+                    method: "DELETE",
+                })
+                    .then(r => r.json().then(result => {
+                        if (result.succeeded) {
+                            Swal.fire({
+                                title: "Deleted!",
+                                text: "The property has been deleted.",
+                                icon: "success",
+                                confirmButtonColor: "#3a57e8",
+                            }).then(() => {
                                 window.location.reload();
-                            }
-                            else {
-                                console.log(result)
-                            }
-                        }));
-                }
-            });
-        })
-    </script>
+                            });
+                        } else {
+                            Swal.fire({
+                                title: "Error!",
+                                text: "Something went wrong.",
+                                icon: "error",
+                                confirmButtonColor: "#c03221",
+                            });
+                        }
+                    }));
+            }
+        });
+    });
+</script>
 }

@@ -37,6 +37,8 @@ public class PropertyViewModel
     [Range(0.01, double.MaxValue, ErrorMessageResourceType = typeof(Common.Properties), ErrorMessageResourceName = "PropertyPriceMustBePositiveNumberIsRequiredErrorMessage")]
     public decimal? Price { get; set; }
 
+    [Required]
     public bool IsForRent { get; set; }
+    [Required]
     public bool IsForSale { get; set; }
 }
