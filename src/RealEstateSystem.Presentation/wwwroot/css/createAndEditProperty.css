@@ -1,4 +1,113 @@
+/*
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+}
+
+body {
+    background-color: #f4f6f9;
+}
+
+.card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--primary-color), #0056b3);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+}
+
+.form-label {
+    color: #495057;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.form-control, .form-select {
+    border-radius: 6px;
+    border-color: #ced4da;
+    padding: 0.5rem 0.75rem;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.suggestions-container {
+    position: absolute;
+    z-index: 1000;
+    width: 100%;
+    max-height: 150px;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid #ced4da;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.suggestion-item {
+    padding: 6px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.suggestion-item:hover {
+    background-color: #f1f3f5;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--success-color), #218838);
+    border: none;
+    border-radius: 6px;
+    padding: 0.6rem 2rem;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+.form-check {
+    margin-bottom: 0.5rem;
+}
+
+.input-group > .form-control {
+    border-radius: 6px;
+}*/
 /* Custom Styles */
+
+/*
+.suggestion-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.suggestion-item:hover {
+    background-color: #f8f9fa;
+}
+
+.suggestions-container {
+    position: absolute;
+    z-index: 1000;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid #ced4da;
+    border-top: none;
+    border-radius: 0 0 0.375rem 0.375rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
 .card {
     border-radius: 15px;
     overflow: hidden;
@@ -23,13 +132,6 @@
 .form-label{
     font-size: 1.3rem;
 }
-.btn-success{
-    background-color: #1aa053;
-    border: none;
-    padding: 0.6rem;
-    font-size: 1.3rem;
-    transition: background-color 0.3s ease;
-}
 
 .btn-primary {
     background-color: #3a57e8;
@@ -45,13 +147,119 @@
     transition: background-color 0.3s ease;
 }
 
-.btn-success:hover {
-    background-color: #168f4a;
-}
 .form-check-input:checked {
     background-color: #3a57e8;
     border-color: #3a57e8;
 }
 .text-danger {
     font-size: 0.875rem;
+}
+.form-check-input {
+    border-color: #6c757d; !* Default border color *!
+}
+
+.mb-3{
+    color: #3a57e8;
+}*/
+
+.suggestion-item {
+    padding: 4px 8px; /* Reduced padding */
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.suggestion-item:hover {
+    background-color: #f8f9fa;
+}
+
+.suggestions-container {
+    position: absolute;
+    z-index: 1000;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: white;
+    border: 1px solid #ced4da;
+    border-top: none;
+    border-radius: 0 0 0.375rem 0.375rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.card {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.card-title {
+    color: white;
+    text-align: center;
+}
+
+.card-header {
+    padding: 1rem; /* Reduced padding */
+    font-size: 1.25rem; /* Reduced font size */
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+    border: 2px solid #dee2e6;
+    padding: 0.5rem 0.75rem; /* Reduced padding */
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: #3a57e8;
+    box-shadow: 0 0 0 0.25rem rgba(58, 87, 232, 0.25);
+}
+
+.form-label {
+    font-size: 1.1rem; /* Reduced font size */
+}
+
+.btn-primary {
+    background-color: #3a57e8;
+    border: none;
+    padding: 0.5rem; /* Reduced padding */
+    font-size: 1.1rem; /* Reduced font size */
+    transition: background-color 0.3s ease;
+}
+
+.btn-danger {
+    border: none;
+    padding: 0.5rem; /* Reduced padding */
+    font-size: 1.1rem; /* Reduced font size */
+    transition: background-color 0.3s ease;
+}
+
+.form-check-input:checked {
+    background-color: #3a57e8;
+    border-color: #3a57e8;
+}
+
+.text-danger {
+    font-size: 0.75rem; /* Reduced font size */
+}
+
+.form-check-input {
+    border-color: #6c757d; /* Default border color */
+}
+
+.mb-3 {
+    color: #3a57e8;
+}
+
+/* Additional styles for the table */
+.table {
+    font-size: 0.875rem; /* Reduced font size */
+}
+
+.table th, .table td {
+    padding: 0.5rem; /* Reduced padding */
+}
+
+.table-bordered th, .table-bordered td {
+    border: 1px solid #dee2e6;
+}
+
+.table-responsive {
+    overflow-x: auto;
 }

@@ -1,6 +1,5 @@
 @model RealEstateSystem.Presentation.Models.PropertyViewModel
 
-
 <head>
     <style>
         /*!* Custom Styles *!
@@ -48,8 +47,8 @@
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-8">
-            <div class="card shadow-lg">
-                <div class="card-header bg-primary text-white">
+            <div style="box-shadow: 0 8px 15px #3a57e8!important;" class="card shadow-lg">
+                <div class="card-header bg-primary text-white py-3">
                     <h2 class="card-title mb-0">@Properties.CreatePropertyTitle</h2>
                 </div>
                 <div class="card-body">
@@ -84,6 +83,7 @@
                         <div class="mb-3">
                             <label asp-for="Location" class="form-label fw-bold">@Properties.PropertyLocation</label>
                             <input asp-for="Location" class="form-control" id="locationInput"/>
+                            <div class="suggestions-container" id="suggestionsContainer"></div>
                             <span class="text-danger text-small" asp-validation-for="Location"></span>
                         </div>
 
@@ -115,8 +115,8 @@
                         </div>
 
                         <!-- Submit Button -->
-                        <div style="align-content: center">
-                            <button type="submit" class="btn btn-success btn-lg">@Properties.CreateProperty</button>
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary">@Properties.CreateProperty</button>
                         </div>
                     </form>
                 </div>
@@ -128,9 +128,10 @@
 <script>
     document.addEventListener("DOMContentLoaded", function () {
         const locationInput = document.querySelector('input[name="Location"]');
-        const suggestionsContainer = document.createElement('div');
-        suggestionsContainer.className = 'suggestions-container';
-        locationInput.parentNode.appendChild(suggestionsContainer);
+        const suggestionsContainer = document.getElementById('suggestionsContainer');
+        
+        @*suggestionsContainer.className = 'suggestions-container';
+        locationInput.parentNode.appendChild(suggestionsContainer);*@
 
         locationInput.addEventListener('input', async function (e) {
             const query = e.target.value.trim();

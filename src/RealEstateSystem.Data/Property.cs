@@ -1,15 +1,27 @@
 using System;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RealEstateSystem.Data;
 
 public class Property
 {
     public int Id { get; set; }
+
+    [Column(TypeName = "nvarchar(MAX)")]
     public string? Name { get; set; }
+
+    [Column(TypeName = "nvarchar(MAX)")]
     public string? Description { get; set; }
+
+    [Column(TypeName = "nvarchar(MAX)")]
     public string? Type { get; set; }
+
+    [Column(TypeName = "nvarchar(MAX)")]
     public string? Location { get; set; }
+
+    [Column(TypeName = "nvarchar(MAX)")]
     public string? Owner { get; set; }
+
     public decimal? Price { get; set; }
     public bool IsForRent { get; set; }
     public bool IsForSale { get; set; }
