@@ -29,9 +29,9 @@
                             <label asp-for="Type" class="form-label fw-bold">@Properties.PropertyType</label>
                             <select asp-for="Type" class="form-select">
                                 <option value="">@Properties.SelectType</option>
-                                <option value="Apartment">Apartment</option>
-                                <option value="House">House</option>
-                                <option value="Office">Office</option>
+                                <option value="Apartment">@Properties.Apartment</option>
+                                <option value="House">@Properties.House</option>
+                                <option value="Office">@Properties.Office</option>
                             </select>
                             <span class="text-danger text-small" asp-validation-for="Type"></span>
                         </div>
@@ -71,9 +71,9 @@
                         </div>
 
                         <!-- Submit Button -->
-                        <div class="d-grid">
+                        <div class="text-center">
                             <button type="submit" class="btn btn-primary">@Properties.SavePropertyChanges</button>
-                            <a asp-action="Index" class="btn btn-secondary">@Properties.CancelPropertyChanges</a>
+                            <a asp-action="Index" class="btn btn-danger">@Properties.CancelPropertyChanges</a>
                         </div>
                     </form>
                 </div>

@@ -108,4 +108,16 @@
     <data name="PropertyIsForRentTd" xml:space="preserve">
         <value>Под наем</value>
     </data>
+    <data name="PropertyActions" xml:space="preserve">
+        <value>Действия</value>
+    </data>
+    <data name="Apartment" xml:space="preserve">
+        <value>апартамент</value>
+    </data>
+    <data name="House" xml:space="preserve">
+        <value>къща</value>
+    </data>
+    <data name="Office" xml:space="preserve">
+        <value>офис</value>
+    </data>
 </root>

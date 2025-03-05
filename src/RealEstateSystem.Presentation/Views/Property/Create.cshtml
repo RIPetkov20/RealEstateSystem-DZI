@@ -3,7 +3,7 @@
 
 <head>
     <style>
-        /* Custom Styles */
+        /*!* Custom Styles *!
         .card {
             border-radius: 15px;
             overflow: hidden;
@@ -41,7 +41,7 @@
         }
         .text-danger {
             font-size: 0.875rem;
-        }
+        }*/
     </style>
 </head>
 
@@ -73,9 +73,9 @@
                             <label asp-for="Type" class="form-label fw-bold">@Properties.PropertyType</label>
                             <select asp-for="Type" class="form-select">
                                 <option value="">@Properties.SelectType</option>
-                                <option value="Apartment">Apartment</option>
-                                <option value="House">House</option>
-                                <option value="Office">Office</option>
+                                <option value="Apartment">@Properties.Apartment</option>
+                                <option value="House">@Properties.House</option>
+                                <option value="Office">@Properties.Office</option>
                             </select>
                             <span class="text-danger text-small" asp-validation-for="Type"></span>
                         </div>
@@ -115,7 +115,7 @@
                         </div>
 
                         <!-- Submit Button -->
-                        <div class="d-grid">
+                        <div style="align-content: center">
                             <button type="submit" class="btn btn-success btn-lg">@Properties.CreateProperty</button>
                         </div>
                     </form>

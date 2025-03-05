@@ -69,6 +69,15 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to апартамент.
+        /// </summary>
+        public static string Apartment {
+            get {
+                return ResourceManager.GetString("Apartment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Отхвърли промените.
         /// </summary>
         public static string CancelPropertyChanges {
@@ -132,6 +141,24 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to къща.
+        /// </summary>
+        public static string House {
+            get {
+                return ResourceManager.GetString("House", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to офис.
+        /// </summary>
+        public static string Office {
+            get {
+                return ResourceManager.GetString("Office", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Имоти.
         /// </summary>
         public static string PropertiesTabTitle {
@@ -146,6 +173,15 @@ namespace RealEstateSystem.Common {
         public static string PropertiesTitle {
             get {
                 return ResourceManager.GetString("PropertiesTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Действия.
+        /// </summary>
+        public static string PropertyActions {
+            get {
+                return ResourceManager.GetString("PropertyActions", resourceCulture);
             }
         }
         
