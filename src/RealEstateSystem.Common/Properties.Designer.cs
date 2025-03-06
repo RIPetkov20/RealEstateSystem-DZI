@@ -168,7 +168,7 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Имоти.
+        ///   Looks up a localized string similar to Съществуващи имоти.
         /// </summary>
         public static string PropertiesTitle {
             get {

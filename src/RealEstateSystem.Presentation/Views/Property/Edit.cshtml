@@ -1,10 +1,21 @@
 @model RealEstateSystem.Presentation.Models.PropertyViewModel
-
+@{
+Layout = "_Layout";
+}
+<head>
+    <style>
+        .btn-primary:hover {
+            background-color: #2a46d0;}
+        .btn-danger:hover {
+            background-color: #ad2d1d;}
+    </style>
+    <link rel="stylesheet" href="css/createAndEditProperty.css">
+</head>
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card shadow-lg">
-                <div class="card-header bg-primary text-white">
+                <div class="card-header bg-primary text-white py-3">
                     <h2 class="card-title mb-0">@Properties.EditPropertyDetailsTitle</h2>
                 </div>
                 <div class="card-body">
@@ -29,9 +40,9 @@
                             <label asp-for="Type" class="form-label fw-bold">@Properties.PropertyType</label>
                             <select asp-for="Type" class="form-select">
                                 <option value="">@Properties.SelectType</option>
-                                <option value="Apartment">@Properties.Apartment</option>
-                                <option value="House">@Properties.House</option>
-                                <option value="Office">@Properties.Office</option>
+                                <option value="@Properties.Apartment">@Properties.Apartment</option>
+                                <option value="@Properties.House">@Properties.House</option>
+                                <option value="@Properties.Office">@Properties.Office</option>
                             </select>
                             <span class="text-danger text-small" asp-validation-for="Type"></span>
                         </div>

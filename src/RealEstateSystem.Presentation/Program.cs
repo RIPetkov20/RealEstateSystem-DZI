@@ -19,6 +19,7 @@ builder.Services
         {
             options.LoginPath = "/login";
             options.LogoutPath = "/logout";
+            options.Cookie.Path = "/";
         });
 
 builder.Services.AddControllersWithViews();

@@ -2,14 +2,32 @@ body {
     background-color: #f8f9fa;
 }
 
+.conatiner-fluid {
+    margin-top: 2%!important;
+}
 .card {
     border-radius: 10px;
     border: none;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
+.card-header {
+    padding: 1.6rem; /* Consistent padding with the table */
+    font-size: 1.25rem;
+  /* Optional: Add background color to match the design */
+    color: white; /* Ensure text is visible */
+    border-bottom: 1px solid #dee2e6; /* Optional: Add a border to separate header and body */
+}
+.card-body {
+    padding: 1.5rem; /* Match the padding of the card-header */
+}
 
+.table-responsive {
+    margin: 0; /* Remove any default margin */
+}
 .table {
-    margin-bottom: 0;
+    width: 100%; /* Ensure the table takes full width */
+    margin-bottom: 0; /* Remove default margin */
+    border-radius: 20px;
 }
 
 .table thead tr th {
@@ -18,13 +36,22 @@ body {
     font-weight: 600;
     padding: 1rem;
     text-align: center;
+    vertical-align: middle;
     white-space: normal;
     word-wrap: break-word;
 }
-
+.table th, .table td {
+    padding: 0.5rem; /* Consistent padding with the header */
+}
+.header-title {
+    display: flex;
+    align-items: center; /* Align items vertically */
+    padding: 0.2rem;
+}
 .table tbody td {
     padding: 1rem;
     vertical-align: middle;
+    background-color: #f8f9fa;
 }
 
 .table-hover tbody tr:hover {
@@ -42,7 +69,7 @@ body {
 }
 
 .btn {
-    font-size: 0.875rem;
+    font-size: 1.1rem;
     padding: 0.5rem 1rem;
     border-radius: 8px;
     display: inline-flex;
@@ -53,6 +80,7 @@ body {
 .btn-primary {
     background-color: #3a57e8;
     border: none;
+    margin-left: auto;
 }
 
 .btn-primary:hover {
@@ -83,8 +111,22 @@ body {
 }
 
 /* Scrollable Description Column */
+td:nth-child(1) {
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* On Hover, Enable Scrolling */
+td:nth-child(1):hover {
+    white-space: normal;
+    overflow-y: auto;
+    max-height: 100px;
+    display: block;
+}
 td:nth-child(2) {
-    max-width: 150px;
+    max-width: 140px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -92,6 +134,21 @@ td:nth-child(2) {
 
 /* On Hover, Enable Scrolling */
 td:nth-child(2):hover {
+    white-space: normal;
+    overflow-y: auto;
+    max-height: 100px;
+    display: block;
+}
+
+td:nth-child(5) {
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* On Hover, Enable Scrolling */
+td:nth-child(5):hover {
     white-space: normal;
     overflow-y: auto;
     max-height: 100px;

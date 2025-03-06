@@ -25,6 +25,7 @@ public class HomeController : Controller
 
     [HttpGet("/")]
     [Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
+    [AllowAnonymous]
     public IActionResult Index()
     {
         var viewModel = new IndexViewModel

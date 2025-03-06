@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using AutoMapper;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -15,6 +16,7 @@ namespace RealEstateSystem.Presentation.Controllers;
 public class PropertyController : Controller
     {
         private readonly IPropertyService propertyService;
+        private readonly int pageSize = 10;
 
         public PropertyController(IPropertyService propertyService)
         {
@@ -22,6 +24,51 @@ public class PropertyController : Controller
         }
 
         [HttpGet("/index")]
+        public async Task<IActionResult> Index(int page = 1)
+        {
+            // Fetch all properties from the service
+            var properties = await this.propertyService.GetAllPropertiesAsync();
+
+            // Convert to a list for counting and pagination
+            var propertyList = properties.ToList();
+
+            // Calculate pagination details
+            var totalItems = propertyList.Count;
+            var pagedProperties = propertyList
+                .Skip((page - 1) * this.pageSize)
+                .Take(this.pageSize)
+                .ToList();
+
+            // Map to ViewModel
+            var viewModels = pagedProperties.Select(property => new PropertyViewModel
+            {
+                Id = property.Id,
+                Name = property.Name,
+                Description = property.Description,
+                Type = property.Type,
+                Location = property.Location,
+                Owner = property.Owner,
+                Price = property.Price,
+                IsForRent = property.IsForRent,
+                IsForSale = property.IsForSale,
+            }).ToList();
+
+            // Create the ViewModel with pagination info
+            var model = new PropertyListViewModel
+            {
+                Properties = viewModels,
+                PagingInfo = new PagingInfo
+                {
+                    CurrentPage = page,
+                    ItemsPerPage = this.pageSize,
+                    TotalItems = totalItems,
+                },
+            };
+
+            return this.View(model);
+        }
+
+        /*[HttpGet("/index")]
         public async Task<IActionResult> Index()
         {
             var properties = await this.propertyService.GetAllPropertiesAsync();
@@ -44,7 +91,7 @@ public class PropertyController : Controller
             }
 
             return this.View(viewModels);
-        }
+        }*/
 
         [HttpGet("/create")]
         public IActionResult Create()

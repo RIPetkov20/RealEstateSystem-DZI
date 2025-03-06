@@ -17105,9 +17105,10 @@ thead, tbody, tfoot, tr, td, th {
           align-items: center;
 }
 .nav .navbar-brand .logo-title {
-  margin-left: 1rem;
+  margin-left: 0rem;
   color: var(--bs-heading-color);
   margin-bottom: 0;
+  word-wrap: break-word;
   z-index: 1;
 }
 .nav .sidebar-toggle {

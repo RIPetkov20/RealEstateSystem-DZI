@@ -221,6 +221,7 @@ body {
     padding: 0.5rem; /* Reduced padding */
     font-size: 1.1rem; /* Reduced font size */
     transition: background-color 0.3s ease;
+    width: 30%;
 }
 
 .btn-danger {
@@ -236,7 +237,7 @@ body {
 }
 
 .text-danger {
-    font-size: 0.75rem; /* Reduced font size */
+    font-size: 1.1rem; /* Reduced font size */
 }
 
 .form-check-input {
