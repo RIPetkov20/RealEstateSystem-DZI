@@ -28,6 +28,7 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddData(builder.Configuration);
 builder.Services.AddServices(builder.Configuration);
+
 builder.Services.AddScoped<IPropertyService, PropertyService>();
 
 builder.Services.AddMvc();

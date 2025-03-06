@@ -37,7 +37,7 @@
                                  <input type="password" asp-for="Password" class="form-control" id="password">
                                  <span class="text-danger text-small" asp-validation-for="Password"></span>
                               </div>
-                              <p>Your password must be at least 6 characters with at least one upper letter and one special character</p>
+                              <p>Вашата парола трябва да е от поне 6 знака с поне една главна буква и един специален знак</p>
                            </div>
                            <div class="col-12">
                               <div class="form-group">
@@ -51,7 +51,7 @@
                            <button type="submit" class="btn btn-primary w-100">@T.RegisterButtonText</button>
                         </div>
                         <p class="mt-2 text-center">
-                           Вече имате акаунт? <a href="@Url.Action("Login")" class="text-underline">@T.LoginLinkText</a>
+                           Вече имате акаунт? <a href="@Url.Action("Login")" class="">@T.LoginLinkText</a>
                         </p>
                      </form>
                   </div>
