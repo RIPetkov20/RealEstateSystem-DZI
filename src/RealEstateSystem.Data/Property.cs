@@ -14,6 +14,9 @@ public class Property
     public string? Description { get; set; }
 
     [Column(TypeName = "nvarchar(MAX)")]
+    public string? Area { get; set; }
+
+    [Column(TypeName = "nvarchar(MAX)")]
     public string? Type { get; set; }
 
     [Column(TypeName = "nvarchar(MAX)")]

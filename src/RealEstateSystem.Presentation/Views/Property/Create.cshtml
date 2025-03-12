@@ -65,6 +65,18 @@ Layout = "_Layout";
                             <span class="text-danger " asp-validation-for="Name"></span>
                         </div>
 
+                        <div class="mb-3">
+                            <label asp-for="SelectedArea" class="form-label fw-bold">@Properties.PropertyArea</label>
+                            <select asp-for="SelectedArea" class="form-select">
+                                <option value="">@Properties.Select</option>
+                                @foreach (var area in Model.AvailableAreas)
+                                {
+                                <option value="@area">@area</option>
+                                }
+                            </select>
+                            <span class="text-danger text-small" asp-validation-for="Type"></span>
+                        </div>
+                        
                         <!-- Property Description -->
                         <div class="mb-3">
                             <label asp-for="Description" class="form-label fw-bold">@Properties.PropertyDescription</label>
@@ -76,7 +88,7 @@ Layout = "_Layout";
                         <div class="mb-3">
                             <label asp-for="Type" class="form-label fw-bold">@Properties.PropertyType</label>
                             <select asp-for="Type" class="form-select">
-                                <option value="">@Properties.SelectType</option>
+                                <option value="">@Properties.Select</option>
                                 <option value="@Properties.Apartment">@Properties.Apartment</option>
                                 <option value="@Properties.House">@Properties.House</option>
                                 <option value="@Properties.Office">@Properties.Office</option>

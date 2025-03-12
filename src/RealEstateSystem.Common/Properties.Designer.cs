@@ -186,6 +186,15 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Област.
+        /// </summary>
+        public static string PropertyArea {
+            get {
+                return ResourceManager.GetString("PropertyArea", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Описание.
         /// </summary>
         public static string PropertyDescription {
@@ -357,11 +366,11 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Изберете вид.
+        ///   Looks up a localized string similar to Изберете.
         /// </summary>
-        public static string SelectType {
+        public static string Select {
             get {
-                return ResourceManager.GetString("SelectType", resourceCulture);
+                return ResourceManager.GetString("Select", resourceCulture);
             }
         }
     }

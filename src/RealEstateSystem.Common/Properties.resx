@@ -96,8 +96,8 @@
     <data name="ChooseFromPropertyOptions" xml:space="preserve">
         <value>Изберете една от опциите за дейността на имота</value>
     </data>
-    <data name="SelectType" xml:space="preserve">
-        <value>Изберете вид</value>
+    <data name="Select" xml:space="preserve">
+        <value>Изберете</value>
     </data>
     <data name="PropertyIsForRentOrForSale" xml:space="preserve">
         <value>Под наем/В продажба</value>
@@ -119,5 +119,8 @@
     </data>
     <data name="Office" xml:space="preserve">
         <value>офис</value>
+    </data>
+    <data name="PropertyArea" xml:space="preserve">
+        <value>Област</value>
     </data>
 </root>

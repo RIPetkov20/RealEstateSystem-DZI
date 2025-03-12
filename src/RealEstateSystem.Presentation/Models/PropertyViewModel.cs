@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace RealEstateSystem.Presentation.Models;
@@ -10,6 +11,11 @@ public class PropertyViewModel
     ErrorMessageResourceType = typeof(Common.Properties),
     ErrorMessageResourceName = "PropertyNameIsRequiredErrorMessage")]
     public string? Name { get; set; }
+
+    [Required]
+    public string? SelectedArea { get; set; }
+
+    public List<string> AvailableAreas { get; set; } = new List<string>();
 
     [Required(
         ErrorMessageResourceType = typeof(Common.Properties),

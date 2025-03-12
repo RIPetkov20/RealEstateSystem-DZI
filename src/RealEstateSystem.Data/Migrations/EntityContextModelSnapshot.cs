@@ -296,6 +296,9 @@ namespace RealEstateSystem.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("Area")
+                        .HasColumnType("nvarchar(MAX)");
+
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(MAX)");
 

@@ -11,4 +11,5 @@ public interface IPropertyService
     Task AddPropertyAsync(Models.Property propertyDto);
     Task UpdatePropertyAsync(Models.Property propertyDto);
     Task<StandardResult> DeletePropertyAsync(int id);
+    List<string> GetPropertyAreas();
 }

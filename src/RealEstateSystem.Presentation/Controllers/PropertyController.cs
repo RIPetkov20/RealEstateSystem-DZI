@@ -45,6 +45,7 @@ public class PropertyController : Controller
                 Id = property.Id,
                 Name = property.Name,
                 Description = property.Description,
+                SelectedArea = property.Area,
                 Type = property.Type,
                 Location = property.Location,
                 Owner = property.Owner,
@@ -96,7 +97,11 @@ public class PropertyController : Controller
         [HttpGet("/create")]
         public IActionResult Create()
         {
-            return this.View();
+            var viewModel = new PropertyViewModel
+            {
+                AvailableAreas = this.propertyService.GetPropertyAreas(), // Fetch available areas
+            };
+            return this.View(viewModel);
         }
 
         [HttpPost("/create")]
@@ -104,13 +109,15 @@ public class PropertyController : Controller
         {
             if (!this.ModelState.IsValid)
             {
+                viewModel.AvailableAreas = this.propertyService.GetPropertyAreas(); // Reload types if validation fails
                 return this.View(viewModel);
             }
 
-            var model = new Property
+            var property = new Property
             {
                 Id = viewModel.Id,
                 Name = viewModel.Name,
+                Area = viewModel.SelectedArea,
                 Description = viewModel.Description,
                 Type = viewModel.Type,
                 Location = viewModel.Location,
@@ -120,7 +127,7 @@ public class PropertyController : Controller
                 IsForSale = viewModel.IsForSale,
             };
 
-            await this.propertyService.AddPropertyAsync(model);
+            await this.propertyService.AddPropertyAsync(property);
             return this.RedirectToAction("Index");
         }
 

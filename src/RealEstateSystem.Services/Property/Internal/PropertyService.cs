@@ -25,6 +25,7 @@ public class PropertyService : IPropertyService
             {
                 Id = p.Id,
                 Name = p.Name,
+                Area = p.Area,
                 Description = p.Description,
                 Type = p.Type,
                 Location = p.Location,
@@ -47,6 +48,7 @@ public class PropertyService : IPropertyService
             {
                 Id = property.Id,
                 Name = property.Name,
+                Area = property.Area,
                 Description = property.Description,
                 Type = property.Type,
                 Location = property.Location,
@@ -62,6 +64,7 @@ public class PropertyService : IPropertyService
             var property = new Data.Property
             {
                 Name = propertyModel.Name,
+                Area = propertyModel.Area,
                 Description = propertyModel.Description,
                 Type = propertyModel.Type,
                 Location = propertyModel.Location,
@@ -107,5 +110,38 @@ public class PropertyService : IPropertyService
             }
 
             return StandardResult.UnsuccessfulResult("Error during deleting course");
+        }
+
+        public List<string> GetPropertyAreas()
+        {
+            return new List<string>
+                {
+                    "Бургас",
+                    "Варна",
+                    "Велико Търново",
+                    "Видин",
+                    "Враца",
+                    "Габрово",
+                    "Добрич",
+                    "Кърджали",
+                    "Кюстендил",
+                    "Ловеч",
+                    "Монтана",
+                    "Пазарджик",
+                    "Перник",
+                    "Плевен",
+                    "Пловдив",
+                    "Разград",
+                    "Русе",
+                    "Силистра",
+                    "Сливен",
+                    "Смолян",
+                    "София",
+                    "Стара Загора",
+                    "Търговище",
+                    "Хасково",
+                    "Шумен",
+                    "Ямбол",
+                };
         }
     }
