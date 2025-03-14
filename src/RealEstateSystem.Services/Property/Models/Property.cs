@@ -4,7 +4,8 @@ public class Property
 {
     public int Id { get; set; }
     public string? Name { get; set; }
-    public string? Area { get; set; }
+    public int? AreaId { get; set; }
+    public string? AreaName { get; set; }
     public string? Description { get; set; }
     public string? Type { get; set; }
     public string? Location { get; set; }

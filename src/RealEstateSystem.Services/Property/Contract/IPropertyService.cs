@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Essentials.Results;
+using RealEstateSystem.Data;
+using RealEstateSystem.Services.Property.Models;
 
 namespace RealEstateSystem.Services.Property.Contract;
 
@@ -11,5 +13,5 @@ public interface IPropertyService
     Task AddPropertyAsync(Models.Property propertyDto);
     Task UpdatePropertyAsync(Models.Property propertyDto);
     Task<StandardResult> DeletePropertyAsync(int id);
-    List<string> GetPropertyAreas();
+    Task<List<Area>> GetPropertyAreasAsync();
 }

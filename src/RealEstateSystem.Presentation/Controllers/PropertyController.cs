@@ -45,7 +45,7 @@ public class PropertyController : Controller
                 Id = property.Id,
                 Name = property.Name,
                 Description = property.Description,
-                SelectedArea = property.Area,
+                AreaId = property.AreaId,
                 Type = property.Type,
                 Location = property.Location,
                 Owner = property.Owner,
@@ -95,11 +95,11 @@ public class PropertyController : Controller
         }*/
 
         [HttpGet("/create")]
-        public IActionResult Create()
+        public async Task<IActionResult> Create()
         {
             var viewModel = new PropertyViewModel
             {
-                AvailableAreas = this.propertyService.GetPropertyAreas(), // Fetch available areas
+                AvailableAreas = await this.propertyService.GetPropertyAreasAsync(), // Fetch available areas
             };
             return this.View(viewModel);
         }
@@ -109,7 +109,7 @@ public class PropertyController : Controller
         {
             if (!this.ModelState.IsValid)
             {
-                viewModel.AvailableAreas = this.propertyService.GetPropertyAreas(); // Reload types if validation fails
+                viewModel.AvailableAreas = await this.propertyService.GetPropertyAreasAsync(); // Reload types if validation fails
                 return this.View(viewModel);
             }
 
@@ -117,7 +117,7 @@ public class PropertyController : Controller
             {
                 Id = viewModel.Id,
                 Name = viewModel.Name,
-                Area = viewModel.SelectedArea,
+                AreaId = viewModel.AreaId,
                 Description = viewModel.Description,
                 Type = viewModel.Type,
                 Location = viewModel.Location,

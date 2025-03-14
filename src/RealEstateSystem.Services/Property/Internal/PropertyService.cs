@@ -6,6 +6,7 @@ using Essentials.Results;
 using Microsoft.EntityFrameworkCore;
 using RealEstateSystem.Data;
 using RealEstateSystem.Services.Property.Contract;
+using RealEstateSystem.Services.Property.Models;
 
 namespace RealEstateSystem.Services.Property.Internal;
 
@@ -20,12 +21,15 @@ public class PropertyService : IPropertyService
 
         public async Task<IEnumerable<Models.Property>> GetAllPropertiesAsync()
         {
-            var properties = await this.context.Properties.ToListAsync();
+            var properties = await this.context.Properties
+                .Include(p => p.Area) // Include Area navigation property
+                .ToListAsync();
             return properties.Select(p => new Models.Property
             {
                 Id = p.Id,
                 Name = p.Name,
-                Area = p.Area,
+                AreaId = p.AreaId,
+                AreaName = p.Area?.Name,
                 Description = p.Description,
                 Type = p.Type,
                 Location = p.Location,
@@ -38,7 +42,9 @@ public class PropertyService : IPropertyService
 
         public async Task<Models.Property?> GetPropertyByIdAsync(int id)
         {
-            var property = await this.context.Properties.FindAsync(id);
+            var property = await this.context.Properties
+                .Include(p => p.Area) // Include Area entity
+                .FirstOrDefaultAsync(p => p.Id == id);
             if (property == null)
             {
                 return null;
@@ -48,7 +54,8 @@ public class PropertyService : IPropertyService
             {
                 Id = property.Id,
                 Name = property.Name,
-                Area = property.Area,
+                AreaId = property.AreaId,
+                AreaName = property.Area != null ? property.Area.Name : null,
                 Description = property.Description,
                 Type = property.Type,
                 Location = property.Location,
@@ -59,12 +66,17 @@ public class PropertyService : IPropertyService
             };
         }
 
+        public async Task<List<Area>> GetPropertyAreasAsync()
+        {
+            return await this.context.Areas.ToListAsync();
+        }
+
         public async Task AddPropertyAsync(Models.Property propertyModel)
         {
             var property = new Data.Property
             {
                 Name = propertyModel.Name,
-                Area = propertyModel.Area,
+                AreaId = propertyModel.AreaId,
                 Description = propertyModel.Description,
                 Type = propertyModel.Type,
                 Location = propertyModel.Location,
@@ -110,38 +122,5 @@ public class PropertyService : IPropertyService
             }
 
             return StandardResult.UnsuccessfulResult("Error during deleting course");
-        }
-
-        public List<string> GetPropertyAreas()
-        {
-            return new List<string>
-                {
-                    "Бургас",
-                    "Варна",
-                    "Велико Търново",
-                    "Видин",
-                    "Враца",
-                    "Габрово",
-                    "Добрич",
-                    "Кърджали",
-                    "Кюстендил",
-                    "Ловеч",
-                    "Монтана",
-                    "Пазарджик",
-                    "Перник",
-                    "Плевен",
-                    "Пловдив",
-                    "Разград",
-                    "Русе",
-                    "Силистра",
-                    "Сливен",
-                    "Смолян",
-                    "София",
-                    "Стара Загора",
-                    "Търговище",
-                    "Хасково",
-                    "Шумен",
-                    "Ямбол",
-                };
         }
     }

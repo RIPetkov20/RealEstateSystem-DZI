@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RealEstateSystem.Data;
@@ -12,9 +13,10 @@ public class Property
 
     [Column(TypeName = "nvarchar(MAX)")]
     public string? Description { get; set; }
+    public int? AreaId { get; set; }
 
     [Column(TypeName = "nvarchar(MAX)")]
-    public string? Area { get; set; }
+    public Area? Area { get; set; }
 
     [Column(TypeName = "nvarchar(MAX)")]
     public string? Type { get; set; }

@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using RealEstateSystem.Data;
+using RealEstateSystem.Services.Property.Models;
 
 namespace RealEstateSystem.Presentation.Models;
 
@@ -13,9 +15,8 @@ public class PropertyViewModel
     public string? Name { get; set; }
 
     [Required]
-    public string? SelectedArea { get; set; }
-
-    public List<string> AvailableAreas { get; set; } = new List<string>();
+    public int? AreaId { get; set; }
+    public List<Area> AvailableAreas { get; set; } = new List<Area>();
 
     [Required(
         ErrorMessageResourceType = typeof(Common.Properties),

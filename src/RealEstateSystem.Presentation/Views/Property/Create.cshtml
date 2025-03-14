@@ -66,12 +66,12 @@ Layout = "_Layout";
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="SelectedArea" class="form-label fw-bold">@Properties.PropertyArea</label>
-                            <select asp-for="SelectedArea" class="form-select">
+                            <label asp-for="AreaId" class="form-label fw-bold">@Properties.PropertyArea</label>
+                            <select asp-for="AreaId" class="form-select">
                                 <option value="">@Properties.Select</option>
                                 @foreach (var area in Model.AvailableAreas)
                                 {
-                                <option value="@area">@area</option>
+                                <option value="@area.Id">@area.Name</option>
                                 }
                             </select>
                             <span class="text-danger text-small" asp-validation-for="Type"></span>
