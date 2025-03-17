@@ -29,11 +29,11 @@
                     <thead>
                     <tr>
                         <th>@Properties.PropertyName</th>
-                        <th>@Properties.PropertyDescription</th>
+                        @*<th>@Properties.PropertyDescription</th>*@
                         <th>@Properties.PropertyArea</th>
                         <th>@Properties.PropertyType</th>
                         <th>@Properties.PropertyLocation</th>
-                        <th>@Properties.PropertyOwner</th>
+                        @*<th>@Properties.PropertyOwner</th>*@
                         <th>@Properties.PropertyPrice</th>
                         <th>@Properties.PropertyIsForRentOrForSale</th>
                         <th>@Properties.PropertyActions</th>
@@ -46,11 +46,11 @@
                     {
                     <tr>
                         <td>@property.Name</td>
-                        <td>@property.Description</td>
-                        <td>@property.SelectedArea</td>
-                        <td>@property.Type</td>
+                        @*<td>@property.Description</td>*@
+                        <td>@property.AreaName</td>
+                        <td>@property.PropertyTypeName</td>
                         <td>@property.Location</td>
-                        <td>@property.Owner</td>
+                        @*<td>@property.Owner</td>*@
                         <td>@property.Price лв.</td>
                         <td>
                             @if (property.IsForSale)

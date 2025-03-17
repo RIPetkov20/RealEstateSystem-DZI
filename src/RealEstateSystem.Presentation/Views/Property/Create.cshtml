@@ -74,7 +74,7 @@ Layout = "_Layout";
                                 <option value="@area.Id">@area.Name</option>
                                 }
                             </select>
-                            <span class="text-danger text-small" asp-validation-for="Type"></span>
+                            <span class="text-danger text-small" asp-validation-for="AreaId"></span>
                         </div>
                         
                         <!-- Property Description -->
@@ -86,14 +86,15 @@ Layout = "_Layout";
 
                         <!-- Property Type -->
                         <div class="mb-3">
-                            <label asp-for="Type" class="form-label fw-bold">@Properties.PropertyType</label>
-                            <select asp-for="Type" class="form-select">
+                            <label asp-for="PropertyTypeId" class="form-label fw-bold">@Properties.PropertyType</label>
+                            <select asp-for="PropertyTypeId" class="form-select">
                                 <option value="">@Properties.Select</option>
-                                <option value="@Properties.Apartment">@Properties.Apartment</option>
-                                <option value="@Properties.House">@Properties.House</option>
-                                <option value="@Properties.Office">@Properties.Office</option>
+                                @foreach (var propertyType in Model.AvailablePropertyTypes)
+                                    {
+                                <option value="@propertyType.Id">@propertyType.Name</option>
+                                }
                             </select>
-                            <span class="text-danger text-small" asp-validation-for="Type"></span>
+                            <span class="text-danger text-small" asp-validation-for="PropertyTypeId"></span>
                         </div>
 
                         <!-- Property Location -->

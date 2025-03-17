@@ -14,8 +14,11 @@ public class PropertyViewModel
     ErrorMessageResourceName = "PropertyNameIsRequiredErrorMessage")]
     public string? Name { get; set; }
 
-    [Required]
+    [Required(
+        ErrorMessageResourceType = typeof(Common.Properties),
+        ErrorMessageResourceName = "PropertyAreaIsRequiredErrorMessage")]
     public int? AreaId { get; set; }
+    public string? AreaName { get; set; }
     public List<Area> AvailableAreas { get; set; } = new List<Area>();
 
     [Required(
@@ -26,7 +29,9 @@ public class PropertyViewModel
     [Required(
         ErrorMessageResourceType = typeof(Common.Properties),
         ErrorMessageResourceName = "PropertyTypeIsRequiredErrorMessage")]
-    public string? Type { get; set; }
+    public int? PropertyTypeId { get; set; }
+    public string? PropertyTypeName { get; set; }
+    public List<PropertyType> AvailablePropertyTypes { get; set; } = new List<PropertyType>();
 
     [Required(
         ErrorMessageResourceType = typeof(Common.Properties),

@@ -23,6 +23,7 @@ public class PropertyService : IPropertyService
         {
             var properties = await this.context.Properties
                 .Include(p => p.Area) // Include Area navigation property
+                .Include(p => p.PropertyType)
                 .ToListAsync();
             return properties.Select(p => new Models.Property
             {
@@ -31,7 +32,8 @@ public class PropertyService : IPropertyService
                 AreaId = p.AreaId,
                 AreaName = p.Area?.Name,
                 Description = p.Description,
-                Type = p.Type,
+                PropertyTypeId = p.PropertyTypeId,
+                PropertyTypeName = p.PropertyType?.Name,
                 Location = p.Location,
                 Owner = p.Owner,
                 Price = p.Price!.Value,
@@ -43,7 +45,8 @@ public class PropertyService : IPropertyService
         public async Task<Models.Property?> GetPropertyByIdAsync(int id)
         {
             var property = await this.context.Properties
-                .Include(p => p.Area) // Include Area entity
+                .Include(p => p.Area)
+                .Include(p => p.PropertyType) // Include Area entity
                 .FirstOrDefaultAsync(p => p.Id == id);
             if (property == null)
             {
@@ -57,7 +60,8 @@ public class PropertyService : IPropertyService
                 AreaId = property.AreaId,
                 AreaName = property.Area != null ? property.Area.Name : null,
                 Description = property.Description,
-                Type = property.Type,
+                PropertyTypeId = property.PropertyTypeId,
+                PropertyTypeName = property.PropertyType != null ? property.PropertyType.Name : null,
                 Location = property.Location,
                 Owner = property.Owner,
                 Price = property.Price!.Value,
@@ -71,6 +75,11 @@ public class PropertyService : IPropertyService
             return await this.context.Areas.ToListAsync();
         }
 
+        public async Task<List<PropertyType>> GetPropertyTypesAsync()
+        {
+            return await this.context.PropertyTypes.ToListAsync();
+        }
+
         public async Task AddPropertyAsync(Models.Property propertyModel)
         {
             var property = new Data.Property
@@ -78,7 +87,7 @@ public class PropertyService : IPropertyService
                 Name = propertyModel.Name,
                 AreaId = propertyModel.AreaId,
                 Description = propertyModel.Description,
-                Type = propertyModel.Type,
+                PropertyTypeId = propertyModel.PropertyTypeId,
                 Location = propertyModel.Location,
                 Owner = propertyModel.Owner,
                 Price = propertyModel.Price!.Value,
@@ -100,7 +109,7 @@ public class PropertyService : IPropertyService
 
             property.Name = propertyModel.Name;
             property.Description = propertyModel.Description;
-            property.Type = propertyModel.Type;
+            property.PropertyTypeId = propertyModel.PropertyTypeId;
             property.Location = propertyModel.Location;
             property.Owner = propertyModel.Owner;
             property.Price = propertyModel.Price;

@@ -46,7 +46,9 @@ public class PropertyController : Controller
                 Name = property.Name,
                 Description = property.Description,
                 AreaId = property.AreaId,
-                Type = property.Type,
+                AreaName = property.AreaName,
+                PropertyTypeId = property.PropertyTypeId,
+                PropertyTypeName = property.PropertyTypeName,
                 Location = property.Location,
                 Owner = property.Owner,
                 Price = property.Price,
@@ -100,6 +102,7 @@ public class PropertyController : Controller
             var viewModel = new PropertyViewModel
             {
                 AvailableAreas = await this.propertyService.GetPropertyAreasAsync(), // Fetch available areas
+                AvailablePropertyTypes = await this.propertyService.GetPropertyTypesAsync(),
             };
             return this.View(viewModel);
         }
@@ -110,6 +113,7 @@ public class PropertyController : Controller
             if (!this.ModelState.IsValid)
             {
                 viewModel.AvailableAreas = await this.propertyService.GetPropertyAreasAsync(); // Reload types if validation fails
+                viewModel.AvailablePropertyTypes = await this.propertyService.GetPropertyTypesAsync(); // Reload types if validation fails
                 return this.View(viewModel);
             }
 
@@ -119,7 +123,7 @@ public class PropertyController : Controller
                 Name = viewModel.Name,
                 AreaId = viewModel.AreaId,
                 Description = viewModel.Description,
-                Type = viewModel.Type,
+                PropertyTypeId = viewModel.PropertyTypeId,
                 Location = viewModel.Location,
                 Owner = viewModel.Owner,
                 Price = viewModel.Price!.Value,
@@ -145,7 +149,8 @@ public class PropertyController : Controller
                     Id = dto.Id,
                     Name = dto.Name,
                     Description = dto.Description,
-                    Type = dto.Type,
+                    AreaId = dto.AreaId,
+                    PropertyTypeId = dto.PropertyTypeId,
                     Location = dto.Location,
                     Owner = dto.Owner,
                     Price = dto.Price,
@@ -171,7 +176,8 @@ public class PropertyController : Controller
                 Id = viewModel.Id,
                 Name = viewModel.Name,
                 Description = viewModel.Description,
-                Type = viewModel.Type,
+                AreaId = viewModel.AreaId,
+                PropertyTypeId = viewModel.PropertyTypeId,
                 Location = viewModel.Location,
                 Owner = viewModel.Owner,
                 Price = viewModel.Price!.Value,
@@ -197,7 +203,7 @@ public class PropertyController : Controller
                     Id = dto.Id,
                     Name = dto.Name,
                     Description = dto.Description,
-                    Type = dto.Type,
+                    PropertyTypeName = dto.PropertyTypeName,
                     Location = dto.Location,
                     Owner = dto.Owner,
                     Price = dto.Price!.Value,

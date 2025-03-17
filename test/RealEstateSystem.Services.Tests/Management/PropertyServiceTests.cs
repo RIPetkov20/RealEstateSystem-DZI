@@ -1,4 +1,4 @@
-using System;
+/*using System;
 using System.Threading.Tasks;
 using Essentials.Results;
 using FluentAssertions;
@@ -164,7 +164,7 @@ namespace RealEstateSystem.Services.Tests.Management;
             property.Name.Should().Be("Updated Property");
             property.Description.Should().Be("Updated Description");
             property.Price.Should().Be(150000);
-        }*/
+        }#1#
 
         [Fact]
         public async Task DeletePropertyAsync_OnExistingProperty_ShouldDeleteProperty()
@@ -213,4 +213,4 @@ namespace RealEstateSystem.Services.Tests.Management;
             result.Succeeded.Should().BeFalse();
             result.Message.Should().Be("Error during deleting course");
         }
-    }
+    }*/

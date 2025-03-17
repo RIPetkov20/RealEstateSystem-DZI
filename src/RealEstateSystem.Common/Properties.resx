@@ -123,4 +123,7 @@
     <data name="PropertyArea" xml:space="preserve">
         <value>Област</value>
     </data>
+    <data name="PropertyAreaIsRequiredErrorMessage" xml:space="preserve">
+        <value>Областта е задължително поле</value>
+    </data>
 </root>

@@ -195,6 +195,15 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Областта е задължително поле.
+        /// </summary>
+        public static string PropertyAreaIsRequiredErrorMessage {
+            get {
+                return ResourceManager.GetString("PropertyAreaIsRequiredErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Описание.
         /// </summary>
         public static string PropertyDescription {
