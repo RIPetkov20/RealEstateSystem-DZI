@@ -30,7 +30,7 @@
                     <tr>
                         <th>@Properties.PropertyName</th>
                         @*<th>@Properties.PropertyDescription</th>*@
-                        <th>@Properties.PropertyArea</th>
+                        @*<th>@Properties.PropertyArea</th>*@
                         <th>@Properties.PropertyType</th>
                         <th>@Properties.PropertyLocation</th>
                         @*<th>@Properties.PropertyOwner</th>*@
@@ -47,11 +47,11 @@
                     <tr>
                         <td>@property.Name</td>
                         @*<td>@property.Description</td>*@
-                        <td>@property.AreaName</td>
+                        @*<td>@property.AreaName</td>*@
                         <td>@property.PropertyTypeName</td>
                         <td>@property.Location</td>
                         @*<td>@property.Owner</td>*@
-                        <td>@property.Price лв.</td>
+                        <td>@property.Price €</td>
                         <td>
                             @if (property.IsForSale)
                             {
@@ -60,6 +60,15 @@
                             else
                             {
                                 <span>@Properties.PropertyIsForRentTd</span>
+                            }
+                            @if (!string.IsNullOrEmpty(property.ImagePath))
+                            {
+                                <p>Image Path: @property.ImagePath</p>
+                            <img src="~/@property.ImagePath" alt="Property Image" class="img-fluid" />
+                            }
+                            else
+                            {
+                            <span>No image available</span>
                             }
                         </td>
                         <td>

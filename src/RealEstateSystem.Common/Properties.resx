@@ -126,4 +126,55 @@
     <data name="PropertyAreaIsRequiredErrorMessage" xml:space="preserve">
         <value>Областта е задължително поле</value>
     </data>
+    <data name="PropertySpace" xml:space="preserve">
+        <value>Площ</value>
+    </data>
+    <data name="PropertyConstructionType" xml:space="preserve">
+        <value>Вид строителство</value>
+    </data>
+    <data name="PropertyYearOfConstruction" xml:space="preserve">
+        <value>Година на строителство</value>
+    </data>
+    <data name="PropertyDegreeOfCompletion" xml:space="preserve">
+        <value>Степен на завършеност</value>
+    </data>
+    <data name="PropertyFloor" xml:space="preserve">
+        <value>Етажност</value>
+    </data>
+    <data name="PropertyFloorNumber" xml:space="preserve">
+        <value>Номер на етаж</value>
+    </data>
+    <data name="PropertyYard" xml:space="preserve">
+        <value>Двор (площ)</value>
+    </data>
+    <data name="ChooseFromPropertySpecialities" xml:space="preserve">
+        <value>Изберете особеностите на имота</value>
+    </data>
+    <data name="PropertyIsFurnished" xml:space="preserve">
+        <value>Обзаведен</value>
+    </data>
+    <data name="PropertyIsUnfurnished" xml:space="preserve">
+        <value>Необзаведен</value>
+    </data>
+    <data name="PropertyIsSeaPanorama" xml:space="preserve">
+        <value>Панорамна гледка към морето</value>
+    </data>
+    <data name="PropertyIsMountainPanorama" xml:space="preserve">
+        <value>Панорамна гледка към планината</value>
+    </data>
+    <data name="PropertyIsGarageOrParkingSpace" xml:space="preserve">
+        <value>Гараж/Паркомясто</value>
+    </data>
+    <data name="PropertyIsAfterRepair" xml:space="preserve">
+        <value>След ремонт</value>
+    </data>
+    <data name="PropertyIsForRepair" xml:space="preserve">
+        <value>За ремонт</value>
+    </data>
+    <data name="PropertyIsInAClosedComplex" xml:space="preserve">
+        <value>В затворен комплекс</value>
+    </data>
+    <data name="PropertyIsGasified" xml:space="preserve">
+        <value>Газифициран</value>
+    </data>
 </root>

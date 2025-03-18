@@ -16,4 +16,7 @@ public class RealEstateDbContext : IdentityDbContext<ApplicationUser, Applicatio
     public DbSet<PropertyType> PropertyTypes { get; set; }
     public DbSet<Contract> Contracts { get; set; }
     public DbSet<Area> Areas { get; set; }
+    public DbSet<ConstructionType> ConstructionTypes { get; set; }
+    public DbSet<DegreeOfCompletion> DegreesOfCompletion { get; set; }
+    public DbSet<Floor> Floors { get; set; }
 }

@@ -235,6 +235,22 @@ namespace RealEstateSystem.Data.Migrations
                     b.ToTable("Areas");
                 });
 
+            modelBuilder.Entity("RealEstateSystem.Data.ConstructionType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ConstructionTypes");
+                });
+
             modelBuilder.Entity("RealEstateSystem.Data.Contract", b =>
                 {
                     b.Property<int>("Id")
@@ -304,6 +320,38 @@ namespace RealEstateSystem.Data.Migrations
                     b.ToTable("Contracts");
                 });
 
+            modelBuilder.Entity("RealEstateSystem.Data.DegreeOfCompletion", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DegreesOfCompletion");
+                });
+
+            modelBuilder.Entity("RealEstateSystem.Data.Floor", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Floors");
+                });
+
             modelBuilder.Entity("RealEstateSystem.Data.Property", b =>
                 {
                     b.Property<int>("Id")
@@ -312,11 +360,44 @@ namespace RealEstateSystem.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<bool>("AfterRepair")
+                        .HasColumnType("bit");
+
                     b.Property<int?>("AreaId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ConstructionTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("DegreeOfCompletionId")
                         .HasColumnType("int");
 
                     b.Property<string>("Description")
                         .HasColumnType("nvarchar(MAX)");
+
+                    b.Property<int?>("FloorId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("FloorNumber")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("ForRepair")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Furnished")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("GarageOrParkingSpace")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Gasified")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("ImagePath")
+                        .HasColumnType("nvarchar(MAX)");
+
+                    b.Property<bool>("InAClosedComplex")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("IsForRent")
                         .HasColumnType("bit");
@@ -326,6 +407,9 @@ namespace RealEstateSystem.Data.Migrations
 
                     b.Property<string>("Location")
                         .HasColumnType("nvarchar(MAX)");
+
+                    b.Property<bool>("MountainPanorama")
+                        .HasColumnType("bit");
 
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(MAX)");
@@ -339,9 +423,30 @@ namespace RealEstateSystem.Data.Migrations
                     b.Property<int?>("PropertyTypeId")
                         .HasColumnType("int");
 
+                    b.Property<bool>("SeaPanorama")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal?>("Space")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<bool>("Unfurnished")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal?>("Yard")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int?>("YearOfConstruction")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("AreaId");
+
+                    b.HasIndex("ConstructionTypeId");
+
+                    b.HasIndex("DegreeOfCompletionId");
+
+                    b.HasIndex("FloorId");
 
                     b.HasIndex("PropertyTypeId");
 
@@ -432,11 +537,29 @@ namespace RealEstateSystem.Data.Migrations
                         .WithMany()
                         .HasForeignKey("AreaId");
 
+                    b.HasOne("RealEstateSystem.Data.ConstructionType", "ConstructionType")
+                        .WithMany()
+                        .HasForeignKey("ConstructionTypeId");
+
+                    b.HasOne("RealEstateSystem.Data.DegreeOfCompletion", "DegreeOfCompletion")
+                        .WithMany()
+                        .HasForeignKey("DegreeOfCompletionId");
+
+                    b.HasOne("RealEstateSystem.Data.Floor", "Floor")
+                        .WithMany()
+                        .HasForeignKey("FloorId");
+
                     b.HasOne("RealEstateSystem.Data.PropertyType", "PropertyType")
                         .WithMany()
                         .HasForeignKey("PropertyTypeId");
 
                     b.Navigation("Area");
+
+                    b.Navigation("ConstructionType");
+
+                    b.Navigation("DegreeOfCompletion");
+
+                    b.Navigation("Floor");
 
                     b.Navigation("PropertyType");
                 });

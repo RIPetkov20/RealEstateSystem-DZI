@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using AutoMapper;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using RealEstateSystem.Presentation.Models;
 using RealEstateSystem.Services.Property.Contract;
@@ -45,8 +47,8 @@ public class PropertyController : Controller
                 Id = property.Id,
                 Name = property.Name,
                 Description = property.Description,
-                AreaId = property.AreaId,
-                AreaName = property.AreaName,
+                /*AreaId = property.AreaId,
+                AreaName = property.AreaName,*/
                 PropertyTypeId = property.PropertyTypeId,
                 PropertyTypeName = property.PropertyTypeName,
                 Location = property.Location,
@@ -101,8 +103,11 @@ public class PropertyController : Controller
         {
             var viewModel = new PropertyViewModel
             {
-                AvailableAreas = await this.propertyService.GetPropertyAreasAsync(), // Fetch available areas
+                /*AvailableAreas = await this.propertyService.GetPropertyAreasAsync(),*/ // Fetch available areas
                 AvailablePropertyTypes = await this.propertyService.GetPropertyTypesAsync(),
+                AvailableConstructionTypes = await this.propertyService.GetConstructionTypesAsync(),
+                AvailableDegreesOfCompletion = await this.propertyService.GetDegreesOfCompletionAsync(),
+                AvailableFloors = await this.propertyService.GetFloorsAsync(),
             };
             return this.View(viewModel);
         }
@@ -112,16 +117,30 @@ public class PropertyController : Controller
         {
             if (!this.ModelState.IsValid)
             {
-                viewModel.AvailableAreas = await this.propertyService.GetPropertyAreasAsync(); // Reload types if validation fails
-                viewModel.AvailablePropertyTypes = await this.propertyService.GetPropertyTypesAsync(); // Reload types if validation fails
+                viewModel.AvailablePropertyTypes = await this.propertyService.GetPropertyTypesAsync();
+                viewModel.AvailableConstructionTypes = await this.propertyService.GetConstructionTypesAsync();
+                viewModel.AvailableDegreesOfCompletion = await this.propertyService.GetDegreesOfCompletionAsync();
+                viewModel.AvailableFloors = await this.propertyService.GetFloorsAsync();
                 return this.View(viewModel);
+            }
+
+            // Handle single image upload
+            if (viewModel.ImageFile != null && viewModel.ImageFile.Length > 0)
+            {
+                var imagePath = await this.SaveImageAsync(viewModel.ImageFile);
+                viewModel.ImagePath = imagePath;
             }
 
             var property = new Property
             {
-                Id = viewModel.Id,
                 Name = viewModel.Name,
-                AreaId = viewModel.AreaId,
+                Space = viewModel.Space,
+                ConstructionTypeId = viewModel.ConstructionTypeId,
+                YearOfConstruction = viewModel.YearOfConstruction,
+                DegreeOfCompletionId = viewModel.DegreeOfCompletionId,
+                FloorId = viewModel.FloorId,
+                FloorNumber = viewModel.FloorNumber,
+                Yard = viewModel.Yard,
                 Description = viewModel.Description,
                 PropertyTypeId = viewModel.PropertyTypeId,
                 Location = viewModel.Location,
@@ -129,11 +148,68 @@ public class PropertyController : Controller
                 Price = viewModel.Price!.Value,
                 IsForRent = viewModel.IsForRent,
                 IsForSale = viewModel.IsForSale,
+                Furnished = viewModel.Furnished,
+                Unfurnished = viewModel.Unfurnished,
+                SeaPanorama = viewModel.SeaPanorama,
+                MountainPanorama = viewModel.MountainPanorama,
+                GarageOrParkingSpace = viewModel.GarageOrParkingSpace,
+                AfterRepair = viewModel.AfterRepair,
+                ForRepair = viewModel.ForRepair,
+                InAClosedComplex = viewModel.InAClosedComplex,
+                Gasified = viewModel.Gasified,
+                ImagePath = viewModel.ImagePath, // Save single image path
             };
 
             await this.propertyService.AddPropertyAsync(property);
             return this.RedirectToAction("Index");
         }
+
+        /*[HttpPost("/create")]
+        public async Task<IActionResult> Create(PropertyViewModel viewModel)
+        {
+            if (!this.ModelState.IsValid)
+            {
+                /*viewModel.AvailableAreas = await this.propertyService.GetPropertyAreasAsync();#1# // Reload types if validation fails
+                viewModel.AvailablePropertyTypes = await this.propertyService.GetPropertyTypesAsync(); // Reload types if validation fails
+                viewModel.AvailableConstructionTypes = await this.propertyService.GetConstructionTypesAsync();
+                viewModel.AvailableDegreesOfCompletion = await this.propertyService.GetDegreesOfCompletionAsync();
+                viewModel.AvailableFloors = await this.propertyService.GetFloorsAsync();
+                return this.View(viewModel);
+            }
+
+            var property = new Property
+            {
+                Id = viewModel.Id,
+                Name = viewModel.Name,
+                Space = viewModel.Space,
+                ConstructionTypeId = viewModel.ConstructionTypeId,
+                YearOfConstruction = viewModel.YearOfConstruction,
+                DegreeOfCompletionId = viewModel.DegreeOfCompletionId,
+                FloorId = viewModel.FloorId,
+                FloorNumber = viewModel.FloorNumber,
+                Yard = viewModel.Yard,
+                /*AreaId = viewModel.AreaId,#1#
+                Description = viewModel.Description,
+                PropertyTypeId = viewModel.PropertyTypeId,
+                Location = viewModel.Location,
+                Owner = viewModel.Owner,
+                Price = viewModel.Price!.Value,
+                IsForRent = viewModel.IsForRent,
+                IsForSale = viewModel.IsForSale,
+                Furnished = viewModel.Furnished,
+                Unfurnished = viewModel.Unfurnished,
+                SeaPanorama = viewModel.SeaPanorama,
+                MountainPanorama = viewModel.MountainPanorama,
+                GarageOrParkingSpace = viewModel.GarageOrParkingSpace,
+                AfterRepair = viewModel.AfterRepair,
+                ForRepair = viewModel.ForRepair,
+                InAClosedComplex = viewModel.InAClosedComplex,
+                Gasified = viewModel.Gasified,
+            };
+
+            await this.propertyService.AddPropertyAsync(property);
+            return this.RedirectToAction("Index");
+        }*/
 
         [HttpGet("/edit")]
         public async Task<IActionResult> Edit(int id)
@@ -148,14 +224,30 @@ public class PropertyController : Controller
                 {
                     Id = dto.Id,
                     Name = dto.Name,
+                    Space = dto.Space,
+                    ConstructionTypeId = dto.ConstructionTypeId,
+                    YearOfConstruction = dto.YearOfConstruction,
+                    DegreeOfCompletionId = dto.DegreeOfCompletionId,
+                    FloorId = dto.FloorId,
+                    FloorNumber = dto.FloorNumber,
+                    Yard = dto.Yard,
+                    /*AreaId = dto.AreaId,*/
                     Description = dto.Description,
-                    AreaId = dto.AreaId,
                     PropertyTypeId = dto.PropertyTypeId,
                     Location = dto.Location,
                     Owner = dto.Owner,
                     Price = dto.Price,
                     IsForRent = dto.IsForRent,
                     IsForSale = dto.IsForSale,
+                    Furnished = dto.Furnished,
+                    Unfurnished = dto.Unfurnished,
+                    SeaPanorama = dto.SeaPanorama,
+                    MountainPanorama = dto.MountainPanorama,
+                    GarageOrParkingSpace = dto.GarageOrParkingSpace,
+                    AfterRepair = dto.AfterRepair,
+                    ForRepair = dto.ForRepair,
+                    InAClosedComplex = dto.InAClosedComplex,
+                    Gasified = dto.Gasified,
                 };
 
             return this.View(viewModel);
@@ -175,14 +267,30 @@ public class PropertyController : Controller
             {
                 Id = viewModel.Id,
                 Name = viewModel.Name,
+                Space = viewModel.Space,
+                ConstructionTypeId = viewModel.ConstructionTypeId,
+                YearOfConstruction = viewModel.YearOfConstruction,
+                DegreeOfCompletionId = viewModel.DegreeOfCompletionId,
+                FloorId = viewModel.FloorId,
+                FloorNumber = viewModel.FloorNumber,
+                Yard = viewModel.Yard,
+                /*AreaId = viewModel.AreaId,*/
                 Description = viewModel.Description,
-                AreaId = viewModel.AreaId,
                 PropertyTypeId = viewModel.PropertyTypeId,
                 Location = viewModel.Location,
                 Owner = viewModel.Owner,
                 Price = viewModel.Price!.Value,
                 IsForRent = viewModel.IsForRent,
                 IsForSale = viewModel.IsForSale,
+                Furnished = viewModel.Furnished,
+                Unfurnished = viewModel.Unfurnished,
+                SeaPanorama = viewModel.SeaPanorama,
+                MountainPanorama = viewModel.MountainPanorama,
+                GarageOrParkingSpace = viewModel.GarageOrParkingSpace,
+                AfterRepair = viewModel.AfterRepair,
+                ForRepair = viewModel.ForRepair,
+                InAClosedComplex = viewModel.InAClosedComplex,
+                Gasified = viewModel.Gasified,
             };
 
             await this.propertyService.UpdatePropertyAsync(model);
@@ -202,13 +310,32 @@ public class PropertyController : Controller
                 {
                     Id = dto.Id,
                     Name = dto.Name,
+                    Space = dto.Space,
+                    ConstructionTypeId = dto.ConstructionTypeId,
+                    ConstructionTypeName = dto.ConstructionTypeName,
+                    YearOfConstruction = dto.YearOfConstruction,
+                    DegreeOfCompletionId = dto.DegreeOfCompletionId,
+                    FloorId = dto.FloorId,
+                    FloorName = dto.FloorName,
+                    FloorNumber = dto.FloorNumber,
+                    Yard = dto.Yard,
                     Description = dto.Description,
+                    PropertyTypeId = dto.PropertyTypeId,
                     PropertyTypeName = dto.PropertyTypeName,
                     Location = dto.Location,
                     Owner = dto.Owner,
                     Price = dto.Price!.Value,
                     IsForRent = dto.IsForRent,
                     IsForSale = dto.IsForSale,
+                    Furnished = dto.Furnished,
+                    Unfurnished = dto.Unfurnished,
+                    SeaPanorama = dto.SeaPanorama,
+                    MountainPanorama = dto.MountainPanorama,
+                    GarageOrParkingSpace = dto.GarageOrParkingSpace,
+                    AfterRepair = dto.AfterRepair,
+                    ForRepair = dto.ForRepair,
+                    InAClosedComplex = dto.InAClosedComplex,
+                    Gasified = dto.Gasified,
                 };
 
             return this.View(viewModel);
@@ -218,5 +345,25 @@ public class PropertyController : Controller
         public async Task<IActionResult> ConfirmDelete(int id)
         {
             return this.Ok(await this.propertyService.DeletePropertyAsync(id));
+        }
+
+        private async Task<string> SaveImageAsync(IFormFile imageFile)
+        {
+            var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "images", "properties");
+            if (!Directory.Exists(uploadsFolder))
+            {
+                Directory.CreateDirectory(uploadsFolder);
+            }
+
+            var uniqueFileName = Guid.NewGuid().ToString() + "_" + imageFile.FileName;
+            var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+            using (var fileStream = new FileStream(filePath, FileMode.Create))
+            {
+                await imageFile.CopyToAsync(fileStream);
+            }
+
+            /*return Path.Combine("images", "properties", uniqueFileName);*/
+            return Path.Combine("images", "properties", uniqueFileName);
         }
     }

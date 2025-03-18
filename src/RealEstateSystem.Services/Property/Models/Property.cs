@@ -4,6 +4,20 @@ public class Property
 {
     public int Id { get; set; }
     public string? Name { get; set; }
+    public decimal? Space { get; set; }
+    public int? ConstructionTypeId { get; set; }
+
+    public string? ConstructionTypeName { get; set; }
+    public int? YearOfConstruction { get; set; }
+    public int? DegreeOfCompletionId { get; set; }
+
+    public string? DegreeOfCompletionName { get; set; }
+    public int? FloorId { get; set; }
+
+    public string? FloorName { get; set; }
+
+    public int? FloorNumber { get; set; }
+    public decimal? Yard { get; set; }
     public int? AreaId { get; set; }
     public string? AreaName { get; set; }
     public string? Description { get; set; }
@@ -14,4 +28,14 @@ public class Property
     public decimal? Price { get; set; }
     public bool IsForRent { get; set; }
     public bool IsForSale { get; set; }
+    public bool Furnished { get; set; }
+    public bool Unfurnished { get; set; }
+    public bool SeaPanorama { get; set; }
+    public bool MountainPanorama { get; set; }
+    public bool GarageOrParkingSpace { get; set; }
+    public bool AfterRepair { get; set; }
+    public bool ForRepair { get; set; }
+    public bool InAClosedComplex { get; set; }
+    public bool Gasified { get; set; }
+    public string? ImagePath { get; set; }
 }

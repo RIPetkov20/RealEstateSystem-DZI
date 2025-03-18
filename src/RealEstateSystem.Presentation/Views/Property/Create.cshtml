@@ -47,7 +47,10 @@ Layout = "_Layout";
             background-color: #2a46d0;}
     </style>
     <link rel="stylesheet" href="css/createAndEditProperty.css">
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.10.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.10.0/mapbox-gl.js"></script>
 </head>
+
 
 <div class="container mt-5">
     <div class="row justify-content-center">
@@ -57,26 +60,93 @@ Layout = "_Layout";
                     <h2 class="card-title mb-0">@Properties.CreatePropertyTitle</h2>
                 </div>
                 <div class="card-body">
-                    <form asp-action="Create" method="post">
+                    <form asp-action="Create" method="post" enctype="multipart/form-data">
                         <!-- Property Name -->
                         <div class="mb-3">
                             <label asp-for="Name" class="form-label fw-bold">@Properties.PropertyName</label>
-                            <input asp-for="Name" class="form-control"/>
-                            <span class="text-danger " asp-validation-for="Name"></span>
+                            <input asp-for="Name" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Name"></span>
                         </div>
 
+                        <!-- Property Space -->
                         <div class="mb-3">
-                            <label asp-for="AreaId" class="form-label fw-bold">@Properties.PropertyArea</label>
-                            <select asp-for="AreaId" class="form-select">
+                            <label asp-for="Space" class="form-label fw-bold">@Properties.PropertySpace</label>
+                            <input asp-for="Space" class="form-control" />
+                            <span class="text-danger" asp-validation-for="Space"></span>
+                        </div>
+
+                        <!-- Property Type -->
+                        <div class="mb-3">
+                            <label asp-for="PropertyTypeId" class="form-label fw-bold">@Properties.PropertyType</label>
+                            <select asp-for="PropertyTypeId" class="form-select" id="propertyType">
                                 <option value="">@Properties.Select</option>
-                                @foreach (var area in Model.AvailableAreas)
+                                @foreach (var propertyType in Model.AvailablePropertyTypes)
                                 {
-                                <option value="@area.Id">@area.Name</option>
+                                    <option value="@propertyType.Id">@propertyType.Name</option>
                                 }
                             </select>
-                            <span class="text-danger text-small" asp-validation-for="AreaId"></span>
+                            <input type="hidden" id="selectedPropertyType" value="@Model.PropertyTypeId" />
+                            <span class="text-danger text-small" asp-validation-for="PropertyTypeId"></span>
                         </div>
-                        
+
+                        <!-- Construction Type -->
+                        <div class="mb-3">
+                            <label asp-for="ConstructionTypeId" class="form-label fw-bold">@Properties.PropertyConstructionType</label>
+                            <select asp-for="ConstructionTypeId" class="form-select">
+                                <option value="">@Properties.Select</option>
+                                @foreach (var constructionType in Model.AvailableConstructionTypes)
+                                {
+                                <option value="@constructionType.Id">@constructionType.Name</option>
+                                }
+                            </select>
+                            <span class="text-danger text-small" asp-validation-for="ConstructionTypeId"></span>
+                        </div>
+
+                        <!-- Year of Construction -->
+                        <div class="mb-3">
+                            <label asp-for="YearOfConstruction" class="form-label fw-bold">@Properties.PropertyYearOfConstruction</label>
+                            <input asp-for="YearOfConstruction" class="form-control" />
+                            <span class="text-danger" asp-validation-for="YearOfConstruction"></span>
+                        </div>
+
+                        <!-- Degree of Completion -->
+                        <div class="mb-3">
+                            <label asp-for="DegreeOfCompletionId" class="form-label fw-bold">@Properties.PropertyDegreeOfCompletion</label>
+                            <select asp-for="DegreeOfCompletionId" class="form-select">
+                                <option value="">@Properties.Select</option>
+                                @foreach (var degreeOfCompletion in Model.AvailableDegreesOfCompletion)
+                                {
+                                <option value="@degreeOfCompletion.Id">@degreeOfCompletion.Name</option>
+                                }
+                            </select>
+                            <span class="text-danger text-small" asp-validation-for="ConstructionTypeId"></span>
+                        </div>
+
+                        <!-- Floor Selection -->
+                        <div class="mb-3" id="floorField" style="display: none;">
+                            <label asp-for="FloorId" class="form-label fw-bold">@Properties.PropertyFloor</label>
+                            <select asp-for="FloorId" class="form-select">
+                                <option value="">@Properties.Select</option>
+                                @foreach (var floor in Model.AvailableFloors)
+                                {
+                                    <option value="@floor.Id">@floor.Name</option>
+                                }
+                            </select>
+                            <span class="text-danger text-small" asp-validation-for="FloorId"></span>
+                        </div>
+
+                        <!-- Floor Number -->
+                        <div class="mb-3" id="floorNumberField" style="display: none;">
+                            <label asp-for="FloorNumber" class="form-label fw-bold">@Properties.PropertyFloorNumber</label>
+                            <input asp-for="FloorNumber" class="form-control" />
+                        </div>
+
+                        <!-- Yard -->
+                        <div class="mb-3" id="yardField" style="display: none;">
+                            <label asp-for="Yard" class="form-label fw-bold">@Properties.PropertyYard</label>
+                            <input asp-for="Yard" class="form-control" />
+                        </div>
+
                         <!-- Property Description -->
                         <div class="mb-3">
                             <label asp-for="Description" class="form-label fw-bold">@Properties.PropertyDescription</label>
@@ -84,23 +154,10 @@ Layout = "_Layout";
                             <span class="text-danger text-small" asp-validation-for="Description"></span>
                         </div>
 
-                        <!-- Property Type -->
-                        <div class="mb-3">
-                            <label asp-for="PropertyTypeId" class="form-label fw-bold">@Properties.PropertyType</label>
-                            <select asp-for="PropertyTypeId" class="form-select">
-                                <option value="">@Properties.Select</option>
-                                @foreach (var propertyType in Model.AvailablePropertyTypes)
-                                    {
-                                <option value="@propertyType.Id">@propertyType.Name</option>
-                                }
-                            </select>
-                            <span class="text-danger text-small" asp-validation-for="PropertyTypeId"></span>
-                        </div>
-
                         <!-- Property Location -->
                         <div class="mb-3">
                             <label asp-for="Location" class="form-label fw-bold">@Properties.PropertyLocation</label>
-                            <input asp-for="Location" class="form-control" id="locationInput"/>
+                            <input asp-for="Location" class="form-control" id="locationInput" />
                             <div class="suggestions-container" id="suggestionsContainer"></div>
                             <span class="text-danger text-small" asp-validation-for="Location"></span>
                         </div>
@@ -108,14 +165,14 @@ Layout = "_Layout";
                         <!-- Property Owner -->
                         <div class="mb-3">
                             <label asp-for="Owner" class="form-label fw-bold">@Properties.PropertyOwner</label>
-                            <input asp-for="Owner" class="form-control"/>
+                            <input asp-for="Owner" class="form-control" />
                             <span class="text-danger text-small" asp-validation-for="Owner"></span>
                         </div>
 
                         <!-- Property Price -->
                         <div class="mb-3">
                             <label asp-for="Price" class="form-label fw-bold">@Properties.PropertyPrice</label>
-                            <input asp-for="Price" class="form-control"/>
+                            <input asp-for="Price" class="form-control" />
                             <span class="text-danger text-small" asp-validation-for="Price"></span>
                         </div>
 
@@ -132,6 +189,59 @@ Layout = "_Layout";
                             </div>
                         </div>
 
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">@Properties.ChooseFromPropertySpecialities</label>
+                            <div class="form-check">
+                                <input asp-for="Furnished" class="form-check-input" type="checkbox"/>
+                                <label asp-for="Furnished" class="form-check-label">@Properties.PropertyIsFurnished</label>
+                            </div>
+                            <div class="form-check">
+                                <input asp-for="Unfurnished" class="form-check-input" type="checkbox"/>
+                                <label asp-for="Unfurnished" class="form-check-label">@Properties.PropertyIsUnfurnished</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input asp-for="SeaPanorama" class="form-check-input" type="checkbox"/>
+                                <label asp-for="SeaPanorama" class="form-check-label">@Properties.PropertyIsSeaPanorama</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input asp-for="MountainPanorama" class="form-check-input" type="checkbox"/>
+                                <label asp-for="MountainPanorama" class="form-check-label">@Properties.PropertyIsMountainPanorama</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input asp-for="GarageOrParkingSpace" class="form-check-input" type="checkbox"/>
+                                <label asp-for="GarageOrParkingSpace" class="form-check-label">@Properties.PropertyIsGarageOrParkingSpace</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input asp-for="AfterRepair" class="form-check-input" type="checkbox"/>
+                                <label asp-for="AfterRepair" class="form-check-label">@Properties.PropertyIsAfterRepair</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input asp-for="ForRepair" class="form-check-input" type="checkbox"/>
+                                <label asp-for="ForRepair" class="form-check-label">@Properties.PropertyIsForRepair</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input asp-for="InAClosedComplex" class="form-check-input" type="checkbox"/>
+                                <label asp-for="InAClosedComplex" class="form-check-label">@Properties.PropertyIsInAClosedComplex</label>
+                            </div>
+
+                            <div class="form-check">
+                                <input asp-for="Gasified" class="form-check-input" type="checkbox"/>
+                                <label asp-for="Gasified" class="form-check-label">@Properties.PropertyIsGasified</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ImageFile" class="form-label fw-bold">Property Image</label>
+                            <input asp-for="ImageFile" type="file" class="form-control" />
+                            <span class="text-danger" asp-validation-for="ImageFile"></span>
+                        </div>
+                        
                         <!-- Submit Button -->
                         <div class="text-center mt-4">
                             <button type="submit" class="btn btn-primary">@Properties.CreateProperty</button>
@@ -144,12 +254,128 @@ Layout = "_Layout";
 </div>
 
 <script>
+    @*document.addEventListener("DOMContentLoaded", function () {
+        mapboxgl.accessToken = 'pk.eyJ1IjoicmlwZXRrb3YyMCIsImEiOiJjbThkN3JiYXEyYmo5MmtzYzVwZ2ltZ3plIn0.OQm1LEiPuAED15zkDrOp9Q'; // Replace with your Mapbox access token
+        
+        const map = new mapboxgl.Map({
+            container: 'map', // container ID
+            style: 'mapbox://styles/mapbox/streets-v11', // style URL
+            center: [0, 0], // starting position [lng, lat]
+            zoom: 1, // starting zoom
+            language: 'bg'
+        });
+
+        const marker = new mapboxgl.Marker({
+            draggable: true
+        })
+            .setLngLat([0, 0])
+            .addTo(map);
+
+        // Function to reverse geocode coordinates and update the location input
+        async function updateLocationName(lngLat) {
+            try {
+                const response = await fetch(`https://api.mapbox.com/geocoding/v5/mapbox.places/${lngLat.lng},${lngLat.lat}.json?access_token=${mapboxgl.accessToken}`);
+                const data = await response.json();
+
+                if (data.features && data.features.length > 0) {
+                    const locationName = data.features[0].place_name; // Get the human-readable address
+                    document.getElementById('locationInput').value = locationName;
+                } else {
+                    document.getElementById('locationInput').value = 'Location not found';
+                }
+            } catch (error) {
+                console.error('Error fetching location name:', error);
+                document.getElementById('locationInput').value = 'Error fetching location';
+            }
+        }
+
+        // Update location name when marker is dragged or map is clicked
+        function onDragEnd() {
+            const lngLat = marker.getLngLat();
+            updateLocationName(lngLat);
+        }
+
+        marker.on('dragend', onDragEnd);
+
+        map.on('click', function (e) {
+            marker.setLngLat(e.lngLat);
+            updateLocationName(e.lngLat);
+        });
+    });*@
+
+    document.addEventListener("DOMContentLoaded", function () {
+        const propertyTypeDropdown = document.getElementById('propertyType');
+        const floorNumberField = document.getElementById('floorNumberField');
+        const floorField = document.getElementById('floorField');
+        const yardField = document.getElementById('yardField');
+        const selectedPropertyType = document.getElementById('selectedPropertyType').value;
+
+        // Define which property types should show which fields
+        const officeAndApartmentIds = [2, 3]; // Replace with actual IDs for Office and Apartment
+        const houseId = 1; // Replace with actual ID for House
+
+        // Function to update field visibility
+        function updateFieldVisibility(selectedValue) {
+            if (officeAndApartmentIds.includes(parseInt(selectedValue))) {
+                floorNumberField.style.display = 'block';
+                floorField.style.display = 'none';
+                yardField.style.display = 'none';
+            } else if (parseInt(selectedValue) === houseId) {
+                floorNumberField.style.display = 'none';
+                floorField.style.display = 'block';
+                yardField.style.display = 'block';
+            } else {
+                floorNumberField.style.display = 'none';
+                floorField.style.display = 'none';
+                yardField.style.display = 'none';
+            }
+        }
+
+        // Apply visibility logic on page load
+        if (selectedPropertyType) {
+            updateFieldVisibility(selectedPropertyType);
+        }
+
+        // Apply visibility logic when property type changes
+        propertyTypeDropdown.addEventListener('change', function () {
+            const selectedValue = this.value;
+            updateFieldVisibility(selectedValue);
+        });
+    });
+    @*document.addEventListener("DOMContentLoaded", function () {
+        const propertyTypeDropdown = document.getElementById('propertyType');
+        const floorNumberField = document.getElementById('floorNumberField');
+        const floorField = document.getElementById('floorField');
+        const yardField = document.getElementById('yardField');
+
+        // Define which property types should show which fields
+        const officeAndApartmentIds = [2, 3]; // Replace with actual IDs for Office and Apartment
+        const houseId = 1; // Replace with actual ID for House
+
+        propertyTypeDropdown.addEventListener('change', function () {
+            const selectedValue = parseInt(this.value);
+
+            // Show/hide fields based on the selected property type
+            if (officeAndApartmentIds.includes(selectedValue)) {
+                floorNumberField.style.display = 'block';
+                floorField.style.display = 'none';
+                yardField.style.display = 'none';
+            } else if (selectedValue === houseId) {
+                floorNumberField.style.display = 'none';
+                floorField.style.display = 'block';
+                yardField.style.display = 'block';
+            } else {
+                floorNumberField.style.display = 'none';
+                floorField.style.display = 'none';
+                yardField.style.display = 'none';
+            }
+        });
+    });*@
+
+    // Script 2: Location Autocomplete (OpenCage Geocoding API)
     document.addEventListener("DOMContentLoaded", function () {
         const locationInput = document.querySelector('input[name="Location"]');
         const suggestionsContainer = document.getElementById('suggestionsContainer');
-        
-        @*suggestionsContainer.className = 'suggestions-container';
-        locationInput.parentNode.appendChild(suggestionsContainer);*@
 
         locationInput.addEventListener('input', async function (e) {
             const query = e.target.value.trim();
@@ -182,4 +408,43 @@ Layout = "_Layout";
             suggestionsContainer.innerHTML = '';
         };
     });
+    
+    @*document.addEventListener("DOMContentLoaded", function () {
+        const locationInput = document.querySelector('input[name="Location"]');
+        const suggestionsContainer = document.getElementById('suggestionsContainer');
+
+        $1$suggestionsContainer.className = 'suggestions-container';
+        locationInput.parentNode.appendChild(suggestionsContainer);#1#
+
+        locationInput.addEventListener('input', async function (e) {
+            const query = e.target.value.trim();
+
+            if (query.length < 3) {
+                suggestionsContainer.innerHTML = '';
+                return;
+            }
+
+            try {
+                const response = await fetch(`https://api.opencagedata.com/geocode/v1/json?q=${encodeURIComponent(query)}&key=7bd070f141114e6cab5edc324d954381`);
+                const data = await response.json();
+
+                if (data.results && data.results.length > 0) {
+                    const suggestions = data.results.map(result => result.formatted);
+                    suggestionsContainer.innerHTML = suggestions.map(suggestion => `
+                        <div class="suggestion-item" onclick="selectSuggestion('${suggestion}')">${suggestion}</div>
+                    `).join('');
+                } else {
+                    suggestionsContainer.innerHTML = '<div class="suggestion-item">No suggestions found</div>';
+                }
+            } catch (error) {
+                console.error('Error fetching location suggestions:', error);
+                suggestionsContainer.innerHTML = '<div class="suggestion-item">Error fetching suggestions</div>';
+            }
+        });
+
+        window.selectSuggestion = function (suggestion) {
+            locationInput.value = suggestion;
+            suggestionsContainer.innerHTML = '';
+        };
+    });*@
 </script>

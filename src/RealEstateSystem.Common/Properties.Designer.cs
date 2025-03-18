@@ -96,6 +96,15 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Изберете особеностите на имота.
+        /// </summary>
+        public static string ChooseFromPropertySpecialities {
+            get {
+                return ResourceManager.GetString("ChooseFromPropertySpecialities", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Създай.
         /// </summary>
         public static string CreateProperty {
@@ -204,6 +213,24 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Вид строителство.
+        /// </summary>
+        public static string PropertyConstructionType {
+            get {
+                return ResourceManager.GetString("PropertyConstructionType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Степен на завършеност.
+        /// </summary>
+        public static string PropertyDegreeOfCompletion {
+            get {
+                return ResourceManager.GetString("PropertyDegreeOfCompletion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Описание.
         /// </summary>
         public static string PropertyDescription {
@@ -218,6 +245,33 @@ namespace RealEstateSystem.Common {
         public static string PropertyDescriptionIsRequiredErrorMessage {
             get {
                 return ResourceManager.GetString("PropertyDescriptionIsRequiredErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Етажност.
+        /// </summary>
+        public static string PropertyFloor {
+            get {
+                return ResourceManager.GetString("PropertyFloor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Номер на етаж.
+        /// </summary>
+        public static string PropertyFloorNumber {
+            get {
+                return ResourceManager.GetString("PropertyFloorNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to След ремонт.
+        /// </summary>
+        public static string PropertyIsAfterRepair {
+            get {
+                return ResourceManager.GetString("PropertyIsAfterRepair", resourceCulture);
             }
         }
         
@@ -249,6 +303,15 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to За ремонт.
+        /// </summary>
+        public static string PropertyIsForRepair {
+            get {
+                return ResourceManager.GetString("PropertyIsForRepair", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to В продажба.
         /// </summary>
         public static string PropertyIsForSale {
@@ -263,6 +326,69 @@ namespace RealEstateSystem.Common {
         public static string PropertyIsForSaleTd {
             get {
                 return ResourceManager.GetString("PropertyIsForSaleTd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Обзаведен.
+        /// </summary>
+        public static string PropertyIsFurnished {
+            get {
+                return ResourceManager.GetString("PropertyIsFurnished", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Гараж/Паркомясто.
+        /// </summary>
+        public static string PropertyIsGarageOrParkingSpace {
+            get {
+                return ResourceManager.GetString("PropertyIsGarageOrParkingSpace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Газифициран.
+        /// </summary>
+        public static string PropertyIsGasified {
+            get {
+                return ResourceManager.GetString("PropertyIsGasified", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to В затворен комплекс.
+        /// </summary>
+        public static string PropertyIsInAClosedComplex {
+            get {
+                return ResourceManager.GetString("PropertyIsInAClosedComplex", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Панорамна гледка към планината.
+        /// </summary>
+        public static string PropertyIsMountainPanorama {
+            get {
+                return ResourceManager.GetString("PropertyIsMountainPanorama", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Панорамна гледка към морето.
+        /// </summary>
+        public static string PropertyIsSeaPanorama {
+            get {
+                return ResourceManager.GetString("PropertyIsSeaPanorama", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Необзаведен.
+        /// </summary>
+        public static string PropertyIsUnfurnished {
+            get {
+                return ResourceManager.GetString("PropertyIsUnfurnished", resourceCulture);
             }
         }
         
@@ -348,6 +474,15 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Площ.
+        /// </summary>
+        public static string PropertySpace {
+            get {
+                return ResourceManager.GetString("PropertySpace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Вид.
         /// </summary>
         public static string PropertyType {
@@ -362,6 +497,24 @@ namespace RealEstateSystem.Common {
         public static string PropertyTypeIsRequiredErrorMessage {
             get {
                 return ResourceManager.GetString("PropertyTypeIsRequiredErrorMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Двор (площ).
+        /// </summary>
+        public static string PropertyYard {
+            get {
+                return ResourceManager.GetString("PropertyYard", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Година на строителство.
+        /// </summary>
+        public static string PropertyYearOfConstruction {
+            get {
+                return ResourceManager.GetString("PropertyYearOfConstruction", resourceCulture);
             }
         }
         

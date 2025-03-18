@@ -16,4 +16,7 @@ public interface IPropertyService
     Task<StandardResult> DeletePropertyAsync(int id);
     Task<List<Area>> GetPropertyAreasAsync();
     Task<List<PropertyType>> GetPropertyTypesAsync();
+    Task<List<ConstructionType>> GetConstructionTypesAsync();
+    Task<List<DegreeOfCompletion>> GetDegreesOfCompletionAsync();
+    Task<List<Floor>> GetFloorsAsync();
 }

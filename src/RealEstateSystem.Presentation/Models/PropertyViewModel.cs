@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 using RealEstateSystem.Data;
 using RealEstateSystem.Services.Property.Models;
 
@@ -14,12 +15,41 @@ public class PropertyViewModel
     ErrorMessageResourceName = "PropertyNameIsRequiredErrorMessage")]
     public string? Name { get; set; }
 
-    [Required(
+    [Required]
+    public decimal? Space { get; set; }
+
+    [Required]
+    public int? ConstructionTypeId { get; set; }
+
+    public string? ConstructionTypeName { get; set; }
+
+    public List<ConstructionType> AvailableConstructionTypes { get; set; } = new List<ConstructionType>();
+
+    [Required]
+    public int? YearOfConstruction { get; set; }
+
+    [Required]
+    public int? DegreeOfCompletionId { get; set; }
+
+    public string? DegreeOfCompletionName { get; set; }
+
+    public List<DegreeOfCompletion> AvailableDegreesOfCompletion { get; set; } = new List<DegreeOfCompletion>();
+
+    public int? FloorId { get; set; }
+
+    public string? FloorName { get; set; }
+
+    public List<Floor> AvailableFloors { get; set; } = new List<Floor>();
+
+    public int? FloorNumber { get; set; }
+    public decimal? Yard { get; set; }
+
+    /*[Required(
         ErrorMessageResourceType = typeof(Common.Properties),
         ErrorMessageResourceName = "PropertyAreaIsRequiredErrorMessage")]
     public int? AreaId { get; set; }
     public string? AreaName { get; set; }
-    public List<Area> AvailableAreas { get; set; } = new List<Area>();
+    public List<Area> AvailableAreas { get; set; } = new List<Area>();*/
 
     [Required(
         ErrorMessageResourceType = typeof(Common.Properties),
@@ -53,4 +83,19 @@ public class PropertyViewModel
     public bool IsForRent { get; set; }
     [Required]
     public bool IsForSale { get; set; }
+
+    public bool Furnished { get; set; }
+    public bool Unfurnished { get; set; }
+    public bool SeaPanorama { get; set; }
+    public bool MountainPanorama { get; set; }
+    public bool GarageOrParkingSpace { get; set; }
+    public bool AfterRepair { get; set; }
+    public bool ForRepair { get; set; }
+    public bool InAClosedComplex { get; set; }
+    public bool Gasified { get; set; }
+
+    [Required]
+    public IFormFile? ImageFile { get; set; }
+
+    public string? ImagePath { get; set; }
 }

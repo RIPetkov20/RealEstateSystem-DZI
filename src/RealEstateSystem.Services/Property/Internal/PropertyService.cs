@@ -22,15 +22,28 @@ public class PropertyService : IPropertyService
         public async Task<IEnumerable<Models.Property>> GetAllPropertiesAsync()
         {
             var properties = await this.context.Properties
-                .Include(p => p.Area) // Include Area navigation property
+                /*.Include(p => p.Area)*/ // Include Area navigation property
                 .Include(p => p.PropertyType)
+                .Include(p => p.ConstructionType)
+                .Include(p => p.DegreeOfCompletion)
+                .Include(p => p.Floor)
                 .ToListAsync();
             return properties.Select(p => new Models.Property
             {
                 Id = p.Id,
                 Name = p.Name,
-                AreaId = p.AreaId,
-                AreaName = p.Area?.Name,
+                Space = p.Space,
+                ConstructionTypeId = p.PropertyTypeId,
+                ConstructionTypeName = p.ConstructionType?.Name,
+                YearOfConstruction = p.YearOfConstruction,
+                DegreeOfCompletionId = p.DegreeOfCompletionId,
+                DegreeOfCompletionName = p.DegreeOfCompletion?.Name,
+                FloorId = p.FloorId,
+                FloorName = p.Floor?.Name,
+                FloorNumber = p.FloorNumber,
+                Yard = p.Yard,
+                /*AreaId = p.AreaId,
+                AreaName = p.Area?.Name,*/
                 Description = p.Description,
                 PropertyTypeId = p.PropertyTypeId,
                 PropertyTypeName = p.PropertyType?.Name,
@@ -39,14 +52,27 @@ public class PropertyService : IPropertyService
                 Price = p.Price!.Value,
                 IsForRent = p.IsForRent,
                 IsForSale = p.IsForSale,
+                Furnished = p.Furnished,
+                Unfurnished = p.Unfurnished,
+                SeaPanorama = p.SeaPanorama,
+                MountainPanorama = p.MountainPanorama,
+                GarageOrParkingSpace = p.GarageOrParkingSpace,
+                AfterRepair = p.AfterRepair,
+                ForRepair = p.ForRepair,
+                InAClosedComplex = p.InAClosedComplex,
+                Gasified = p.Gasified,
+                ImagePath = p.ImagePath,
             });
         }
 
         public async Task<Models.Property?> GetPropertyByIdAsync(int id)
         {
             var property = await this.context.Properties
-                .Include(p => p.Area)
+                /*.Include(p => p.Area)*/
                 .Include(p => p.PropertyType) // Include Area entity
+                .Include(p => p.ConstructionType)
+                .Include(p => p.DegreeOfCompletion)
+                .Include(p => p.Floor)
                 .FirstOrDefaultAsync(p => p.Id == id);
             if (property == null)
             {
@@ -57,8 +83,18 @@ public class PropertyService : IPropertyService
             {
                 Id = property.Id,
                 Name = property.Name,
-                AreaId = property.AreaId,
-                AreaName = property.Area != null ? property.Area.Name : null,
+                Space = property.Space,
+                ConstructionTypeId = property.PropertyTypeId,
+                ConstructionTypeName = property.ConstructionType != null ? property.ConstructionType.Name : null,
+                YearOfConstruction = property.YearOfConstruction,
+                DegreeOfCompletionId = property.DegreeOfCompletionId,
+                DegreeOfCompletionName = property.DegreeOfCompletion != null ? property.DegreeOfCompletion.Name : null,
+                FloorId = property.FloorId,
+                FloorName = property.Floor != null ? property.Floor.Name : null,
+                FloorNumber = property.FloorNumber,
+                Yard = property.Yard,
+                /*AreaId = property.AreaId,
+                AreaName = property.Area != null ? property.Area.Name : null,*/
                 Description = property.Description,
                 PropertyTypeId = property.PropertyTypeId,
                 PropertyTypeName = property.PropertyType != null ? property.PropertyType.Name : null,
@@ -67,6 +103,16 @@ public class PropertyService : IPropertyService
                 Price = property.Price!.Value,
                 IsForRent = property.IsForRent,
                 IsForSale = property.IsForSale,
+                Furnished = property.Furnished,
+                Unfurnished = property.Unfurnished,
+                SeaPanorama = property.SeaPanorama,
+                MountainPanorama = property.MountainPanorama,
+                GarageOrParkingSpace = property.GarageOrParkingSpace,
+                AfterRepair = property.AfterRepair,
+                ForRepair = property.ForRepair,
+                InAClosedComplex = property.InAClosedComplex,
+                Gasified = property.Gasified,
+                ImagePath = property.ImagePath,
             };
         }
 
@@ -80,12 +126,34 @@ public class PropertyService : IPropertyService
             return await this.context.PropertyTypes.ToListAsync();
         }
 
+        public async Task<List<ConstructionType>> GetConstructionTypesAsync()
+        {
+            return await this.context.ConstructionTypes.ToListAsync();
+        }
+
+        public async Task<List<DegreeOfCompletion>> GetDegreesOfCompletionAsync()
+        {
+            return await this.context.DegreesOfCompletion.ToListAsync();
+        }
+
+        public async Task<List<Floor>> GetFloorsAsync()
+        {
+            return await this.context.Floors.ToListAsync();
+        }
+
         public async Task AddPropertyAsync(Models.Property propertyModel)
         {
             var property = new Data.Property
             {
                 Name = propertyModel.Name,
-                AreaId = propertyModel.AreaId,
+                Space = propertyModel.Space,
+                ConstructionTypeId = propertyModel.ConstructionTypeId,
+                YearOfConstruction = propertyModel.YearOfConstruction,
+                DegreeOfCompletionId = propertyModel.DegreeOfCompletionId,
+                FloorId = propertyModel.FloorId,
+                FloorNumber = propertyModel.FloorNumber,
+                Yard = propertyModel.Yard,
+                /*AreaId = propertyModel.AreaId,*/
                 Description = propertyModel.Description,
                 PropertyTypeId = propertyModel.PropertyTypeId,
                 Location = propertyModel.Location,
@@ -93,6 +161,16 @@ public class PropertyService : IPropertyService
                 Price = propertyModel.Price!.Value,
                 IsForRent = propertyModel.IsForRent,
                 IsForSale = propertyModel.IsForSale,
+                Furnished = propertyModel.Furnished,
+                Unfurnished = propertyModel.Unfurnished,
+                SeaPanorama = propertyModel.SeaPanorama,
+                MountainPanorama = propertyModel.MountainPanorama,
+                GarageOrParkingSpace = propertyModel.GarageOrParkingSpace,
+                AfterRepair = propertyModel.AfterRepair,
+                ForRepair = propertyModel.ForRepair,
+                InAClosedComplex = propertyModel.InAClosedComplex,
+                Gasified = propertyModel.Gasified,
+                ImagePath = propertyModel.ImagePath,
             };
 
             await this.context.Properties.AddAsync(property);
@@ -108,6 +186,13 @@ public class PropertyService : IPropertyService
             }
 
             property.Name = propertyModel.Name;
+            property.Space = propertyModel.Space;
+            property.ConstructionTypeId = propertyModel.ConstructionTypeId;
+            property.YearOfConstruction = propertyModel.YearOfConstruction;
+            property.DegreeOfCompletionId = propertyModel.DegreeOfCompletionId;
+            property.FloorId = propertyModel.FloorId;
+            property.FloorNumber = propertyModel.FloorNumber;
+            property.Yard = propertyModel.Yard;
             property.Description = propertyModel.Description;
             property.PropertyTypeId = propertyModel.PropertyTypeId;
             property.Location = propertyModel.Location;
@@ -115,6 +200,15 @@ public class PropertyService : IPropertyService
             property.Price = propertyModel.Price;
             property.IsForRent = propertyModel.IsForRent;
             property.IsForSale = propertyModel.IsForSale;
+            property.Furnished = propertyModel.Furnished;
+            property.Unfurnished = propertyModel.Unfurnished;
+            property.SeaPanorama = propertyModel.SeaPanorama;
+            property.MountainPanorama = propertyModel.MountainPanorama;
+            property.GarageOrParkingSpace = propertyModel.GarageOrParkingSpace;
+            property.AfterRepair = propertyModel.AfterRepair;
+            property.ForRepair = propertyModel.ForRepair;
+            property.InAClosedComplex = propertyModel.InAClosedComplex;
+            property.Gasified = propertyModel.Gasified;
 
             this.context.Properties.Update(property);
             await this.context.SaveChangesAsync();
