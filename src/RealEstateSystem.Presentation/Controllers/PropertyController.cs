@@ -56,6 +56,7 @@ public class PropertyController : Controller
                 Price = property.Price,
                 IsForRent = property.IsForRent,
                 IsForSale = property.IsForSale,
+                ImagePath = property.ImagePath,
             }).ToList();
 
             // Create the ViewModel with pagination info
@@ -297,6 +298,52 @@ public class PropertyController : Controller
             return this.RedirectToAction("Index");
         }
 
+        [HttpGet("/details")]
+        public async Task<IActionResult> Details(int id)
+        {
+            var dto = await this.propertyService.GetPropertyByIdAsync(id);
+            if (dto == null)
+            {
+                return this.NotFound();
+            }
+
+            var viewModel = new PropertyViewModel
+            {
+                Id = dto.Id,
+                Name = dto.Name,
+                Space = dto.Space,
+                ConstructionTypeId = dto.ConstructionTypeId,
+                ConstructionTypeName = dto.ConstructionTypeName,
+                YearOfConstruction = dto.YearOfConstruction,
+                DegreeOfCompletionId = dto.DegreeOfCompletionId,
+                DegreeOfCompletionName = dto.DegreeOfCompletionName,
+                FloorId = dto.FloorId,
+                FloorName = dto.FloorName,
+                FloorNumber = dto.FloorNumber,
+                Yard = dto.Yard,
+                Description = dto.Description,
+                PropertyTypeId = dto.PropertyTypeId,
+                PropertyTypeName = dto.PropertyTypeName,
+                Location = dto.Location,
+                Owner = dto.Owner,
+                Price = dto.Price,
+                IsForRent = dto.IsForRent,
+                IsForSale = dto.IsForSale,
+                Furnished = dto.Furnished,
+                Unfurnished = dto.Unfurnished,
+                SeaPanorama = dto.SeaPanorama,
+                MountainPanorama = dto.MountainPanorama,
+                GarageOrParkingSpace = dto.GarageOrParkingSpace,
+                AfterRepair = dto.AfterRepair,
+                ForRepair = dto.ForRepair,
+                InAClosedComplex = dto.InAClosedComplex,
+                Gasified = dto.Gasified,
+                ImagePath = dto.ImagePath,
+            };
+
+            return this.View(viewModel);
+        }
+
         [HttpGet("/delete")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -364,6 +411,6 @@ public class PropertyController : Controller
             }
 
             /*return Path.Combine("images", "properties", uniqueFileName);*/
-            return Path.Combine("images", "properties", uniqueFileName);
+            return Path.Combine(uniqueFileName);
         }
     }

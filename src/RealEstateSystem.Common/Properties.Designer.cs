@@ -249,6 +249,15 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Детайли.
+        /// </summary>
+        public static string PropertyDetails {
+            get {
+                return ResourceManager.GetString("PropertyDetails", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Етажност.
         /// </summary>
         public static string PropertyFloor {

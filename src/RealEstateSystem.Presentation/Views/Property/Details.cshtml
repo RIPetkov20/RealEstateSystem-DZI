@@ -1,0 +1,384 @@
+@model RealEstateSystem.Presentation.Models.PropertyViewModel
+@{
+    ViewData["Title"] = "Property Details";
+}
+
+<head>
+    <style>
+        /* Property Details Styles */
+        .property-details-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .property-details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .property-details-header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .property-price {
+            background-color: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .property-price .currency {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .property-price .amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-right: 10px;
+        }
+
+        .property-price .price-type {
+            background-color: #4CAF50;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+
+        /* Modified: Changed from grid to flexbox with column direction */
+        .property-details-body {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Modified: Changed to have top section in grid */
+        .property-top-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .property-image {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            height: 400px;
+        }
+
+        .property-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .no-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            background-color: #f5f5f5;
+            color: #999;
+            font-size: 1.2rem;
+        }
+
+        .property-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+        }
+
+        .info-section {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .info-section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #34495e;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .feature-item i {
+            font-size: 1.2rem;
+            color: #3498db;
+        }
+
+        .description {
+            line-height: 1.6;
+            color: #555;
+            white-space: pre-line;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .property-actions .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .property-actions .btn-primary {
+            background-color: #3498db;
+            border-color: #3498db;
+        }
+
+        .property-actions .btn-secondary {
+            background-color: #95a5a6;
+            border-color: #95a5a6;
+        }
+
+        .property-actions .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .property-details-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    </style>
+</head>
+<div class="property-details-container">
+    <div class="property-details-header">
+        <h1>@Model.Name</h1>
+        <div class="property-price">
+            <span class="currency">$</span>
+            <span class="amount">@String.Format("{0:n0}", Model.Price)</span>
+            @if(Model.IsForRent) {
+                <span class="price-type">@Properties.PropertyIsForRent</span>
+            }
+            @if(Model.IsForSale) {
+                <span class="price-type">@Properties.PropertyIsForSale</span>
+            }
+        </div>
+    </div>
+
+    <div class="property-details-body">
+        <!-- Top section with image and basic info side by side -->
+        <div class="property-top-section">
+            <div class="property-image">
+                @if (!string.IsNullOrEmpty(Model.ImagePath))
+                {
+                    <img src="~/images/properties/@Model.ImagePath" alt="@Model.Name" />
+                }
+                else
+                {
+                    <div class="no-image">No image available</div>
+                }
+            </div>
+
+            <div class="info-section">
+                <h2>Basic Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyType</span>
+                        <span class="info-value">@Model.PropertyTypeName</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertySpace</span>
+                        <span class="info-value">@Model.Space m²</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyConstructionType</span>
+                        <span class="info-value">@Model.ConstructionTypeName</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyYearOfConstruction</span>
+                        <span class="info-value">@Model.YearOfConstruction</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyDegreeOfCompletion</span>
+                        <span class="info-value">@Model.DegreeOfCompletionName</span>
+                    </div>
+
+                    @if (Model.PropertyTypeName == "House")
+                    {
+                        <div class="info-item">
+                            <span class="info-label">@Properties.PropertyFloor</span>
+                            <span class="info-value">@Model.FloorName</span>
+                        </div>
+                        @if (Model.Yard.HasValue)
+                        {
+                            <div class="info-item">
+                                <span class="info-label">@Properties.PropertyYard</span>
+                                <span class="info-value">@Model.Yard m²</span>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="info-item">
+                            <span class="info-label">@Properties.PropertyFloorNumber</span>
+                            <span class="info-value">@Model.FloorNumber</span>
+                        </div>
+                    }
+
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyLocation</span>
+                        <span class="info-value">@Model.Location</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyOwner</span>
+                        <span class="info-value">@Model.Owner</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features section, now full width -->
+        <div class="info-section">
+            <h2>Features</h2>
+            <div class="features-grid">
+                @if (Model.Furnished)
+                {
+                    <div class="feature-item">
+                        <i class="fas fa-couch"></i>
+                        <span>@Properties.PropertyIsFurnished</span>
+                    </div>
+                }
+                @if (Model.SeaPanorama)
+                {
+                    <div class="feature-item">
+                        <i class="fas fa-water"></i>
+                        <span>@Properties.PropertyIsSeaPanorama</span>
+                    </div>
+                }
+                @if (Model.MountainPanorama)
+                {
+                    <div class="feature-item">
+                        <i class="fas fa-mountain"></i>
+                        <span>@Properties.PropertyIsMountainPanorama</span>
+                    </div>
+                }
+                @if (Model.GarageOrParkingSpace)
+                {
+                    <div class="feature-item">
+                        <i class="fas fa-car"></i>
+                        <span>@Properties.PropertyIsGarageOrParkingSpace</span>
+                    </div>
+                }
+                @if (Model.AfterRepair)
+                {
+                    <div class="feature-item">
+                        <i class="fas fa-hammer"></i>
+                        <span>@Properties.PropertyIsAfterRepair</span>
+                    </div>
+                }
+                @if (Model.ForRepair)
+                {
+                    <div class="feature-item">
+                        <i class="fas fa-tools"></i>
+                        <span>@Properties.PropertyIsForRepair</span>
+                    </div>
+                }
+                @if (Model.InAClosedComplex)
+                {
+                    <div class="feature-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>@Properties.PropertyIsInAClosedComplex</span>
+                    </div>
+                }
+                @if (Model.Gasified)
+                {
+                    <div class="feature-item">
+                        <i class="fas fa-fire"></i>
+                        <span>@Properties.PropertyIsGasified</span>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Description section, now full width -->
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <div class="info-section">
+                <h2>@Properties.PropertyDescription</h2>
+                <div class="description">
+                    @Model.Description
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="property-actions">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">@Properties.EditPropertyDetails</a>
+        <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+    </div>
+</div>

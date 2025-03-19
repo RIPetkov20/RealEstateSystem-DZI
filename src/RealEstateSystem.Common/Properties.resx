@@ -177,4 +177,7 @@
     <data name="PropertyIsGasified" xml:space="preserve">
         <value>Газифициран</value>
     </data>
+    <data name="PropertyDetails" xml:space="preserve">
+        <value>Детайли</value>
+    </data>
 </root>
