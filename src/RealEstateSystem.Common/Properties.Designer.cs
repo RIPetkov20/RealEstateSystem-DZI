@@ -276,6 +276,15 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Изображение на имота.
+        /// </summary>
+        public static string PropertyImage {
+            get {
+                return ResourceManager.GetString("PropertyImage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to След ремонт.
         /// </summary>
         public static string PropertyIsAfterRepair {
@@ -492,7 +501,7 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Вид.
+        ///   Looks up a localized string similar to Тип.
         /// </summary>
         public static string PropertyType {
             get {

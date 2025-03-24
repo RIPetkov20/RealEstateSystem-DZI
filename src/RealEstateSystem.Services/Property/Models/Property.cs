@@ -24,6 +24,8 @@ public class Property
     public int? PropertyTypeId { get; set; }
     public string? PropertyTypeName { get; set; }
     public string? Location { get; set; }
+    public decimal? LocationLat { get; set; }
+    public decimal? LocationLng { get; set; }
     public string? Owner { get; set; }
     public decimal? Price { get; set; }
     public bool IsForRent { get; set; }

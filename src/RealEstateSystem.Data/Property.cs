@@ -48,6 +48,10 @@ public class Property
     [Column(TypeName = "nvarchar(MAX)")]
     public string? Location { get; set; }
 
+    [Column(TypeName = "decimal(12,9)")]
+    public decimal? LocationLat { get; set; }
+    [Column(TypeName = "decimal(12,9)")]
+    public decimal? LocationLng { get; set; }
     [Column(TypeName = "nvarchar(MAX)")]
     public string? Owner { get; set; }
 

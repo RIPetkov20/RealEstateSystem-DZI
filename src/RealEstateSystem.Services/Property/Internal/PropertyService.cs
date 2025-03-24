@@ -22,7 +22,7 @@ public class PropertyService : IPropertyService
         public async Task<IEnumerable<Models.Property>> GetAllPropertiesAsync()
         {
             var properties = await this.context.Properties
-                /*.Include(p => p.Area)*/ // Include Area navigation property
+                .Include(p => p.Area) // Include Area navigation property
                 .Include(p => p.PropertyType)
                 .Include(p => p.ConstructionType)
                 .Include(p => p.DegreeOfCompletion)
@@ -42,12 +42,14 @@ public class PropertyService : IPropertyService
                 FloorName = p.Floor?.Name,
                 FloorNumber = p.FloorNumber,
                 Yard = p.Yard,
-                /*AreaId = p.AreaId,
-                AreaName = p.Area?.Name,*/
+                AreaId = p.AreaId,
+                AreaName = p.Area?.Name,
                 Description = p.Description,
                 PropertyTypeId = p.PropertyTypeId,
                 PropertyTypeName = p.PropertyType?.Name,
                 Location = p.Location,
+                LocationLat = p.LocationLat,
+                LocationLng = p.LocationLng,
                 Owner = p.Owner,
                 Price = p.Price!.Value,
                 IsForRent = p.IsForRent,
@@ -68,7 +70,7 @@ public class PropertyService : IPropertyService
         public async Task<Models.Property?> GetPropertyByIdAsync(int id)
         {
             var property = await this.context.Properties
-                /*.Include(p => p.Area)*/
+                .Include(p => p.Area)
                 .Include(p => p.PropertyType) // Include Area entity
                 .Include(p => p.ConstructionType)
                 .Include(p => p.DegreeOfCompletion)
@@ -93,12 +95,14 @@ public class PropertyService : IPropertyService
                 FloorName = property.Floor != null ? property.Floor.Name : null,
                 FloorNumber = property.FloorNumber,
                 Yard = property.Yard,
-                /*AreaId = property.AreaId,
-                AreaName = property.Area != null ? property.Area.Name : null,*/
+                AreaId = property.AreaId,
+                AreaName = property.Area != null ? property.Area.Name : null,
                 Description = property.Description,
                 PropertyTypeId = property.PropertyTypeId,
                 PropertyTypeName = property.PropertyType != null ? property.PropertyType.Name : null,
                 Location = property.Location,
+                LocationLat = property.LocationLat,
+                LocationLng = property.LocationLng,
                 Owner = property.Owner,
                 Price = property.Price!.Value,
                 IsForRent = property.IsForRent,
@@ -153,10 +157,12 @@ public class PropertyService : IPropertyService
                 FloorId = propertyModel.FloorId,
                 FloorNumber = propertyModel.FloorNumber,
                 Yard = propertyModel.Yard,
-                /*AreaId = propertyModel.AreaId,*/
+                AreaId = propertyModel.AreaId,
                 Description = propertyModel.Description,
                 PropertyTypeId = propertyModel.PropertyTypeId,
                 Location = propertyModel.Location,
+                LocationLat = propertyModel.LocationLat,
+                LocationLng = propertyModel.LocationLng,
                 Owner = propertyModel.Owner,
                 Price = propertyModel.Price!.Value,
                 IsForRent = propertyModel.IsForRent,
@@ -196,6 +202,8 @@ public class PropertyService : IPropertyService
             property.Description = propertyModel.Description;
             property.PropertyTypeId = propertyModel.PropertyTypeId;
             property.Location = propertyModel.Location;
+            property.LocationLat = propertyModel.LocationLat;
+            property.LocationLng = propertyModel.LocationLng;
             property.Owner = propertyModel.Owner;
             property.Price = propertyModel.Price;
             property.IsForRent = propertyModel.IsForRent;
@@ -209,6 +217,7 @@ public class PropertyService : IPropertyService
             property.ForRepair = propertyModel.ForRepair;
             property.InAClosedComplex = propertyModel.InAClosedComplex;
             property.Gasified = propertyModel.Gasified;
+            property.ImagePath = propertyModel.ImagePath;
 
             this.context.Properties.Update(property);
             await this.context.SaveChangesAsync();

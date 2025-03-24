@@ -408,6 +408,12 @@ namespace RealEstateSystem.Data.Migrations
                     b.Property<string>("Location")
                         .HasColumnType("nvarchar(MAX)");
 
+                    b.Property<decimal?>("LocationLat")
+                        .HasColumnType("decimal(12,9)");
+
+                    b.Property<decimal?>("LocationLng")
+                        .HasColumnType("decimal(12,9)");
+
                     b.Property<bool>("MountainPanorama")
                         .HasColumnType("bit");
 

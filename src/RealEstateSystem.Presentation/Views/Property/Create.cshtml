@@ -5,6 +5,36 @@ Layout = "_Layout";
 }
 <head>
     <style>
+        #mapContainer {
+            height: 400px;
+            width: 100%;
+            margin: 15px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        #addressSuggestions {
+            position: absolute;
+            z-index: 1000;
+            width: 100%;
+            max-height: 200px;
+            overflow-y: auto;
+            background: white;
+            border: 1px solid #ccc;
+            border-top: none;
+            border-radius: 0 0 4px 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .suggestion-item {
+            padding: 8px 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #eee;
+        }
+
+        .suggestion-item:hover {
+            background-color: #f8f9fa;
+        }
         /*!* Custom Styles *!
         .card {
             border-radius: 15px;
@@ -43,12 +73,40 @@ Layout = "_Layout";
         }
         .text-danger {
             font-size: 0.875rem;
-        }*/.btn-primary:hover {
-            background-color: #2a46d0;}
+        }*/.suggestions-container {
+            display: none;
+            position: absolute;
+            width: 100%;
+            max-height: 200px;
+            overflow-y: auto;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-top: none;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .suggestion-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        #mapContainer {
+            height: 300px;
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 4px;
+            z-index: 1;
+        }
+
+        .location-input-container {
+            position: relative;
+        }
     </style>
-    <link rel="stylesheet" href="css/createAndEditProperty.css">
-    <link href="https://api.mapbox.com/mapbox-gl-js/v2.10.0/mapbox-gl.css" rel="stylesheet">
-    <script src="https://api.mapbox.com/mapbox-gl-js/v2.10.0/mapbox-gl.js"></script>
+    @*<link rel="stylesheet" href="css/createAndEditProperty.css">*@
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Include Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 
 
@@ -154,14 +212,30 @@ Layout = "_Layout";
                             <span class="text-danger text-small" asp-validation-for="Description"></span>
                         </div>
 
+
+                        <div class="mb-3">
+                            <label asp-for="AreaId" class="form-label fw-bold">@Properties.PropertyArea</label>
+                            <select asp-for="AreaId" class="form-select">
+                                <option value="">@Properties.Select</option>
+                                @foreach (var area in Model.AvailableAreas)
+                                {
+                                    <option value="@area.Id">@area.Name</option>
+                                }
+                            </select>
+                            <span class="text-danger text-small" asp-validation-for="AreaId"></span>
+                        </div>
+                        
                         <!-- Property Location -->
                         <div class="mb-3">
                             <label asp-for="Location" class="form-label fw-bold">@Properties.PropertyLocation</label>
-                            <input asp-for="Location" class="form-control" id="locationInput" />
-                            <div class="suggestions-container" id="suggestionsContainer"></div>
-                            <span class="text-danger text-small" asp-validation-for="Location"></span>
+                            <input type="text" asp-for="Location" class="form-control" id="locationInput" autocomplete="off" />
                         </div>
 
+                        <div id="map" style="height: 300px; margin-top: 10px;"></div>
+
+                        <input type="hidden" asp-for="LocationLat" id="latitude" />
+                        <input type="hidden" asp-for="LocationLng" id="longitude" />
+                        
                         <!-- Property Owner -->
                         <div class="mb-3">
                             <label asp-for="Owner" class="form-label fw-bold">@Properties.PropertyOwner</label>
@@ -237,7 +311,7 @@ Layout = "_Layout";
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="ImageFile" class="form-label fw-bold">Property Image</label>
+                            <label asp-for="ImageFile" class="form-label fw-bold">@Properties.PropertyImage</label>
                             <input asp-for="ImageFile" type="file" class="form-control" />
                             <span class="text-danger" asp-validation-for="ImageFile"></span>
                         </div>
@@ -254,54 +328,58 @@ Layout = "_Layout";
 </div>
 
 <script>
-    @*document.addEventListener("DOMContentLoaded", function () {
-        mapboxgl.accessToken = 'pk.eyJ1IjoicmlwZXRrb3YyMCIsImEiOiJjbThkN3JiYXEyYmo5MmtzYzVwZ2ltZ3plIn0.OQm1LEiPuAED15zkDrOp9Q'; // Replace with your Mapbox access token
-        
-        const map = new mapboxgl.Map({
-            container: 'map', // container ID
-            style: 'mapbox://styles/mapbox/streets-v11', // style URL
-            center: [0, 0], // starting position [lng, lat]
-            zoom: 1, // starting zoom
-            language: 'bg'
+    document.addEventListener('DOMContentLoaded', function () {
+        var map = L.map('map').setView([42.5048, 27.4626], 8);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        var marker = L.marker([40.7128, -74.0060], { draggable: true }).addTo(map);
+
+        // Function to replace dots with commas in latitude & longitude
+        function updateHiddenInputs(lat, lng) {
+            // Ensure the correct decimal format for ASP.NET
+            const formattedLat = lat.toString().replace('.', ',');
+            const formattedLng = lng.toString().replace('.', ',');
+
+            document.getElementById("latitude").value = formattedLat;
+            document.getElementById("longitude").value = formattedLng;
+        }
+
+        // Update coordinates when marker is dragged
+        marker.on('dragend', function (e) {
+            var position = marker.getLatLng();
+            updateHiddenInputs(position.lat, position.lng);
         });
 
-        const marker = new mapboxgl.Marker({
-            draggable: true
-        })
-            .setLngLat([0, 0])
-            .addTo(map);
+        // Handle address autocomplete
+        document.getElementById("locationInput").addEventListener("input", async function (e) {
+            const query = e.target.value.trim();
+            if (query.length < 3) return;
 
-        // Function to reverse geocode coordinates and update the location input
-        async function updateLocationName(lngLat) {
             try {
-                const response = await fetch(`https://api.mapbox.com/geocoding/v5/mapbox.places/${lngLat.lng},${lngLat.lat}.json?access_token=${mapboxgl.accessToken}`);
+                const response = await fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${query}`);
                 const data = await response.json();
 
-                if (data.features && data.features.length > 0) {
-                    const locationName = data.features[0].place_name; // Get the human-readable address
-                    document.getElementById('locationInput').value = locationName;
-                } else {
-                    document.getElementById('locationInput').value = 'Location not found';
+                if (data.length > 0) {
+                    const location = data[0];
+                    map.setView([location.lat, location.lon], 12);
+                    marker.setLatLng([location.lat, location.lon]);
+                    updateHiddenInputs(location.lat, location.lon);
                 }
             } catch (error) {
-                console.error('Error fetching location name:', error);
-                document.getElementById('locationInput').value = 'Error fetching location';
+                console.error("Error fetching location:", error);
             }
-        }
-
-        // Update location name when marker is dragged or map is clicked
-        function onDragEnd() {
-            const lngLat = marker.getLngLat();
-            updateLocationName(lngLat);
-        }
-
-        marker.on('dragend', onDragEnd);
-
-        map.on('click', function (e) {
-            marker.setLngLat(e.lngLat);
-            updateLocationName(e.lngLat);
         });
-    });*@
+
+        // Allow user to select location by clicking on the map
+        map.on('click', function (e) {
+            var position = e.latlng;
+            marker.setLatLng(position);
+            updateHiddenInputs(position.lat, position.lng);
+        });
+    });
 
     document.addEventListener("DOMContentLoaded", function () {
         const propertyTypeDropdown = document.getElementById('propertyType');
@@ -342,109 +420,4 @@ Layout = "_Layout";
             updateFieldVisibility(selectedValue);
         });
     });
-    @*document.addEventListener("DOMContentLoaded", function () {
-        const propertyTypeDropdown = document.getElementById('propertyType');
-        const floorNumberField = document.getElementById('floorNumberField');
-        const floorField = document.getElementById('floorField');
-        const yardField = document.getElementById('yardField');
-
-        // Define which property types should show which fields
-        const officeAndApartmentIds = [2, 3]; // Replace with actual IDs for Office and Apartment
-        const houseId = 1; // Replace with actual ID for House
-
-        propertyTypeDropdown.addEventListener('change', function () {
-            const selectedValue = parseInt(this.value);
-
-            // Show/hide fields based on the selected property type
-            if (officeAndApartmentIds.includes(selectedValue)) {
-                floorNumberField.style.display = 'block';
-                floorField.style.display = 'none';
-                yardField.style.display = 'none';
-            } else if (selectedValue === houseId) {
-                floorNumberField.style.display = 'none';
-                floorField.style.display = 'block';
-                yardField.style.display = 'block';
-            } else {
-                floorNumberField.style.display = 'none';
-                floorField.style.display = 'none';
-                yardField.style.display = 'none';
-            }
-        });
-    });*@
-
-    // Script 2: Location Autocomplete (OpenCage Geocoding API)
-    document.addEventListener("DOMContentLoaded", function () {
-        const locationInput = document.querySelector('input[name="Location"]');
-        const suggestionsContainer = document.getElementById('suggestionsContainer');
-
-        locationInput.addEventListener('input', async function (e) {
-            const query = e.target.value.trim();
-
-            if (query.length < 3) {
-                suggestionsContainer.innerHTML = '';
-                return;
-            }
-
-            try {
-                const response = await fetch(`https://api.opencagedata.com/geocode/v1/json?q=${encodeURIComponent(query)}&key=7bd070f141114e6cab5edc324d954381`);
-                const data = await response.json();
-
-                if (data.results && data.results.length > 0) {
-                    const suggestions = data.results.map(result => result.formatted);
-                    suggestionsContainer.innerHTML = suggestions.map(suggestion => `
-                        <div class="suggestion-item" onclick="selectSuggestion('${suggestion}')">${suggestion}</div>
-                    `).join('');
-                } else {
-                    suggestionsContainer.innerHTML = '<div class="suggestion-item">No suggestions found</div>';
-                }
-            } catch (error) {
-                console.error('Error fetching location suggestions:', error);
-                suggestionsContainer.innerHTML = '<div class="suggestion-item">Error fetching suggestions</div>';
-            }
-        });
-
-        window.selectSuggestion = function (suggestion) {
-            locationInput.value = suggestion;
-            suggestionsContainer.innerHTML = '';
-        };
-    });
-    
-    @*document.addEventListener("DOMContentLoaded", function () {
-        const locationInput = document.querySelector('input[name="Location"]');
-        const suggestionsContainer = document.getElementById('suggestionsContainer');
-
-        $1$suggestionsContainer.className = 'suggestions-container';
-        locationInput.parentNode.appendChild(suggestionsContainer);#1#
-
-        locationInput.addEventListener('input', async function (e) {
-            const query = e.target.value.trim();
-
-            if (query.length < 3) {
-                suggestionsContainer.innerHTML = '';
-                return;
-            }
-
-            try {
-                const response = await fetch(`https://api.opencagedata.com/geocode/v1/json?q=${encodeURIComponent(query)}&key=7bd070f141114e6cab5edc324d954381`);
-                const data = await response.json();
-
-                if (data.results && data.results.length > 0) {
-                    const suggestions = data.results.map(result => result.formatted);
-                    suggestionsContainer.innerHTML = suggestions.map(suggestion => `
-                        <div class="suggestion-item" onclick="selectSuggestion('${suggestion}')">${suggestion}</div>
-                    `).join('');
-                } else {
-                    suggestionsContainer.innerHTML = '<div class="suggestion-item">No suggestions found</div>';
-                }
-            } catch (error) {
-                console.error('Error fetching location suggestions:', error);
-                suggestionsContainer.innerHTML = '<div class="suggestion-item">Error fetching suggestions</div>';
-            }
-        });
-
-        window.selectSuggestion = function (suggestion) {
-            locationInput.value = suggestion;
-            suggestionsContainer.innerHTML = '';
-        };
-    });*@
 </script>

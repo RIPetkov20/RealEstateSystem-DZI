@@ -26,6 +26,7 @@ public class PropertyViewModel
     public List<ConstructionType> AvailableConstructionTypes { get; set; } = new List<ConstructionType>();
 
     [Required]
+    [Range(1, int.MaxValue)]
     public int? YearOfConstruction { get; set; }
 
     [Required]
@@ -44,12 +45,12 @@ public class PropertyViewModel
     public int? FloorNumber { get; set; }
     public decimal? Yard { get; set; }
 
-    /*[Required(
+    [Required(
         ErrorMessageResourceType = typeof(Common.Properties),
         ErrorMessageResourceName = "PropertyAreaIsRequiredErrorMessage")]
     public int? AreaId { get; set; }
     public string? AreaName { get; set; }
-    public List<Area> AvailableAreas { get; set; } = new List<Area>();*/
+    public List<Area> AvailableAreas { get; set; } = new List<Area>();
 
     [Required(
         ErrorMessageResourceType = typeof(Common.Properties),
@@ -67,6 +68,8 @@ public class PropertyViewModel
         ErrorMessageResourceType = typeof(Common.Properties),
         ErrorMessageResourceName = "PropertyLocationIsRequiredErrorMessage")]
     public string? Location { get; set; }
+    public decimal? LocationLat { get; set; }
+    public decimal? LocationLng { get; set; }
 
     [Required(
         ErrorMessageResourceType = typeof(Common.Properties),

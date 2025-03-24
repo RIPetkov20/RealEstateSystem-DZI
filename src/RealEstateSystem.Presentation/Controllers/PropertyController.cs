@@ -8,9 +8,11 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using RealEstateSystem.Data;
 using RealEstateSystem.Presentation.Models;
 using RealEstateSystem.Services.Property.Contract;
-using RealEstateSystem.Services.Property.Models;
+using Property = RealEstateSystem.Services.Property.Models.Property;
 
 namespace RealEstateSystem.Presentation.Controllers;
 
@@ -20,23 +22,33 @@ public class PropertyController : Controller
         private readonly IPropertyService propertyService;
         private readonly int pageSize = 10;
 
-        public PropertyController(IPropertyService propertyService)
+        public PropertyController(RealEstateDbContext context, IPropertyService propertyService)
         {
             this.propertyService = propertyService;
         }
 
         [HttpGet("/index")]
-        public async Task<IActionResult> Index(int page = 1)
+        public async Task<IActionResult> Index(int? areaId, int? propertyTypeId, int page = 1)
         {
             // Fetch all properties from the service
             var properties = await this.propertyService.GetAllPropertiesAsync();
 
+            // Apply filters if they are provided
+            if (areaId.HasValue)
+            {
+                properties = properties.Where(p => p.AreaId == areaId).ToList();
+            }
+
+            if (propertyTypeId.HasValue)
+            {
+                properties = properties.Where(p => p.PropertyTypeId == propertyTypeId).ToList();
+            }
+
             // Convert to a list for counting and pagination
             var propertyList = properties.ToList();
-
-            // Calculate pagination details
             var totalItems = propertyList.Count;
-            var pagedProperties = propertyList
+
+            var pagedProperties = properties
                 .Skip((page - 1) * this.pageSize)
                 .Take(this.pageSize)
                 .ToList();
@@ -47,10 +59,10 @@ public class PropertyController : Controller
                 Id = property.Id,
                 Name = property.Name,
                 Description = property.Description,
-                /*AreaId = property.AreaId,
-                AreaName = property.AreaName,*/
+                AreaId = property.AreaId,
+                AreaName = property.AreaName, // Ensure property.Area is loaded
                 PropertyTypeId = property.PropertyTypeId,
-                PropertyTypeName = property.PropertyTypeName,
+                PropertyTypeName = property.PropertyTypeName, // Ensure property.PropertyType is loaded
                 Location = property.Location,
                 Owner = property.Owner,
                 Price = property.Price,
@@ -59,10 +71,17 @@ public class PropertyController : Controller
                 ImagePath = property.ImagePath,
             }).ToList();
 
-            // Create the ViewModel with pagination info
+            var areas = await this.propertyService.GetPropertyAreasAsync();
+            var propertyTypes = await this.propertyService.GetPropertyTypesAsync();
+
+            // Create the ViewModel with pagination & filters
             var model = new PropertyListViewModel
             {
                 Properties = viewModels,
+                AvailableAreas = areas,
+                AvailablePropertyTypes = propertyTypes,
+                SelectedAreaId = areaId,
+                SelectedPropertyTypeId = propertyTypeId,
                 PagingInfo = new PagingInfo
                 {
                     CurrentPage = page,
@@ -104,7 +123,7 @@ public class PropertyController : Controller
         {
             var viewModel = new PropertyViewModel
             {
-                /*AvailableAreas = await this.propertyService.GetPropertyAreasAsync(),*/ // Fetch available areas
+                AvailableAreas = await this.propertyService.GetPropertyAreasAsync(), // Fetch available areas
                 AvailablePropertyTypes = await this.propertyService.GetPropertyTypesAsync(),
                 AvailableConstructionTypes = await this.propertyService.GetConstructionTypesAsync(),
                 AvailableDegreesOfCompletion = await this.propertyService.GetDegreesOfCompletionAsync(),
@@ -118,6 +137,7 @@ public class PropertyController : Controller
         {
             if (!this.ModelState.IsValid)
             {
+                viewModel.AvailableAreas = await this.propertyService.GetPropertyAreasAsync();
                 viewModel.AvailablePropertyTypes = await this.propertyService.GetPropertyTypesAsync();
                 viewModel.AvailableConstructionTypes = await this.propertyService.GetConstructionTypesAsync();
                 viewModel.AvailableDegreesOfCompletion = await this.propertyService.GetDegreesOfCompletionAsync();
@@ -144,7 +164,10 @@ public class PropertyController : Controller
                 Yard = viewModel.Yard,
                 Description = viewModel.Description,
                 PropertyTypeId = viewModel.PropertyTypeId,
+                AreaId = viewModel.AreaId,
                 Location = viewModel.Location,
+                LocationLat = viewModel.LocationLat,
+                LocationLng = viewModel.LocationLng,
                 Owner = viewModel.Owner,
                 Price = viewModel.Price!.Value,
                 IsForRent = viewModel.IsForRent,
@@ -223,7 +246,12 @@ public class PropertyController : Controller
 
             var viewModel = new PropertyViewModel
                 {
-                    Id = dto.Id,
+                    AvailableAreas = await this.propertyService.GetPropertyAreasAsync(), // Fetch available areas
+                    AvailablePropertyTypes = await this.propertyService.GetPropertyTypesAsync(),
+                    AvailableConstructionTypes = await this.propertyService.GetConstructionTypesAsync(),
+                    AvailableDegreesOfCompletion = await this.propertyService.GetDegreesOfCompletionAsync(),
+                    AvailableFloors = await this.propertyService.GetFloorsAsync(),
+                    /*Id = dto.Id,*/
                     Name = dto.Name,
                     Space = dto.Space,
                     ConstructionTypeId = dto.ConstructionTypeId,
@@ -232,10 +260,12 @@ public class PropertyController : Controller
                     FloorId = dto.FloorId,
                     FloorNumber = dto.FloorNumber,
                     Yard = dto.Yard,
-                    /*AreaId = dto.AreaId,*/
+                    AreaId = dto.AreaId,
                     Description = dto.Description,
                     PropertyTypeId = dto.PropertyTypeId,
                     Location = dto.Location,
+                    LocationLat = dto.LocationLat,
+                    LocationLng = dto.LocationLng,
                     Owner = dto.Owner,
                     Price = dto.Price,
                     IsForRent = dto.IsForRent,
@@ -249,6 +279,7 @@ public class PropertyController : Controller
                     ForRepair = dto.ForRepair,
                     InAClosedComplex = dto.InAClosedComplex,
                     Gasified = dto.Gasified,
+                    ImagePath = dto.ImagePath,
                 };
 
             return this.View(viewModel);
@@ -275,10 +306,12 @@ public class PropertyController : Controller
                 FloorId = viewModel.FloorId,
                 FloorNumber = viewModel.FloorNumber,
                 Yard = viewModel.Yard,
-                /*AreaId = viewModel.AreaId,*/
+                AreaId = viewModel.AreaId,
                 Description = viewModel.Description,
                 PropertyTypeId = viewModel.PropertyTypeId,
                 Location = viewModel.Location,
+                LocationLat = viewModel.LocationLat,
+                LocationLng = viewModel.LocationLng,
                 Owner = viewModel.Owner,
                 Price = viewModel.Price!.Value,
                 IsForRent = viewModel.IsForRent,
@@ -292,6 +325,7 @@ public class PropertyController : Controller
                 ForRepair = viewModel.ForRepair,
                 InAClosedComplex = viewModel.InAClosedComplex,
                 Gasified = viewModel.Gasified,
+                ImagePath = viewModel.ImagePath,
             };
 
             await this.propertyService.UpdatePropertyAsync(model);
@@ -325,6 +359,8 @@ public class PropertyController : Controller
                 PropertyTypeId = dto.PropertyTypeId,
                 PropertyTypeName = dto.PropertyTypeName,
                 Location = dto.Location,
+                LocationLat = dto.LocationLat,
+                LocationLng = dto.LocationLng,
                 Owner = dto.Owner,
                 Price = dto.Price,
                 IsForRent = dto.IsForRent,
@@ -370,6 +406,8 @@ public class PropertyController : Controller
                     PropertyTypeId = dto.PropertyTypeId,
                     PropertyTypeName = dto.PropertyTypeName,
                     Location = dto.Location,
+                    LocationLat = dto.LocationLat,
+                    LocationLng = dto.LocationLng,
                     Owner = dto.Owner,
                     Price = dto.Price!.Value,
                     IsForRent = dto.IsForRent,

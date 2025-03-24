@@ -214,6 +214,10 @@
             grid-template-columns: repeat(2, 1fr);
         }
     </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Include Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <div class="property-details-container">
     <div class="property-details-header">
@@ -313,6 +317,13 @@
                         <span>@Properties.PropertyIsFurnished</span>
                     </div>
                 }
+                @if (Model.Unfurnished)
+                {
+                    <div class="feature-item">
+                        <i class="fas fa-couch"></i>
+                        <span>@Properties.PropertyIsUnfurnished</span>
+                    </div>
+                }
                 @if (Model.SeaPanorama)
                 {
                     <div class="feature-item">
@@ -377,8 +388,26 @@
         }
     </div>
 
+    <div id="map" style="height: 300px; margin-top: 10px;"></div>
+
     <div class="property-actions">
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">@Properties.EditPropertyDetails</a>
         <a asp-action="Index" class="btn btn-secondary">Back to List</a>
     </div>
 </div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Convert comma-separated numbers to dot-separated for JavaScript compatibility
+        var lat = parseFloat('@Model.LocationLat'.replace(',', '.'));
+        var lng = parseFloat('@Model.LocationLng'.replace(',', '.'));
+
+        var map = L.map('map').setView([lat, lng], 15);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        var marker = L.marker([lat, lng]).addTo(map);
+    });
+</script>

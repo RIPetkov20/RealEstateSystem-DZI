@@ -34,7 +34,7 @@
         <value>Описание</value>
     </data>
     <data name="PropertyType" xml:space="preserve">
-        <value>Вид</value>
+        <value>Тип</value>
     </data>
     <data name="PropertyLocation" xml:space="preserve">
         <value>Местоположение</value>
@@ -179,5 +179,8 @@
     </data>
     <data name="PropertyDetails" xml:space="preserve">
         <value>Детайли</value>
+    </data>
+    <data name="PropertyImage" xml:space="preserve">
+        <value>Изображение на имота</value>
     </data>
 </root>

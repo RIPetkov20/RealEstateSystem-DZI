@@ -22,6 +22,41 @@
                 </a>
             </div>
         </div>
+        <!--new -->
+        <form method="get" class="mb-3">
+            <div class="row">
+                <div class="col-md-4">
+                    <label for="areaId" class="form-label">Select Area:</label>
+                    <select name="areaId" id="areaId" class="form-select">
+                        <option value="">All Areas</option>
+                        @foreach (var area in Model.AvailableAreas)
+                        {
+                        <option value="@area.Id" selected="@(area.Id == Model.SelectedAreaId)">
+                            @area.Name
+                        </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label for="propertyTypeId" class="form-label">Select Property Type:</label>
+                    <select name="propertyTypeId" id="propertyTypeId" class="form-select">
+                        <option value="">All Property Types</option>
+                        @foreach (var type in Model.AvailablePropertyTypes)
+                        {
+                        <option value="@type.Id" selected="@(type.Id == Model.SelectedPropertyTypeId)">
+                            @type.Name
+                        </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                    <a href="/index" class="btn btn-secondary ms-2">Reset</a>
+                </div>
+            </div>
+        </form>
 
         <div class="card-body">
             <div class="table-responsive">
@@ -30,7 +65,7 @@
                     <tr>
                         <th>@Properties.PropertyName</th>
                         @*<th>@Properties.PropertyDescription</th>*@
-                        @*<th>@Properties.PropertyArea</th>*@
+                        <th>@Properties.PropertyArea</th>
                         <th>@Properties.PropertyType</th>
                         <th>@Properties.PropertyLocation</th>
                         @*<th>@Properties.PropertyOwner</th>*@
@@ -47,7 +82,7 @@
                     <tr>
                         <td>@property.Name</td>
                         @*<td>@property.Description</td>*@
-                        @*<td>@property.AreaName</td>*@
+                        <td>@property.AreaName</td>
                         <td>@property.PropertyTypeName</td>
                         <td>@property.Location</td>
                         @*<td>@property.Owner</td>*@
@@ -106,7 +141,7 @@
             <nav aria-label="Page navigation">
                 <ul class="pagination justify-content-center">
                     <li class="page-item @(Model.PagingInfo.CurrentPage == 1 ? "disabled" : "")">
-                        <a class="page-link" href="?page=@(Model.PagingInfo.CurrentPage - 1)" aria-label="Previous">
+                        <a class="page-link" href="?page=@(Model.PagingInfo.CurrentPage - 1)&areaId=@Model.SelectedAreaId&propertyTypeId=@Model.SelectedPropertyTypeId" aria-label="Previous">
                             <span aria-hidden="true">«</span>
                         </a>
                     </li>
@@ -115,23 +150,24 @@
                     {
                         for (int i = 1; i <= Model.PagingInfo.TotalPages; i++)
                         {
-                            <li class="page-item @(i == Model.PagingInfo.CurrentPage ? "active" : "")">
-                                <a class="page-link" href="?page=@i">@i</a>
-                            </li>
+                        <li class="page-item @(i == Model.PagingInfo.CurrentPage ? "active" : "")">
+                            <a class="page-link" href="?page=@i&areaId=@Model.SelectedAreaId&propertyTypeId=@Model.SelectedPropertyTypeId">@i</a>
+                        </li>
                         }
                     }
 
                     @{
-                        System.Diagnostics.Debug.Assert(Model.PagingInfo != null, "Model.PagingInfo != null");
+                    System.Diagnostics.Debug.Assert(Model.PagingInfo != null, "Model.PagingInfo != null");
                     }
                     <li class="page-item @(Model.PagingInfo.CurrentPage == Model.PagingInfo.TotalPages ? "disabled" : "")">
-                        <a class="page-link" href="?page=@(Model.PagingInfo.CurrentPage + 1)" aria-label="Next">
+                        <a class="page-link" href="?page=@(Model.PagingInfo.CurrentPage + 1)&areaId=@Model.SelectedAreaId&propertyTypeId=@Model.SelectedPropertyTypeId" aria-label="Next">
                             <span aria-hidden="true">»</span>
                         </a>
                     </li>
                 </ul>
             </nav>
         </div>
+
     </div>
 </div>
 @section Scripts {
