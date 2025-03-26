@@ -4,7 +4,7 @@ namespace RealEstateSystem.Data;
 
 public class Contract
 {
-    public int Id { get; set; } // Primary key
+    public int Id { get; set; }
 
     // Parties Involved
     public string? BuyerName { get; set; } // Name of the buyer

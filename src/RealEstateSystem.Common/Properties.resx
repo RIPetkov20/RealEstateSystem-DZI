@@ -37,7 +37,7 @@
         <value>Тип</value>
     </data>
     <data name="PropertyLocation" xml:space="preserve">
-        <value>Местоположение</value>
+        <value>Адрес</value>
     </data>
     <data name="PropertyOwner" xml:space="preserve">
         <value>Собственик</value>
@@ -94,7 +94,7 @@
         <value>Имоти</value>
     </data>
     <data name="ChooseFromPropertyOptions" xml:space="preserve">
-        <value>Изберете една от опциите за дейността на имота</value>
+        <value>Изберете дейността на имота</value>
     </data>
     <data name="Select" xml:space="preserve">
         <value>Изберете</value>
@@ -121,7 +121,7 @@
         <value>офис</value>
     </data>
     <data name="PropertyArea" xml:space="preserve">
-        <value>Област</value>
+        <value>Местоположение</value>
     </data>
     <data name="PropertyAreaIsRequiredErrorMessage" xml:space="preserve">
         <value>Областта е задължително поле</value>
@@ -182,5 +182,44 @@
     </data>
     <data name="PropertyImage" xml:space="preserve">
         <value>Изображение на имота</value>
+    </data>
+    <data name="PropertyFilter" xml:space="preserve">
+        <value>Филтрирай</value>
+    </data>
+    <data name="PropertyReset" xml:space="preserve">
+        <value>Нулирай</value>
+    </data>
+    <data name="AllPropertyTypes" xml:space="preserve">
+        <value>Всички типове имоти</value>
+    </data>
+    <data name="SelectPropertyType" xml:space="preserve">
+        <value>Изберете тип на имота</value>
+    </data>
+    <data name="SelectArea" xml:space="preserve">
+        <value>Изберете местоположение</value>
+    </data>
+    <data name="AllAreas" xml:space="preserve">
+        <value>Всички местоположения</value>
+    </data>
+    <data name="BasicInformation" xml:space="preserve">
+        <value>Овновна информация за имота</value>
+    </data>
+    <data name="Features" xml:space="preserve">
+        <value>Особености</value>
+    </data>
+    <data name="YearOfConstructionIsRequiredErrorMessage" xml:space="preserve">
+        <value>Годината на строителство е задължително поле</value>
+    </data>
+    <data name="SpaceIsRequiredErrorMessage" xml:space="preserve">
+        <value>Площта е задължително поле</value>
+    </data>
+    <data name="ConstructionTypeIsRequiredErrorMessage" xml:space="preserve">
+        <value>Видът строителство е задължително поле</value>
+    </data>
+    <data name="DegreeOfCompletionIsRequiredErrorMessage" xml:space="preserve">
+        <value>Степента на завършеност е задължително поле</value>
+    </data>
+    <data name="CurrentImage" xml:space="preserve">
+        <value>Качени снимки</value>
     </data>
 </root>

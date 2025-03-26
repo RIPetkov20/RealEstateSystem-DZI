@@ -15,21 +15,29 @@ public class PropertyViewModel
     ErrorMessageResourceName = "PropertyNameIsRequiredErrorMessage")]
     public string? Name { get; set; }
 
-    [Required]
+    [Required(
+        ErrorMessageResourceType = typeof(Common.Properties),
+        ErrorMessageResourceName = "SpaceIsRequiredErrorMessage")]
     public decimal? Space { get; set; }
 
-    [Required]
+    [Required(
+        ErrorMessageResourceType = typeof(Common.Properties),
+        ErrorMessageResourceName = "ConstructionTypeIsRequiredErrorMessage")]
     public int? ConstructionTypeId { get; set; }
 
     public string? ConstructionTypeName { get; set; }
 
     public List<ConstructionType> AvailableConstructionTypes { get; set; } = new List<ConstructionType>();
 
-    [Required]
+    [Required(
+        ErrorMessageResourceType = typeof(Common.Properties),
+        ErrorMessageResourceName = "YearOfConstructionIsRequiredErrorMessage")]
     [Range(1, int.MaxValue)]
     public int? YearOfConstruction { get; set; }
 
-    [Required]
+    [Required(
+        ErrorMessageResourceType = typeof(Common.Properties),
+        ErrorMessageResourceName = "DegreeOfCompletionIsRequiredErrorMessage")]
     public int? DegreeOfCompletionId { get; set; }
 
     public string? DegreeOfCompletionName { get; set; }
@@ -96,9 +104,10 @@ public class PropertyViewModel
     public bool ForRepair { get; set; }
     public bool InAClosedComplex { get; set; }
     public bool Gasified { get; set; }
-
-    [Required]
     public IFormFile? ImageFile { get; set; }
 
     public string? ImagePath { get; set; }
+
+    [Required(ErrorMessage = "Please upload an image.")]
+    public bool IsNew => this.Id == 0;
 }

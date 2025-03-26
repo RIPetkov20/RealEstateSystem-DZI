@@ -1,3 +1,4 @@
+@using RealEstateSystem.Data
 @model RealEstateSystem.Presentation.Models.PropertyViewModel
 @{
 Layout = "_Layout";
@@ -14,6 +15,8 @@ Layout = "_Layout";
 
     <!-- Include Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdn.tiny.cloud/1/on2bj7mewwwwc4v4fmn66r98mx085or5z1hizuy80hmgb7s0/tinymce/6/tinymce.min.js" referrerpolicy="origin"></script>
 </head>
 <div class="container mt-5">
     <div class="row justify-content-center">
@@ -23,102 +26,199 @@ Layout = "_Layout";
                     <h2 class="card-title mb-0">@Properties.EditPropertyDetailsTitle</h2>
                 </div>
                 <div class="card-body">
-                    <form asp-action="Edit" method="post">
+                    <form asp-action="Edit" method="post" enctype="multipart/form-data">
                         <input type="hidden" asp-for="Id" />
                         <!-- Property Name -->
-                        <div class="mb-3">
-                            <label asp-for="Name" class="form-label fw-bold">@Properties.PropertyName</label>
-                            <input asp-for="Name" class="form-control"/>
-                            <span class="text-danger text-small" asp-validation-for="Name"></span>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Name" class="form-label fw-bold">@Properties.PropertyName</label>
+                                <input asp-for="Name" class="form-control"/>
+                                <span class="text-danger text-small" asp-validation-for="Name"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Space" class="form-label fw-bold">@Properties.PropertySpace</label>
+                                <input asp-for="Space" class="form-control" />
+                                <span class="text-danger" asp-validation-for="Space"></span>
+                            </div>
                         </div>
 
-                        <div class="mb-3">
-                            <label asp-for="Space" class="form-label fw-bold">@Properties.PropertySpace</label>
-                            <input asp-for="Space" class="form-control" />
-                            <span class="text-danger" asp-validation-for="Space"></span>
-                        </div>
-
-                        <div class="mb-3">
-                            <label asp-for="PropertyTypeId" class="form-label fw-bold">@Properties.PropertyType</label>
-                            <select asp-for="PropertyTypeId" class="form-select" id="propertyType">
-                                <option value="">@Properties.Select</option>
-                                @foreach (var propertyType in Model.AvailablePropertyTypes)
-                                {
-                                    <option value="@propertyType.Id">@propertyType.Name</option>
-                                }
-                            </select>
-                            <input type="hidden" id="selectedPropertyType" value="@Model.PropertyTypeId" />
-                            <span class="text-danger text-small" asp-validation-for="PropertyTypeId"></span>
-                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PropertyTypeId" class="form-label fw-bold">@Properties.PropertyType</label>
+                                <select asp-for="PropertyTypeId" class="form-select" id="propertyType">
+                                    <option value="">@Properties.Select</option>
+                                    @foreach (var propertyType in Model.AvailablePropertyTypes)
+                                    {
+                                        <option value="@propertyType.Id">@propertyType.Name</option>
+                                    }
+                                </select>
+                                <input type="hidden" id="selectedPropertyType" value="@Model.PropertyTypeId" />
+                                <span class="text-danger text-small" asp-validation-for="PropertyTypeId"></span>
+                            </div>
 
                         <!-- Construction Type -->
-                        <div class="mb-3">
-                            <label asp-for="ConstructionTypeId" class="form-label fw-bold">@Properties.PropertyConstructionType</label>
-                            <select asp-for="ConstructionTypeId" class="form-select">
-                                <option value="">@Properties.Select</option>
-                                @foreach (var constructionType in Model.AvailableConstructionTypes)
-                                {
-                                <option value="@constructionType.Id">@constructionType.Name</option>
-                                }
-                            </select>
-                            <span class="text-danger text-small" asp-validation-for="ConstructionTypeId"></span>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="ConstructionTypeId" class="form-label fw-bold">@Properties.PropertyConstructionType</label>
+                                <select asp-for="ConstructionTypeId" class="form-select">
+                                    <option value="">@Properties.Select</option>
+                                    @foreach (var constructionType in Model.AvailableConstructionTypes)
+                                    {
+                                        <option value="@constructionType.Id">@constructionType.Name</option>
+                                    }
+                                </select>
+                                <span class="text-danger text-small" asp-validation-for="ConstructionTypeId"></span>
+                            </div>
                         </div>
 
                         <!-- Year of Construction -->
-                        <div class="mb-3">
-                            <label asp-for="YearOfConstruction" class="form-label fw-bold">@Properties.PropertyYearOfConstruction</label>
-                            <input asp-for="YearOfConstruction" class="form-control" />
-                            <span class="text-danger" asp-validation-for="YearOfConstruction"></span>
-                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="YearOfConstruction" class="form-label fw-bold">@Properties.PropertyYearOfConstruction</label>
+                                <input asp-for="YearOfConstruction" class="form-control" />
+                                <span class="text-danger" asp-validation-for="YearOfConstruction"></span>
+                            </div>
 
                         <!-- Degree of Completion -->
-                        <div class="mb-3">
-                            <label asp-for="DegreeOfCompletionId" class="form-label fw-bold">@Properties.PropertyDegreeOfCompletion</label>
-                            <select asp-for="DegreeOfCompletionId" class="form-select">
-                                <option value="">@Properties.Select</option>
-                                @foreach (var degreeOfCompletion in Model.AvailableDegreesOfCompletion)
-                                {
-                                    <option value="@degreeOfCompletion.Id">@degreeOfCompletion.Name</option>
-                                }
-                            </select>
-                            <span class="text-danger text-small" asp-validation-for="ConstructionTypeId"></span>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="DegreeOfCompletionId" class="form-label fw-bold">@Properties.PropertyDegreeOfCompletion</label>
+                                <select asp-for="DegreeOfCompletionId" class="form-select">
+                                    <option value="">@Properties.Select</option>
+                                    @foreach (var degreeOfCompletion in Model.AvailableDegreesOfCompletion)
+                                    {
+                                        <option value="@degreeOfCompletion.Id">@degreeOfCompletion.Name</option>
+                                    }
+                                </select>
+                                <span class="text-danger text-small" asp-validation-for="ConstructionTypeId"></span>
+                            </div>
                         </div>
 
-                        <!-- Floor Selection -->
-                        <div class="mb-3" id="floorField" style="display: none;">
-                            <label asp-for="FloorId" class="form-label fw-bold">@Properties.PropertyFloor</label>
-                            <select asp-for="FloorId" class="form-select">
-                                <option value="">@Properties.Select</option>
-                                @foreach (var floor in Model.AvailableFloors)
-                                {
-                                    <option value="@floor.Id">@floor.Name</option>
-                                }
-                            </select>
-                            <span class="text-danger text-small" asp-validation-for="FloorId"></span>
+                        @if (Model.PropertyTypeId == 1)
+                        {
+                            <div class="row">
+                                <!-- Floor Selection -->
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="FloorId" class="form-label fw-bold">@Properties.PropertyFloor</label>
+                                    <select asp-for="FloorId" class="form-select">
+                                        <option value="">@Properties.Select</option>
+                                        @foreach (var floor in Model.AvailableFloors)
+                                        {
+                                            <option value="@floor.Id">@floor.Name</option>
+                                        }
+                                    </select>
+                                    <span class="text-danger text-small" asp-validation-for="FloorId"></span>
+                                </div>
+
+                                <!-- Yard -->
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="Yard" class="form-label fw-bold">@Properties.PropertyYard</label>
+                                    <input asp-for="Yard" class="form-control"/>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <!-- Floor Number -->
+                            <div class="mb-3">
+                                <label asp-for="FloorNumber" class="form-label fw-bold">@Properties.PropertyFloorNumber</label>
+                                <input asp-for="FloorNumber" class="form-control"/>
+                            </div>
+                        }
+
+                        <!-- Property Owner -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Owner" class="form-label fw-bold">@Properties.PropertyOwner</label>
+                                <input asp-for="Owner" class="form-control"/>
+                                <span class="text-danger text-small" asp-validation-for="Owner"></span>
+                            </div>
+
+                        <!-- Property Price -->
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Price" class="form-label fw-bold">@Properties.PropertyPrice</label>
+                                <input asp-for="Price" class="form-control"/>
+                                <span class="text-danger text-small" asp-validation-for="Price"></span>
+                            </div>
                         </div>
 
-                        <!-- Floor Number -->
-                        <div class="mb-3" id="floorNumberField" style="display: none;">
-                            <label asp-for="FloorNumber" class="form-label fw-bold">@Properties.PropertyFloorNumber</label>
-                            <input asp-for="FloorNumber" class="form-control" />
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">@Properties.ChooseFromPropertyOptions</label>
+                                <div class="form-check">
+                                    <input asp-for="IsForRent" class="form-check-input" type="checkbox"/>
+                                    <label asp-for="IsForRent" class="form-check-label">@Properties.PropertyIsForRent</label>
+                                </div>
+                                <div class="form-check">
+                                    <input asp-for="IsForSale" class="form-check-input" type="checkbox"/>
+                                    <label asp-for="IsForSale" class="form-check-label">@Properties.PropertyIsForSale</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">@Properties.ChooseFromPropertySpecialities</label>
+                                <div class="form-check">
+                                    <input asp-for="Furnished" class="form-check-input" type="checkbox"/>
+                                    <label asp-for="Furnished" class="form-check-label">@Properties.PropertyIsFurnished</label>
+                                </div>
+                                <div class="form-check">
+                                    <input asp-for="Unfurnished" class="form-check-input" type="checkbox"/>
+                                    <label asp-for="Unfurnished" class="form-check-label">@Properties.PropertyIsUnfurnished</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input asp-for="SeaPanorama" class="form-check-input" type="checkbox"/>
+                                    <label asp-for="SeaPanorama" class="form-check-label">@Properties.PropertyIsSeaPanorama</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input asp-for="MountainPanorama" class="form-check-input" type="checkbox"/>
+                                    <label asp-for="MountainPanorama" class="form-check-label">@Properties.PropertyIsMountainPanorama</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input asp-for="GarageOrParkingSpace" class="form-check-input" type="checkbox"/>
+                                    <label asp-for="GarageOrParkingSpace" class="form-check-label">@Properties.PropertyIsGarageOrParkingSpace</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input asp-for="AfterRepair" class="form-check-input" type="checkbox"/>
+                                    <label asp-for="AfterRepair" class="form-check-label">@Properties.PropertyIsAfterRepair</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input asp-for="ForRepair" class="form-check-input" type="checkbox"/>
+                                    <label asp-for="ForRepair" class="form-check-label">@Properties.PropertyIsForRepair</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input asp-for="InAClosedComplex" class="form-check-input" type="checkbox"/>
+                                    <label asp-for="InAClosedComplex" class="form-check-label">@Properties.PropertyIsInAClosedComplex</label>
+                                </div>
+
+                                <div class="form-check">
+                                    <input asp-for="Gasified" class="form-check-input" type="checkbox"/>
+                                    <label asp-for="Gasified" class="form-check-label">@Properties.PropertyIsGasified</label>
+                                </div>
+                            </div>
                         </div>
 
-                        <!-- Yard -->
-                        <div class="mb-3" id="yardField" style="display: none;">
-                            <label asp-for="Yard" class="form-label fw-bold">@Properties.PropertyYard</label>
-                            <input asp-for="Yard" class="form-control" />
-                        </div>
-
-                        <div class="mb-3">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
                             <label asp-for="AreaId" class="form-label fw-bold">@Properties.PropertyArea</label>
                             <select asp-for="AreaId" class="form-select">
                                 <option value="">@Properties.Select</option>
                                 @foreach (var area in Model.AvailableAreas)
                                 {
-                                <option value="@area.Id">@area.Name</option>
+                                    <option value="@area.Id">@area.Name</option>
                                 }
                             </select>
                             <span class="text-danger text-small" asp-validation-for="AreaId"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Location" class="form-label fw-bold">@Properties.PropertyLocation</label>
+                            <input type="text" asp-for="Location" class="form-control" id="locationInput" autocomplete="off" />
+                        </div>
                         </div>
                         <!-- Property Type -->
                         @*<div class="mb-3">
@@ -139,103 +239,35 @@ Layout = "_Layout";
                             <span class="text-danger text-small" asp-validation-for="Location"></span>
                         </div>*@
 
-                        <!-- Property Owner -->
-                        <div class="mb-3">
-                            <label asp-for="Owner" class="form-label fw-bold">@Properties.PropertyOwner</label>
-                            <input asp-for="Owner" class="form-control"/>
-                            <span class="text-danger text-small" asp-validation-for="Owner"></span>
-                        </div>
-
-                        <!-- Property Price -->
-                        <div class="mb-3">
-                            <label asp-for="Price" class="form-label fw-bold">@Properties.PropertyPrice</label>
-                            <input asp-for="Price" class="form-control"/>
-                            <span class="text-danger text-small" asp-validation-for="Price"></span>
-                        </div>
-
                         <!-- Property Rent/Sale Options -->
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">@Properties.ChooseFromPropertyOptions</label>
-                            <div class="form-check">
-                                <input asp-for="IsForRent" class="form-check-input" type="checkbox"/>
-                                <label asp-for="IsForRent" class="form-check-label">@Properties.PropertyIsForRent</label>
-                            </div>
-                            <div class="form-check">
-                                <input asp-for="IsForSale" class="form-check-input" type="checkbox"/>
-                                <label asp-for="IsForSale" class="form-check-label">@Properties.PropertyIsForSale</label>
-                            </div>
-                        </div>
-
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">@Properties.ChooseFromPropertySpecialities</label>
-                            <div class="form-check">
-                                <input asp-for="Furnished" class="form-check-input" type="checkbox"/>
-                                <label asp-for="Furnished" class="form-check-label">@Properties.PropertyIsFurnished</label>
-                            </div>
-                            <div class="form-check">
-                                <input asp-for="Unfurnished" class="form-check-input" type="checkbox"/>
-                                <label asp-for="Unfurnished" class="form-check-label">@Properties.PropertyIsUnfurnished</label>
-                            </div>
-
-                            <div class="form-check">
-                                <input asp-for="SeaPanorama" class="form-check-input" type="checkbox"/>
-                                <label asp-for="SeaPanorama" class="form-check-label">@Properties.PropertyIsSeaPanorama</label>
-                            </div>
-
-                            <div class="form-check">
-                                <input asp-for="MountainPanorama" class="form-check-input" type="checkbox"/>
-                                <label asp-for="MountainPanorama" class="form-check-label">@Properties.PropertyIsMountainPanorama</label>
-                            </div>
-
-                            <div class="form-check">
-                                <input asp-for="GarageOrParkingSpace" class="form-check-input" type="checkbox"/>
-                                <label asp-for="GarageOrParkingSpace" class="form-check-label">@Properties.PropertyIsGarageOrParkingSpace</label>
-                            </div>
-
-                            <div class="form-check">
-                                <input asp-for="AfterRepair" class="form-check-input" type="checkbox"/>
-                                <label asp-for="AfterRepair" class="form-check-label">@Properties.PropertyIsAfterRepair</label>
-                            </div>
-
-                            <div class="form-check">
-                                <input asp-for="ForRepair" class="form-check-input" type="checkbox"/>
-                                <label asp-for="ForRepair" class="form-check-label">@Properties.PropertyIsForRepair</label>
-                            </div>
-
-                            <div class="form-check">
-                                <input asp-for="InAClosedComplex" class="form-check-input" type="checkbox"/>
-                                <label asp-for="InAClosedComplex" class="form-check-label">@Properties.PropertyIsInAClosedComplex</label>
-                            </div>
-
-                            <div class="form-check">
-                                <input asp-for="Gasified" class="form-check-input" type="checkbox"/>
-                                <label asp-for="Gasified" class="form-check-label">@Properties.PropertyIsGasified</label>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <label asp-for="Location" class="form-label fw-bold">@Properties.PropertyLocation</label>
-                            <input type="text" asp-for="Location" class="form-control" id="locationInput" autocomplete="off" />
-                        </div>
+                        
                         
                         <div id="map" style="height: 300px; margin-top: 10px;"></div>
 
                         <input type="hidden" asp-for="LocationLat" id="latitude" />
                         <input type="hidden" asp-for="LocationLng" id="longitude" />
-                        
-                        <div class="mb-3">
-                        <img src="~/images/properties/@Model.ImagePath" alt="@Model.Name" />
-                        
-                            <label asp-for="ImageFile" class="form-label fw-bold">@Properties.PropertyImage</label>
-                            <input asp-for="ImageFile" type="file" class="form-control" />
-                            <span class="text-danger" asp-validation-for="ImageFile"></span>
-                        </div>
 
-                        <!-- Property Description -->
+                        <br>
                         <div class="mb-3">
                             <label asp-for="Description" class="form-label fw-bold">@Properties.PropertyDescription</label>
-                            <textarea asp-for="Description" class="form-control"></textarea>
+                            <!-- Ensure the textarea has an ID and is properly bound -->
+                            <textarea asp-for="Description" class="form-control" id="Description">@Model.Description</textarea>
                             <span class="text-danger text-small" asp-validation-for="Description"></span>
                         </div>
+                        
+                        <div class="mb-3">
+                            @if (!string.IsNullOrEmpty(Model.ImagePath))
+                            {
+                                <p class="text-muted">@Properties.CurrentImage</p>
+                            <img id="previewImage" src="~/images/properties/@Model.ImagePath" alt="@Model.Name" class="img-fluid mb-2"/>
+                            
+                            }
+
+                            <label asp-for="ImageFile" class="form-label fw-bold">@Properties.PropertyImage</label>
+                            <input asp-for="ImageFile" type="file" class="form-control" id="imageInput" required="@(Model.Id == 0 ? "required" : null)" />
+                            <span class="text-danger" asp-validation-for="ImageFile"></span>
+                        </div>
+                        
                         
                         <!-- Submit Button -->
                         <div class="text-center">
@@ -251,6 +283,15 @@ Layout = "_Layout";
 
 
 <script>
+    tinymce.init({
+        selector: '#Description',  // Target the textarea
+        height: 300,
+        menubar: false,
+        plugins: 'advlist autolink lists link image charmap preview anchor searchreplace visualblocks code fullscreen insertdatetime media table help wordcount',
+        toolbar: 'undo redo | formatselect | bold italic backcolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat',
+        content_style: "body { font-family: Arial, sans-serif; font-size: 14px; }"
+    });
+    
     document.addEventListener('DOMContentLoaded', function () {
         // Ensure the Razor variables are correctly formatted for JavaScript
         var lat = parseFloat('@Model.LocationLat'.replace(',', '.'));
@@ -304,4 +345,12 @@ Layout = "_Layout";
             updateHiddenInputs(position.lat, position.lng);
         });
     });
+
+    document.getElementById("imageInput").addEventListener("change", function(event) {
+        const file = event.target.files[0];
+        if (file) {
+            document.getElementById("previewImage").src = URL.createObjectURL(file);
+        }
+    });
+
 </script>

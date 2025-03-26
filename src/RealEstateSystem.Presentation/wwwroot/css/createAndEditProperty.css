@@ -1,266 +1,185 @@
-/*
-:root {
-    --primary-color: #007bff;
+
+
+/*:root {
+    --primary-color: #3a57e8;
     --secondary-color: #6c757d;
-    --success-color: #28a745;
+    --accent-color: #28a745;
 }
 
 body {
     background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .card {
     border: none;
     border-radius: 12px;
-    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
 }
 
 .card-header {
-    background: linear-gradient(135deg, var(--primary-color), #0056b3);
-    color: white;
-    padding: 1rem;
-    text-align: center;
+    background: linear-gradient(135deg, var(--primary-color), #5a7fff);
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+}
+
+.card-header h2 {
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
 }
 
 .form-label {
-    color: #495057;
+    color: var(--secondary-color);
     font-weight: 600;
-    margin-bottom: 0.25rem;
 }
 
 .form-control, .form-select {
-    border-radius: 6px;
-    border-color: #ced4da;
-    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
     transition: all 0.3s ease;
 }
 
 .form-control:focus, .form-select:focus {
     border-color: var(--primary-color);
-    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    box-shadow: 0 0 0 0.2rem rgba(58, 87, 232, 0.25);
 }
 
-.suggestions-container {
-    position: absolute;
-    z-index: 1000;
-    width: 100%;
-    max-height: 150px;
-    overflow-y: auto;
-    background-color: white;
-    border: 1px solid #ced4da;
-    border-top: none;
-    border-radius: 0 0 6px 6px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
 }
 
-.suggestion-item {
-    padding: 6px 12px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.suggestion-item:hover {
-    background-color: #f1f3f5;
-}
-
-.btn-success {
-    background: linear-gradient(135deg, var(--success-color), #218838);
+.btn-primary {
+    background-color: var(--primary-color);
     border: none;
-    border-radius: 6px;
-    padding: 0.6rem 2rem;
+    padding: 10px 30px;
+    border-radius: 8px;
     transition: all 0.3s ease;
 }
 
-.btn-success:hover {
+.btn-primary:hover {
+    background-color: #2a45ba;
     transform: translateY(-3px);
-    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-}
-
-.form-check {
-    margin-bottom: 0.5rem;
-}
-
-.input-group > .form-control {
-    border-radius: 6px;
-}*/
-/* Custom Styles */
-
-/*
-.suggestion-item {
-    padding: 8px 12px;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.suggestion-item:hover {
-    background-color: #f8f9fa;
-}
-
-.suggestions-container {
-    position: absolute;
-    z-index: 1000;
-    width: 100%;
-    max-height: 200px;
-    overflow-y: auto;
-    background-color: white;
-    border: 1px solid #ced4da;
-    border-top: none;
-    border-radius: 0 0 0.375rem 0.375rem;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
-.card {
-    border-radius: 15px;
-    overflow: hidden;
-}
-.card-title {
-    color: white;
-    text-align: center;
-}
-.card-header {
-    padding: 1.5rem;
-    font-size: 1.5rem;
-}
-.form-control, .form-select {
-    border-radius: 10px;
-    border: 2px solid #dee2e6;
-    padding: 0.75rem 1rem;
-}
-.form-control:focus, .form-select:focus {
-    border-color: #3a57e8;
-    box-shadow: 0 0 0 0.25rem rgba(58, 87, 232, 0.25);
-}
-.form-label{
-    font-size: 1.3rem;
+
+#map {
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-.btn-primary {
-    background-color: #3a57e8;
-    border: none;
-    padding: 0.6rem;
-    font-size: 1.3rem;
-    transition: background-color 0.3s ease;
-}
-.btn-danger {
-    border: none;
-    padding: 0.6rem;
-    font-size: 1.3rem;
-    transition: background-color 0.3s ease;
-}
-
-.form-check-input:checked {
-    background-color: #3a57e8;
-    border-color: #3a57e8;
-}
 .text-danger {
-    font-size: 0.875rem;
-}
-.form-check-input {
-    border-color: #6c757d; !* Default border color *!
+    color: #dc3545 !important;
+    font-size: 0.85em;
 }
 
-.mb-3{
-    color: #3a57e8;
+@media (max-width: 768px) {
+    .container {
+        padding: 0 15px;
+    }
 }*/
 
-.suggestion-item {
-    padding: 4px 8px; /* Reduced padding */
-    cursor: pointer;
-    transition: background-color 0.2s ease;
+
+
+:root {
+    --primary-color: #3a57e8;
+    --secondary-color: #6c757d;
+    --light-bg: #f4f6ff;
 }
 
-.suggestion-item:hover {
-    background-color: #f8f9fa;
+body {
+    background-color: var(--light-bg);
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
-
-.suggestions-container {
-    position: absolute;
-    z-index: 1000;
-    width: 100%;
-    max-height: 200px;
-    overflow-y: auto;
-    background-color: white;
-    border: 1px solid #ced4da;
-    border-top: none;
-    border-radius: 0 0 0.375rem 0.375rem;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-}
-
-.card {
-    border-radius: 15px;
-    overflow: hidden;
-}
-
 .card-title {
     color: white;
     text-align: center;
 }
 
-.card-header {
-    padding: 1rem; /* Reduced padding */
-    font-size: 1.25rem; /* Reduced font size */
-}
+/*.property-creation-wrapper {
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(58, 87, 232, 0.1);
+    padding: 30px;
+    border: 1px solid rgba(58, 87, 232, 0.1);
+}*/
 
-.form-control, .form-select {
-    border-radius: 10px;
-    border: 2px solid #dee2e6;
-    padding: 0.5rem 0.75rem; /* Reduced padding */
-}
-
-.form-control:focus, .form-select:focus {
-    border-color: #3a57e8;
-    box-shadow: 0 0 0 0.25rem rgba(58, 87, 232, 0.25);
+.form-header {
+    background: linear-gradient(to right, var(--primary-color), #5d7bf0);
+    color: white;
+    margin: -30px -30px 30px;
+    padding: 20px 30px;
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
 }
 
 .form-label {
-    font-size: 1.1rem; /* Reduced font size */
+    color: var(--primary-color);
+    font-weight: 600;
 }
 
-.btn-primary {
-    background-color: #3a57e8;
-    border: none;
-    padding: 0.5rem; /* Reduced padding */
-    font-size: 1.1rem; /* Reduced font size */
-    transition: background-color 0.3s ease;
-    width: 30%;
+.form-control, .form-select {
+    border-radius: 8px;
+    transition: all 0.3s ease;
 }
 
-.btn-danger {
-    border: none;
-    padding: 0.5rem; /* Reduced padding */
-    font-size: 1.1rem; /* Reduced font size */
-    transition: background-color 0.3s ease;
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(58, 87, 232, 0.25);
 }
 
 .form-check-input:checked {
-    background-color: #3a57e8;
-    border-color: #3a57e8;
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
 }
 
-.text-danger {
-    font-size: 1.1rem; /* Reduced font size */
+.btn-primary.btn-danger {
+    background-color: var(--primary-color);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
 }
 
-.form-check-input {
-    border-color: #6c757d; /* Default border color */
+.btn-primary:hover {
+    background-color: #2c47ba;
+    box-shadow: 0 4px 10px rgba(58, 87, 232, 0.3);
+}
+
+#map {
+    border-radius: 12px;
+    border: 2px solid var(--primary-color);
+}
+
+.file-input-wrapper {
+    position: relative;
+    overflow: hidden;
+}
+
+.file-input-wrapper input[type=file] {
+    font-size: 100px;
+    position: absolute;
+    left: 0;
+    top: 0;
+    opacity: 0;
 }
 
 .mb-3 {
     color: #3a57e8;
 }
 
-/* Additional styles for the table */
-.table {
-    font-size: 0.875rem; /* Reduced font size */
+@media (max-width: 768px) {
+    .property-creation-wrapper {
+        padding: 20px;
+    }
+    .form-header {
+        margin: -20px -20px 20px;
+    }
 }
 
-.table th, .table td {
-    padding: 0.5rem; /* Reduced padding */
-}
-
-.table-bordered th, .table-bordered td {
-    border: 1px solid #dee2e6;
-}
-
-.table-responsive {
-    overflow-x: auto;
+.img{
+    width: 492px;
+    height: 300px;
 }

@@ -251,7 +251,7 @@ public class PropertyController : Controller
                     AvailableConstructionTypes = await this.propertyService.GetConstructionTypesAsync(),
                     AvailableDegreesOfCompletion = await this.propertyService.GetDegreesOfCompletionAsync(),
                     AvailableFloors = await this.propertyService.GetFloorsAsync(),
-                    /*Id = dto.Id,*/
+                    Id = dto.Id,
                     Name = dto.Name,
                     Space = dto.Space,
                     ConstructionTypeId = dto.ConstructionTypeId,
@@ -290,10 +290,32 @@ public class PropertyController : Controller
         {
             if (!this.ModelState.IsValid)
             {
+                viewModel.AvailableAreas = await this.propertyService.GetPropertyAreasAsync();
+                viewModel.AvailablePropertyTypes = await this.propertyService.GetPropertyTypesAsync();
+                viewModel.AvailableConstructionTypes = await this.propertyService.GetConstructionTypesAsync();
+                viewModel.AvailableDegreesOfCompletion = await this.propertyService.GetDegreesOfCompletionAsync();
+                viewModel.AvailableFloors = await this.propertyService.GetFloorsAsync();
                 return this.View(viewModel);
             }
 
             Console.WriteLine($"Editing property with ID: {viewModel.Id}, Name: {viewModel.Name}");
+
+            var existingProperty = await this.propertyService.GetPropertyByIdAsync(viewModel.Id);
+            if (existingProperty == null)
+            {
+                return this.NotFound();
+            }
+
+            // Check if a new image file is uploaded
+            if (viewModel.ImageFile != null && viewModel.ImageFile.Length > 0)
+            {
+                var imagePath = await this.SaveImageAsync(viewModel.ImageFile);
+                viewModel.ImagePath = imagePath; // Use the new image
+            }
+            else
+            {
+                viewModel.ImagePath = existingProperty.ImagePath; // Keep the old image
+            }
 
             var model = new Property
             {

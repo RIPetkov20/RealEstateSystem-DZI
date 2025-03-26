@@ -1,146 +1,71 @@
+:root {
+    --primary-color: #4a6cf7;
+    --secondary-color: #6c757d;
+    --light-bg: #f8f9fa;
+}
+
 body {
-    background-color: #f8f9fa;
+    background-color: var(--light-bg);
+    font-family: 'Inter', sans-serif;
 }
 
-.conatiner-fluid {
-    margin-top: 2%!important;
+.property-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
 }
-.card {
-    border-radius: 10px;
-    border: white;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
 }
+
+.btn-outline-secondary:hover
+{
+    background-color: lightgrey;
+}
+
 .card-header {
-    padding: 1.6rem; /* Consistent padding with the table */
-    font-size: 1.25rem;
-  /* Optional: Add background color to match the design */
-    color: white; /* Ensure text is visible */
-    border-bottom: 1px solid #dee2e6; /* Optional: Add a border to separate header and body */
-}
-.card-body {
-    padding: 1.5rem; /* Match the padding of the card-header */
-}
-
-.table-responsive {
-    margin: 0; /* Remove any default margin */
-}
-.table {
-    width: 100%; /* Ensure the table takes full width */
-    margin-bottom: 0; /* Remove default margin */
-    border-radius: 20px;
-}
-
-.table thead tr th {
-    background-color: #3a57e8;
+    background-color: var(--primary-color);
     color: white;
-    font-weight: 600;
-    padding: 1rem;
-    text-align: center;
-    vertical-align: middle;
-    white-space: normal;
-    word-wrap: break-word;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
 }
-.table th, .table td {
-    padding: 0.5rem; /* Consistent padding with the header */
+
+.filter-section {
+    background-color: white;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
 }
-.header-title {
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead {
+    background-color: var(--light-bg);
+}
+
+.action-buttons .btn {
+    padding: 0.25rem 0.5rem;
+    margin-right: 0.25rem;
+}
+
+.pagination {
+    --bs-pagination-active-bg: var(--primary-color);
+    --bs-pagination-active-border-color: var(--primary-color);
+}
+
+.btn-add-property {
     display: flex;
-    align-items: center; /* Align items vertically */
-    padding: 0.2rem;
-}
-.table tbody td {
-    padding: 1rem;
-    vertical-align: middle;
-    background-color: #f8f9fa;
-}
-
-.table-hover tbody tr:hover {
-    background-color: rgba(58, 87, 232, 0.05);
-}
-
-.table-striped tbody tr:nth-of-type(odd) {
-    background-color: rgba(0, 0, 0, 0.02);
-}
-
-.badge {
-    font-size: 0.9rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: 8px;
-}
-
-.btn {
-    font-size: 1.1rem;
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    display: inline-flex;
     align-items: center;
     gap: 0.5rem;
 }
 
-.btn-primary {
-    background-color: #3a57e8;
-    border: none;
-    margin-left: auto;
-}
-
-.btn-primary:hover {
-    background-color: #2a46d0;
-}
-
-.btn-warning {
-    background-color: #f16a1b;
-    border: none;
-    color: white;
-}
-
-.btn-warning:hover {
-    background-color: #d45a15;
-}
-
-.btn-danger {
-    background-color: #c03221;
-    border: none;
-}
-
-.btn-danger:hover {
-    background-color: #a82a1b;
-}
-
-.fas {
-    font-size: 0.875rem;
-}
-
-/* Scrollable Description Column */
-td:nth-child(1) {
-    max-width: 100px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-/* On Hover, Enable Scrolling */
-td:nth-child(1):hover {
-    white-space: normal;
-    overflow-y: auto;
-    max-height: 100px;
-    display: block;
-}
-td:nth-child(2) {
-    max-width: 140px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-/* On Hover, Enable Scrolling */
-td:nth-child(2):hover {
-    white-space: normal;
-    overflow-y: auto;
-    max-height: 100px;
-    display: block;
-}
-
-td:nth-child(5) {
+td:nth-child(4) {
     max-width: 130px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -148,9 +73,23 @@ td:nth-child(5) {
 }
 
 /* On Hover, Enable Scrolling */
-td:nth-child(5):hover {
+td:nth-child(4):hover {
     white-space: normal;
     overflow-y: auto;
     max-height: 100px;
     display: block;
+}
+
+@media (max-width: 768px) {
+    .table-responsive {
+        font-size: 0.9rem;
+    }
+
+    .filter-section .row {
+        flex-direction: column;
+    }
+
+    .filter-section .col-md-4 {
+        margin-bottom: 1rem;
+    }
 }
