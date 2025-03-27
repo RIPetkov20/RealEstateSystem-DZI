@@ -73,7 +73,7 @@
             gap: 30px;
         }
 
-        .property-image {
+        /*.property-image {
             position: relative;
             border-radius: 10px;
             overflow: hidden;
@@ -95,7 +95,7 @@
             background-color: #f5f5f5;
             color: #999;
             font-size: 1.2rem;
-        }
+        }*/
 
         .property-info {
             display: flex;
@@ -208,6 +208,43 @@
         .info-grid {
             grid-template-columns: repeat(2, 1fr);
         }
+
+        /* Add to your site.css */
+        .existing-images-container {
+            margin-bottom: 20px;
+        }
+
+        .image-container {
+            position: relative;
+        }
+
+        .image-container.to-be-deleted .card {
+            opacity: 0.5;
+            border: 2px dashed #dc3545;
+        }
+
+        .property-images .primary-image {
+            border: 2px solid #0d6efd;
+            padding: 5px;
+            border-radius: 5px;
+        }
+
+        .thumbnail-container img {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .thumbnail-container img:hover {
+            transform: scale(1.05);
+        }
+
+        .no-image {
+            background-color: #f8f9fa;
+            padding: 40px;
+            text-align: center;
+            border: 1px dashed #dee2e6;
+            border-radius: 5px;
+        }
     </style>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
@@ -232,14 +269,29 @@
     <div class="property-details-body">
         <!-- Top section with image and basic info side by side -->
         <div class="property-top-section">
-            <div class="property-image">
-                @if (!string.IsNullOrEmpty(Model.ImagePath))
+            <div class="property-images">
+                @if (Model.ExistingImages != null && Model.ExistingImages.Any())
                 {
-                    <img src="~/images/properties/@Model.ImagePath" alt="@Model.Name" />
+                <div class="primary-image mb-3">
+                    @{
+                    var primaryImage = Model.ExistingImages.FirstOrDefault(i => i.IsPrimary) ?? Model.ExistingImages.First();
+                    }
+                    <img src="~/images/properties/@primaryImage.ImagePath" alt="@Model.Name" class="img-fluid" />
+                </div>
+
+                <div class="thumbnail-container row">
+                    @foreach (var image in Model.ExistingImages)
+                    {
+                    <div class="col-3 col-md-2 mb-2">
+                        <img src="~/images/properties/@image.ImagePath" alt="@Model.Name"
+                             class="img-thumbnail @(image.IsPrimary ? "border-primary" : "")" />
+                    </div>
+                    }
+                </div>
                 }
                 else
                 {
-                    <div class="no-image">No image available</div>
+                <div class="no-image">No images available</div>
                 }
             </div>
 

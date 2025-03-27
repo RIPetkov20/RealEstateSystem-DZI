@@ -254,18 +254,45 @@ Layout = "_Layout";
                             <textarea asp-for="Description" class="form-control" id="Description">@Model.Description</textarea>
                             <span class="text-danger text-small" asp-validation-for="Description"></span>
                         </div>
-                        
-                        <div class="mb-3">
-                            @if (!string.IsNullOrEmpty(Model.ImagePath))
-                            {
-                                <p class="text-muted">@Properties.CurrentImage</p>
-                            <img id="previewImage" src="~/images/properties/@Model.ImagePath" alt="@Model.Name" class="img-fluid mb-2"/>
-                            
-                            }
 
-                            <label asp-for="ImageFile" class="form-label fw-bold">@Properties.PropertyImage</label>
-                            <input asp-for="ImageFile" type="file" class="form-control" id="imageInput" required="@(Model.Id == 0 ? "required" : null)" />
-                            <span class="text-danger" asp-validation-for="ImageFile"></span>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Existing Images</label>
+                            <div class="row existing-images-container">
+                                @if (Model.ExistingImages != null && Model.ExistingImages.Any())
+                                {
+                                @foreach (var image in Model.ExistingImages)
+                                {
+                                <div class="col-md-3 mb-3 image-container" data-image-id="@image.Id">
+                                    <div class="card">
+                                        <img src="~/images/properties/@image.ImagePath" class="card-img-top" alt="Property image">
+                                        <div class="card-body p-2">
+                                            <div class="form-check">
+                                                <input type="checkbox" class="form-check-input delete-image-checkbox"
+                                                       name="DeletedImageIds" value="@image.Id" id="delete_@image.Id">
+                                                <label class="form-check-label text-danger" for="delete_@image.Id">Delete</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input type="radio" class="form-check-input primary-image-radio"
+                                                       name="PrimaryImageId" value="@image.Id"
+                                                       @(image.IsPrimary ? "checked" : "")>
+                                                <label class="form-check-label">Primary</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                }
+                                }
+                                else
+                                {
+                                <p class="text-muted">No images uploaded yet.</p>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ImageFiles" class="form-label fw-bold">Add More Images</label>
+                            <input asp-for="ImageFiles" type="file" multiple class="form-control" />
+                            <span class="text-danger" asp-validation-for="ImageFiles"></span>
                         </div>
                         
                         
@@ -346,10 +373,38 @@ Layout = "_Layout";
         });
     });
 
-    document.getElementById("imageInput").addEventListener("change", function(event) {
-        const file = event.target.files[0];
-        if (file) {
-            document.getElementById("previewImage").src = URL.createObjectURL(file);
+    document.addEventListener('DOMContentLoaded', function() {
+        // Image deletion handling
+        const deleteCheckboxes = document.querySelectorAll('.delete-image-checkbox');
+        deleteCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const imageId = this.value;
+                const imageContainer = document.querySelector(`.image-container[data-image-id="${imageId}"]`);
+                if (this.checked) {
+                    imageContainer.classList.add('to-be-deleted');
+                } else {
+                    imageContainer.classList.remove('to-be-deleted');
+                }
+            });
+        });
+
+        // Primary image selection
+        const primaryRadios = document.querySelectorAll('.primary-image-radio');
+        primaryRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.image-container .card').forEach(card => {
+                    card.classList.remove('border-primary');
+                });
+                if (this.checked) {
+                    this.closest('.card').classList.add('border-primary');
+                }
+            });
+        });
+
+        // Initialize primary image styling
+        const initialPrimary = document.querySelector('.primary-image-radio:checked');
+        if (initialPrimary) {
+            initialPrimary.closest('.card').classList.add('border-primary');
         }
     });
 

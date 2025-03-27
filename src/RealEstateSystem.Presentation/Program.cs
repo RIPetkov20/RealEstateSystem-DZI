@@ -29,8 +29,6 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddData(builder.Configuration);
 builder.Services.AddServices(builder.Configuration);
 
-builder.Services.AddScoped<IPropertyService, PropertyService>();
-
 builder.Services.AddMvc();
 
 var app = builder.Build();
@@ -59,3 +57,11 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+#pragma warning disable SA1013
+#pragma warning disable SA1502
+#pragma warning disable SA1012
+public partial class Program {}
+#pragma warning restore SA1012
+#pragma warning restore SA1502
+#pragma warning restore SA1013

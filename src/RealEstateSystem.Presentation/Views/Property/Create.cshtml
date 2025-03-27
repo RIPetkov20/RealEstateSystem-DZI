@@ -424,13 +424,12 @@ Layout = "_Layout";
                                 <textarea asp-for="Description" class="form-control" rows="4"></textarea>
                                 <span class="text-danger" asp-validation-for="Description"></span>
                             </div>
-                            
+
                             <div class="mb-3">
-                                <label asp-for="ImageFile" class="form-label fw-bold">@Properties.PropertyImage</label>
-                                
-                                    <input asp-for="ImageFile" type="file" class="form-control"/>
-                                
-                                <span class="text-danger" asp-validation-for="ImageFile"></span>
+                                <label asp-for="ImageFiles" class="form-label fw-bold">Property Images</label>
+                                <input asp-for="ImageFiles" type="file" class="form-control" multiple />
+                                <span class="text-danger" asp-validation-for="ImageFiles"></span>
+                                <small class="form-text text-muted">You can upload multiple images (JPEG, PNG). First image will be used as primary.</small>
                             </div>
 
                             <div class="text-center mt-4">

@@ -14,7 +14,7 @@ public static class DependencyInjection
     {
         services.AddCommonServices(configuration);
         services.AddIdentityServices();
-        /*services.AddPropertyServices(configuration);*/
+        services.AddPropertyServices(configuration);
 
         return services;
     }

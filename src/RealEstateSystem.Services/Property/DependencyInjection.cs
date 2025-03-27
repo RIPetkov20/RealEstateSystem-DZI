@@ -1,4 +1,4 @@
-/*using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstateSystem.Services.Property.Contract;
 using RealEstateSystem.Services.Property.Internal;
@@ -15,4 +15,4 @@ public static class DependencyInjection
 
         return services;
     }
-}*/
+}

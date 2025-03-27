@@ -19,4 +19,5 @@ public interface IPropertyService
     Task<List<ConstructionType>> GetConstructionTypesAsync();
     Task<List<DegreeOfCompletion>> GetDegreesOfCompletionAsync();
     Task<List<Floor>> GetFloorsAsync();
+    Task<IEnumerable<Models.PropertyImage>> GetPropertyImagesAsync(int propertyId);
 }

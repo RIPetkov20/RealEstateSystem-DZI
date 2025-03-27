@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RealEstateSystem.Data;
@@ -67,7 +68,5 @@ public class Property
     public bool ForRepair { get; set; }
     public bool InAClosedComplex { get; set; }
     public bool Gasified { get; set; }
-
-    [Column(TypeName = "nvarchar(MAX)")]
-    public string? ImagePath { get; set; }
+    public ICollection<PropertyImage> Images { get; set; } = new List<PropertyImage>();
 }

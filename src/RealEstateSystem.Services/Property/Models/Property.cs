@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using RealEstateSystem.Data;
+
 namespace RealEstateSystem.Services.Property.Models;
 
 public class Property
@@ -39,5 +42,5 @@ public class Property
     public bool ForRepair { get; set; }
     public bool InAClosedComplex { get; set; }
     public bool Gasified { get; set; }
-    public string? ImagePath { get; set; }
+    public List<PropertyImage> Images { get; set; } = new List<PropertyImage>();
 }

@@ -104,10 +104,15 @@ public class PropertyViewModel
     public bool ForRepair { get; set; }
     public bool InAClosedComplex { get; set; }
     public bool Gasified { get; set; }
-    public IFormFile? ImageFile { get; set; }
 
-    public string? ImagePath { get; set; }
+    public List<IFormFile>? ImageFiles { get; set; }
 
-    [Required(ErrorMessage = "Please upload an image.")]
+    // Existing images for edit view
+    public List<PropertyImageViewModel>? ExistingImages { get; set; }
+
+    // For tracking deleted images during edit
+    public List<int>? DeletedImageIds { get; set; }
+
     public bool IsNew => this.Id == 0;
+    /*public int? PrimaryImageId { get; set; }*/ // To track which image should be primary
 }
