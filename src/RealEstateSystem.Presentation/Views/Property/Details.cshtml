@@ -210,7 +210,7 @@
         }
 
         /* Add to your site.css */
-        .existing-images-container {
+        /*.existing-images-container {
             margin-bottom: 20px;
         }
 
@@ -244,7 +244,56 @@
             text-align: center;
             border: 1px dashed #dee2e6;
             border-radius: 5px;
+        }*/
+
+        .property-images {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            height: 100%;
         }
+        .main-image-container {
+            position: relative;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .main-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        .navigation-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: transparent;
+            color: rgba(255,255,255,0.7);
+            border: none;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 48px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .navigation-arrow:hover {
+            color: rgba(255,255,255,0.9);
+        }
+        .prev-arrow {
+            left: 10px;
+        }
+        .next-arrow {
+            right: 10px;
+        }
+        .no-image {
+            text-align: center;
+            color: #888;
+            padding: 20px;
+        }
+
+
     </style>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
@@ -269,26 +318,23 @@
     <div class="property-details-body">
         <!-- Top section with image and basic info side by side -->
         <div class="property-top-section">
+
             <div class="property-images">
-                @if (Model.ExistingImagePaths != null && Model.ExistingImagePaths.Any())
-                {
-                    <div class="image-gallery">
-                        @foreach (var imagePath in Model.ExistingImagePaths)
-                        {
-                            <div class="gallery-item">
-                                <img src="~/images/properties/@imagePath" alt="@Model.Name" />
-                            </div>
-                        }
-                    </div>
+                @if (Model.ExistingImagePaths != null && Model.ExistingImagePaths.Any()) {
+                <div class="main-image-container">
+                    <button class="navigation-arrow prev-arrow" onclick="changeImage(-1)">&#10094;</button>
+                    <img id="mainImage" class="main-image" src="~/images/properties/@Model.ExistingImagePaths.First()" alt="@Model.Name" />
+                    <button class="navigation-arrow next-arrow" onclick="changeImage(1)">&#10095;</button>
+                </div>
                 }
-                else
+                else 
                 {
                     <div class="no-image">No images available</div>
                 }
             </div>
 
 
-            <div class="info-section">
+                <div class="info-section">
                 <h2>@Properties.BasicInformation</h2>
                 <div class="info-grid">
                     <div class="info-item">
@@ -449,5 +495,23 @@
         }).addTo(map);
 
         var marker = L.marker([lat, lng]).addTo(map);
+        
     });
+
+    let currentImageIndex = 0;
+    const imagePaths = [
+        @Html.Raw(string.Join(",", Model.ExistingImagePaths?.Select(p => $"'~/images/properties/{p}'") ?? Enumerable.Empty<string>()))
+    ];
+
+    function changeImage(direction) {
+        if (imagePaths.length <= 1) return;
+
+        // Update index with wraparound
+        currentImageIndex = (currentImageIndex + direction + imagePaths.length) % imagePaths.length;
+
+        // Update main image
+        const mainImage = document.getElementById('mainImage');
+        mainImage.src = imagePaths[currentImageIndex].replace(/^~/, '');
+    }
+
 </script>

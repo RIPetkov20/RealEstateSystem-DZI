@@ -9,6 +9,8 @@ Layout = "_Layout";
             background-color: #2a46d0;}
         .btn-danger:hover {
             background-color: #ad2d1d;}
+
+       
     </style>
     <link rel="stylesheet" href="css/createAndEditProperty.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -257,16 +259,30 @@ Layout = "_Layout";
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Existing Images</label>
-                            <div class="row existing-images-container">
+                            <div class="row g-3 existing-images-container">
                                 @if (Model.ExistingImagePaths != null && Model.ExistingImagePaths.Any())
                                 {
-                                    @foreach (var imagePath in Model.ExistingImagePaths)
-                                    {
-                                        <div class="image-container">
-                                            <img src="~/images/properties/@imagePath" alt="Property Image" class="img-thumbnail" />
-                                            <input type="checkbox" name="imagesToRemove" value="@imagePath" /> Remove
+                                @foreach (var imagePath in Model.ExistingImagePaths)
+                                {
+                                <div class="col-md-3 col-sm-4 col-6 image-container">
+                                    <div class="card">
+                                        <div class="img-wrapper mb-2">
+                                            <img src="~/images/properties/@imagePath"
+                                                 alt="Property Image"
+                                                 class="card-img-top rounded"  height="100px" width="200px"/>
                                         </div>
-                                    }
+                                        <div class="remove-section px-2">
+                                            <input type="checkbox"
+                                                   name="imagesToRemove"
+                                                   value="@imagePath"
+                                                   class="form-check-input delete-image-checkbox"/>
+                                            <label class="form-check-label" for="removeImage-@imagePath">
+                                                Remove
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                }
                                 }
                                 else
                                 {
@@ -280,7 +296,8 @@ Layout = "_Layout";
                             <input asp-for="ImageFiles" type="file" multiple class="form-control" />
                             <span class="text-danger" asp-validation-for="ImageFiles"></span>
                         </div>
-                        
+
+
                         <!-- Submit Button -->
                         <div class="text-center">
                             <button type="submit" class="btn btn-primary">@Properties.SavePropertyChanges</button>
