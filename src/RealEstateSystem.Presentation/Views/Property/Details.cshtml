@@ -270,30 +270,23 @@
         <!-- Top section with image and basic info side by side -->
         <div class="property-top-section">
             <div class="property-images">
-                @if (Model.ExistingImages != null && Model.ExistingImages.Any())
+                @if (Model.ExistingImagePaths != null && Model.ExistingImagePaths.Any())
                 {
-                <div class="primary-image mb-3">
-                    @{
-                    var primaryImage = Model.ExistingImages.FirstOrDefault(i => i.IsPrimary) ?? Model.ExistingImages.First();
-                    }
-                    <img src="~/images/properties/@primaryImage.ImagePath" alt="@Model.Name" class="img-fluid" />
-                </div>
-
-                <div class="thumbnail-container row">
-                    @foreach (var image in Model.ExistingImages)
-                    {
-                    <div class="col-3 col-md-2 mb-2">
-                        <img src="~/images/properties/@image.ImagePath" alt="@Model.Name"
-                             class="img-thumbnail @(image.IsPrimary ? "border-primary" : "")" />
+                    <div class="image-gallery">
+                        @foreach (var imagePath in Model.ExistingImagePaths)
+                        {
+                            <div class="gallery-item">
+                                <img src="~/images/properties/@imagePath" alt="@Model.Name" />
+                            </div>
+                        }
                     </div>
-                    }
-                </div>
                 }
                 else
                 {
-                <div class="no-image">No images available</div>
+                    <div class="no-image">No images available</div>
                 }
             </div>
+
 
             <div class="info-section">
                 <h2>@Properties.BasicInformation</h2>

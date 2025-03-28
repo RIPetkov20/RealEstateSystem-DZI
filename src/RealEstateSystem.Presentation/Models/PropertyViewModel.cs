@@ -105,14 +105,14 @@ public class PropertyViewModel
     public bool InAClosedComplex { get; set; }
     public bool Gasified { get; set; }
 
-    public List<IFormFile>? ImageFiles { get; set; }
+    public List<IFormFile>? ImageFiles { get; set; } = new List<IFormFile>();
 
     // Existing images for edit view
-    public List<PropertyImageViewModel>? ExistingImages { get; set; }
+    public List<string>? ExistingImagePaths { get; set; } = new List<string>();
 
     // For tracking deleted images during edit
-    public List<int>? DeletedImageIds { get; set; }
+    /*public List<int>? DeletedImageIds { get; set; }*/
 
-    public bool IsNew => this.Id == 0;
+    /*public bool IsNew => this.Id == 0;*/
     /*public int? PrimaryImageId { get; set; }*/ // To track which image should be primary
 }

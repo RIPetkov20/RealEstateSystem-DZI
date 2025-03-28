@@ -127,6 +127,8 @@ public class PropertyController : Controller
                 AvailableConstructionTypes = await this.propertyService.GetConstructionTypesAsync(),
                 AvailableDegreesOfCompletion = await this.propertyService.GetDegreesOfCompletionAsync(),
                 AvailableFloors = await this.propertyService.GetFloorsAsync(),
+                ImageFiles = new List<IFormFile>(),
+                ExistingImagePaths = new List<string>(),
             };
             return this.View(viewModel);
         }
@@ -173,28 +175,9 @@ public class PropertyController : Controller
                 ForRepair = viewModel.ForRepair,
                 InAClosedComplex = viewModel.InAClosedComplex,
                 Gasified = viewModel.Gasified,
-                Images = new List<Services.Property.Models.PropertyImage>(),
             };
 
-            if (viewModel.ImageFiles != null && viewModel.ImageFiles.Count > 0)
-            {
-                for (int i = 0; i < viewModel.ImageFiles.Count; i++)
-                {
-                    var imageFile = viewModel.ImageFiles[i];
-                    if (imageFile.Length > 0)
-                    {
-                        var imagePath = await this.SaveImageAsync(imageFile);
-                        property.Images.Add(new Services.Property.Models.PropertyImage
-                        {
-                            ImagePath = imagePath,
-                            IsPrimary = i == 0, // First image is primary
-                            DisplayOrder = i,
-                        });
-                    }
-                }
-            }
-
-            await this.propertyService.AddPropertyAsync(property);
+            await this.propertyService.AddPropertyAsync(property, viewModel.ImageFiles ?? new List<IFormFile>());
             return this.RedirectToAction("Index");
         }
 
@@ -289,20 +272,18 @@ public class PropertyController : Controller
                     ForRepair = property.ForRepair,
                     InAClosedComplex = property.InAClosedComplex,
                     Gasified = property.Gasified,
-                    ExistingImages = property.Images.Select(i => new PropertyImageViewModel
-                    {
-                        Id = i.Id,
-                        ImagePath = i.ImagePath,
-                        IsPrimary = i.IsPrimary,
-                        DisplayOrder = i.DisplayOrder,
-                    }).ToList(),
+                    ExistingImagePaths = property.PropertyImages?
+                        .Select(pi => pi.ImagePath ?? string.Empty)
+                        .Where(path => !string.IsNullOrEmpty(path))
+                        .ToList() ?? new List<string>(),
+                    ImageFiles = new List<IFormFile>(),
                 };
 
             return this.View(viewModel);
         }
 
         [HttpPost("/edit")]
-        public async Task<IActionResult> Edit(PropertyViewModel viewModel,  List<IFormFile> imageFiles)
+        public async Task<IActionResult> Edit(PropertyViewModel viewModel, List<string>? imagesToRemove)
         {
             /*viewModel.ImageFiles ??= imageFiles;*/
             /*var existingProperty = await this.propertyService.GetPropertyByIdAsync(viewModel.Id);*/
@@ -320,8 +301,6 @@ public class PropertyController : Controller
                 viewModel.AvailableFloors = await this.propertyService.GetFloorsAsync();
                 return this.View(viewModel);
             }
-
-            Console.WriteLine($"Editing property with ID: {viewModel.Id}, Name: {viewModel.Name}");
 
             var property = new Property
             {
@@ -353,47 +332,9 @@ public class PropertyController : Controller
                 ForRepair = viewModel.ForRepair,
                 InAClosedComplex = viewModel.InAClosedComplex,
                 Gasified = viewModel.Gasified,
-                Images = new List<Services.Property.Models.PropertyImage>(),
             };
 
-            if (viewModel.ExistingImages != null)
-            {
-                foreach (var img in viewModel.ExistingImages)
-                {
-                    if (viewModel.DeletedImageIds == null || !viewModel.DeletedImageIds.Contains(img.Id))
-                    {
-                        property.Images.Add(new Services.Property.Models.PropertyImage
-                        {
-                            Id = img.Id,
-                            ImagePath = img.ImagePath,
-                            IsPrimary = img.IsPrimary,
-                            DisplayOrder = img.DisplayOrder,
-                        });
-                    }
-                }
-            }
-
-            // Handle new image uploads
-            if (viewModel.ImageFiles != null && viewModel.ImageFiles.Count > 0)
-            {
-                int startOrder = property.Images.Any() ? property.Images.Max(i => i.DisplayOrder) + 1 : 0;
-                for (int i = 0; i < viewModel.ImageFiles.Count; i++)
-                {
-                    var imageFile = viewModel.ImageFiles[i];
-                    if (imageFile.Length > 0)
-                    {
-                        var imagePath = await this.SaveImageAsync(imageFile);
-                        property.Images.Add(new Services.Property.Models.PropertyImage
-                        {
-                            ImagePath = imagePath,
-                            IsPrimary = !property.Images.Any(), // Primary if no other images
-                            DisplayOrder = startOrder + i,
-                        });
-                    }
-                }
-            }
-
-            await this.propertyService.UpdatePropertyAsync(property);
+            await this.propertyService.UpdatePropertyAsync(property, viewModel.ImageFiles ?? new List<IFormFile>(), imagesToRemove ?? new List<string>());
             return this.RedirectToAction("Index");
         }
 
@@ -439,15 +380,10 @@ public class PropertyController : Controller
                 ForRepair = property.ForRepair,
                 InAClosedComplex = property.InAClosedComplex,
                 Gasified = property.Gasified,
-                ExistingImages = property.Images
-                    .OrderBy(i => i.DisplayOrder)
-                    .Select(i => new PropertyImageViewModel
-                    {
-                        Id = i.Id,
-                        ImagePath = i.ImagePath,
-                        IsPrimary = i.IsPrimary,
-                        DisplayOrder = i.DisplayOrder,
-                    }).ToList(),
+                ExistingImagePaths = property.PropertyImages?
+                    .Select(pi => pi.ImagePath ?? string.Empty)
+                    .Where(path => !string.IsNullOrEmpty(path))
+                    .ToList() ?? new List<string>(),
             };
 
             return this.View(viewModel);

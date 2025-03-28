@@ -9,6 +9,5 @@ public class PropertyImage
     public Property? Property { get; set; }
     [Column(TypeName = "nvarchar(MAX)")]
     public string? ImagePath { get; set; }
-    public bool IsPrimary { get; set; } // To mark the main image
-    public int DisplayOrder { get; set; }
+    /*public bool IsPrimary { get; set; } */// To mark the main image
 }

@@ -29,7 +29,7 @@ public class RealEstateDbContext : IdentityDbContext<ApplicationUser, Applicatio
         // Configure Property-PropertyImage relationship
         modelBuilder.Entity<PropertyImage>()
             .HasOne(p => p.Property)
-            .WithMany(p => p.Images)
+            .WithMany(p => p.PropertyImages)
             .HasForeignKey(p => p.PropertyId)
             .OnDelete(DeleteBehavior.Cascade);
 

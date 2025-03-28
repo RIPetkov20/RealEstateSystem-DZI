@@ -464,14 +464,8 @@ namespace RealEstateSystem.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("DisplayOrder")
-                        .HasColumnType("int");
-
                     b.Property<string>("ImagePath")
                         .HasColumnType("nvarchar(MAX)");
-
-                    b.Property<bool>("IsPrimary")
-                        .HasColumnType("bit");
 
                     b.Property<int>("PropertyId")
                         .HasColumnType("int");
@@ -597,7 +591,7 @@ namespace RealEstateSystem.Data.Migrations
             modelBuilder.Entity("RealEstateSystem.Data.PropertyImage", b =>
                 {
                     b.HasOne("RealEstateSystem.Data.Property", "Property")
-                        .WithMany("Images")
+                        .WithMany("PropertyImages")
                         .HasForeignKey("PropertyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -607,7 +601,7 @@ namespace RealEstateSystem.Data.Migrations
 
             modelBuilder.Entity("RealEstateSystem.Data.Property", b =>
                 {
-                    b.Navigation("Images");
+                    b.Navigation("PropertyImages");
                 });
 #pragma warning restore 612, 618
         }

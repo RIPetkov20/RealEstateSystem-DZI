@@ -258,33 +258,19 @@ Layout = "_Layout";
                         <div class="mb-3">
                             <label class="form-label fw-bold">Existing Images</label>
                             <div class="row existing-images-container">
-                                @if (Model.ExistingImages != null && Model.ExistingImages.Any())
+                                @if (Model.ExistingImagePaths != null && Model.ExistingImagePaths.Any())
                                 {
-                                @foreach (var image in Model.ExistingImages)
-                                {
-                                <div class="col-md-3 mb-3 image-container" data-image-id="@image.Id">
-                                    <div class="card">
-                                        <img src="~/images/properties/@image.ImagePath" class="card-img-top" alt="Property image">
-                                        <div class="card-body p-2">
-                                            <div class="form-check">
-                                                <input type="checkbox" class="form-check-input delete-image-checkbox"
-                                                       name="DeletedImageIds" value="@image.Id" id="delete_@image.Id">
-                                                <label class="form-check-label text-danger" for="delete_@image.Id">Delete</label>
-                                            </div>
-                                            <div class="form-check">
-                                                <input type="radio" class="form-check-input primary-image-radio"
-                                                       name="PrimaryImageId" value="@image.Id"
-                                                       @(image.IsPrimary ? "checked" : "")>
-                                                <label class="form-check-label">Primary</label>
-                                            </div>
+                                    @foreach (var imagePath in Model.ExistingImagePaths)
+                                    {
+                                        <div class="image-container">
+                                            <img src="~/images/properties/@imagePath" alt="Property Image" class="img-thumbnail" />
+                                            <input type="checkbox" name="imagesToRemove" value="@imagePath" /> Remove
                                         </div>
-                                    </div>
-                                </div>
-                                }
+                                    }
                                 }
                                 else
                                 {
-                                <p class="text-muted">No images uploaded yet.</p>
+                                    <p class="text-muted">No images uploaded yet.</p>
                                 }
                             </div>
                         </div>
@@ -294,7 +280,6 @@ Layout = "_Layout";
                             <input asp-for="ImageFiles" type="file" multiple class="form-control" />
                             <span class="text-danger" asp-validation-for="ImageFiles"></span>
                         </div>
-                        
                         
                         <!-- Submit Button -->
                         <div class="text-center">
@@ -374,38 +359,12 @@ Layout = "_Layout";
     });
 
     document.addEventListener('DOMContentLoaded', function() {
-        // Image deletion handling
-        const deleteCheckboxes = document.querySelectorAll('.delete-image-checkbox');
-        deleteCheckboxes.forEach(checkbox => {
+        document.querySelectorAll('.delete-image-checkbox').forEach(checkbox => {
             checkbox.addEventListener('change', function() {
-                const imageId = this.value;
-                const imageContainer = document.querySelector(`.image-container[data-image-id="${imageId}"]`);
-                if (this.checked) {
-                    imageContainer.classList.add('to-be-deleted');
-                } else {
-                    imageContainer.classList.remove('to-be-deleted');
-                }
+                const imageContainer = document.querySelector(`.image-container[data-image-id="${this.value}"]`);
+                imageContainer.classList.toggle('to-be-deleted', this.checked);
             });
         });
-
-        // Primary image selection
-        const primaryRadios = document.querySelectorAll('.primary-image-radio');
-        primaryRadios.forEach(radio => {
-            radio.addEventListener('change', function() {
-                document.querySelectorAll('.image-container .card').forEach(card => {
-                    card.classList.remove('border-primary');
-                });
-                if (this.checked) {
-                    this.closest('.card').classList.add('border-primary');
-                }
-            });
-        });
-
-        // Initialize primary image styling
-        const initialPrimary = document.querySelector('.primary-image-radio:checked');
-        if (initialPrimary) {
-            initialPrimary.closest('.card').classList.add('border-primary');
-        }
     });
 
 </script>

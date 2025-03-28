@@ -42,5 +42,5 @@ public class Property
     public bool ForRepair { get; set; }
     public bool InAClosedComplex { get; set; }
     public bool Gasified { get; set; }
-    public List<PropertyImage> Images { get; set; } = new List<PropertyImage>();
+    public List<PropertyImage>? PropertyImages { get; set; } = new List<PropertyImage>();
 }

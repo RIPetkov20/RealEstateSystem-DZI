@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using AutoMapper;
 using Essentials.Results;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using RealEstateSystem.Data;
 using RealEstateSystem.Services.Property.Contract;
@@ -14,10 +17,12 @@ namespace RealEstateSystem.Services.Property.Internal;
 internal class PropertyService : IPropertyService
 {
     private readonly RealEstateDbContext context;
+    private readonly IWebHostEnvironment environment;
 
-    public PropertyService(RealEstateDbContext context)
+    public PropertyService(RealEstateDbContext context, IWebHostEnvironment environment)
     {
         this.context = context;
+        this.environment = environment;
     }
 
     public async Task<IEnumerable<Models.Property>> GetAllPropertiesAsync()
@@ -28,7 +33,7 @@ internal class PropertyService : IPropertyService
             .Include(p => p.ConstructionType)
             .Include(p => p.DegreeOfCompletion)
             .Include(p => p.Floor)
-            .Include(p => p.Images)
+            .Include(p => p.PropertyImages)
             .ToListAsync();
         return properties.Select(p => new Models.Property
         {
@@ -65,12 +70,11 @@ internal class PropertyService : IPropertyService
             ForRepair = p.ForRepair,
             InAClosedComplex = p.InAClosedComplex,
             Gasified = p.Gasified,
-            Images = p.Images.Select(i => new Models.PropertyImage // Explicitly specify Models.PropertyImage
+            PropertyImages = p.PropertyImages.Select(pi => new Models.PropertyImage
             {
-                Id = i.Id,
-                ImagePath = i.ImagePath,
-                IsPrimary = i.IsPrimary,
-                DisplayOrder = i.DisplayOrder,
+                Id = pi.Id,
+                ImagePath = pi.ImagePath,
+                PropertyId = pi.PropertyId,
             }).ToList(),
         });
     }
@@ -83,7 +87,7 @@ internal class PropertyService : IPropertyService
             .Include(p => p.ConstructionType)
             .Include(p => p.DegreeOfCompletion)
             .Include(p => p.Floor)
-            .Include(p => p.Images)
+            .Include(p => p.PropertyImages)
             .FirstOrDefaultAsync(p => p.Id == id);
         if (property == null)
         {
@@ -125,31 +129,26 @@ internal class PropertyService : IPropertyService
             ForRepair = property.ForRepair,
             InAClosedComplex = property.InAClosedComplex,
             Gasified = property.Gasified,
-            Images = property.Images.Select(i => new Models.PropertyImage // Explicit type
+            PropertyImages = property.PropertyImages.Select(pi => new Models.PropertyImage
             {
-                Id = i.Id,
-                ImagePath = i.ImagePath,
-                IsPrimary = i.IsPrimary,
-                DisplayOrder = i.DisplayOrder,
+                Id = pi.Id,
+                ImagePath = pi.ImagePath,
             }).ToList(),
             // Default to empty list,
         };
     }
 
-    public async Task<IEnumerable<Models.PropertyImage>> GetPropertyImagesAsync(int propertyId)
+    /*public async Task<IEnumerable<Models.PropertyImage>> GetPropertyImagesAsync(int propertyId)
     {
         return await this.context.PropertyImages
             .Where(pi => pi.PropertyId == propertyId)
-            .OrderBy(pi => pi.DisplayOrder)
             .Select(pi => new Models.PropertyImage
             {
                 Id = pi.Id,
                 ImagePath = pi.ImagePath,
-                IsPrimary = pi.IsPrimary,
-                DisplayOrder = pi.DisplayOrder,
             })
             .ToListAsync();
-    }
+    }*/
 
     public async Task<List<Area>> GetPropertyAreasAsync()
     {
@@ -176,7 +175,7 @@ internal class PropertyService : IPropertyService
         return await this.context.Floors.ToListAsync();
     }
 
-    public async Task AddPropertyAsync(Models.Property propertyModel)
+    public async Task AddPropertyAsync(Models.Property propertyModel, List<IFormFile>? imageFiles)
     {
         var property = new Data.Property
         {
@@ -207,22 +206,52 @@ internal class PropertyService : IPropertyService
             ForRepair = propertyModel.ForRepair,
             InAClosedComplex = propertyModel.InAClosedComplex,
             Gasified = propertyModel.Gasified,
-            Images = propertyModel.Images.Select(i => new Data.PropertyImage
-            {
-                ImagePath = i.ImagePath,
-                IsPrimary = i.IsPrimary,
-                DisplayOrder = i.DisplayOrder,
-            }).ToList(),
         };
 
         await this.context.Properties.AddAsync(property);
         await this.context.SaveChangesAsync();
+
+        if (imageFiles != null && imageFiles.Any())
+        {
+            var propertyImages = new List<Data.PropertyImage>();
+            foreach (var imageFile in imageFiles)
+            {
+                if (imageFile.Length > 0)
+                {
+                    // Generate unique filename
+                    var fileName = $"{Guid.NewGuid()}_{imageFile.FileName}";
+                    var uploadFolder = Path.Combine(this.environment.WebRootPath, "images", "properties");
+
+                    // Ensure directory exists
+                    Directory.CreateDirectory(uploadFolder);
+
+                    var filePath = Path.Combine(uploadFolder, fileName);
+
+                    // Save file
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await imageFile.CopyToAsync(stream);
+                    }
+
+                    // Create PropertyImage entry
+                    propertyImages.Add(new Data.PropertyImage
+                    {
+                        PropertyId = property.Id,
+                        ImagePath = fileName,
+                    });
+                }
+            }
+
+            // Add images to context
+            await this.context.PropertyImages.AddRangeAsync(propertyImages);
+            await this.context.SaveChangesAsync();
+        }
     }
 
-    public async Task UpdatePropertyAsync(Models.Property propertyModel)
+    public async Task UpdatePropertyAsync(Models.Property propertyModel, List<IFormFile>? newImageFiles, List<string>? imagesToRemove)
     {
         var property = await this.context.Properties
-            .Include(p => p.Images) // Include images for modification
+            .Include(p => p.PropertyImages)
             .FirstOrDefaultAsync(p => p.Id == propertyModel.Id);
         if (property == null)
         {
@@ -256,8 +285,66 @@ internal class PropertyService : IPropertyService
         property.InAClosedComplex = propertyModel.InAClosedComplex;
         property.Gasified = propertyModel.Gasified;
 
-        this.UpdatePropertyImages(property, propertyModel.Images);
+        if (imagesToRemove != null && imagesToRemove.Any())
+        {
+            var imagesToDelete = property.PropertyImages
+                .Where(pi => imagesToRemove.Contains(pi.ImagePath ?? string.Empty))
+                .ToList();
 
+            foreach (var imageToDelete in imagesToDelete)
+            {
+                    // Remove physical file
+                if (!string.IsNullOrEmpty(imageToDelete.ImagePath))
+                {
+                    var filePath = Path.Combine(this.environment.WebRootPath, "images", "properties", imageToDelete.ImagePath);
+                    if (File.Exists(filePath))
+                    {
+                        File.Delete(filePath);
+                    }
+                }
+
+                    // Remove from database
+                this.context.PropertyImages.Remove(imageToDelete);
+            }
+        }
+
+            // Add new images
+        if (newImageFiles != null && newImageFiles.Any())
+        {
+            var newPropertyImages = new List<Data.PropertyImage>();
+            foreach (var imageFile in newImageFiles)
+            {
+                if (imageFile.Length > 0)
+                {
+                        // Generate unique filename
+                    var fileName = $"{Guid.NewGuid()}_{imageFile.FileName}";
+                    var uploadFolder = Path.Combine(this.environment.WebRootPath, "images", "properties");
+
+                        // Ensure directory exists
+                    Directory.CreateDirectory(uploadFolder);
+
+                    var filePath = Path.Combine(uploadFolder, fileName);
+
+                        // Save file
+                    using (var stream = new FileStream(filePath, FileMode.Create))
+                    {
+                        await imageFile.CopyToAsync(stream);
+                    }
+
+                        // Create PropertyImage entry
+                    newPropertyImages.Add(new Data.PropertyImage
+                    {
+                        PropertyId = property.Id,
+                        ImagePath = fileName,
+                    });
+                }
+            }
+
+                // Add new images to context
+            await this.context.PropertyImages.AddRangeAsync(newPropertyImages);
+        }
+
+        // Save the changes in the context
         this.context.Properties.Update(property);
         await this.context.SaveChangesAsync();
     }
@@ -275,9 +362,9 @@ internal class PropertyService : IPropertyService
         return StandardResult.UnsuccessfulResult("Error during deleting course");
     }
 
-    private void UpdatePropertyImages(Data.Property property, List<Services.Property.Models.PropertyImage> imageModels)
+    /*private void UpdatePropertyImages(Data.Property property, List<Services.Property.Models.PropertyImage> imageModels)
     {
-        // Remove deleted images
+        // Remove images that are no longer in the incoming model.
         var imagesToRemove = property.Images
             .Where(existing => !imageModels.Any(m => m.Id == existing.Id))
             .ToList();
@@ -285,32 +372,31 @@ internal class PropertyService : IPropertyService
         foreach (var img in imagesToRemove)
         {
             property.Images.Remove(img);
-            // Optional: Delete physical file
-            // await DeleteImageFileAsync(img.ImagePath);
+            // Optionally, delete the physical file if needed.
         }
 
-        // Update existing or add new images
+        // Update existing images or add new images
         foreach (var model in imageModels)
         {
             if (model.Id == 0)
             {
+                // New image: add it to the collection
                 property.Images.Add(new Data.PropertyImage
                 {
                     ImagePath = model.ImagePath,
-                    IsPrimary = model.IsPrimary,
                     DisplayOrder = model.DisplayOrder,
                     PropertyId = property.Id,
                 });
             }
             else
             {
+                // Existing image: update display order if needed
                 var existing = property.Images.FirstOrDefault(i => i.Id == model.Id);
                 if (existing != null)
                 {
-                    existing.IsPrimary = model.IsPrimary;
                     existing.DisplayOrder = model.DisplayOrder;
                 }
             }
         }
-    }
+    }*/
 }
