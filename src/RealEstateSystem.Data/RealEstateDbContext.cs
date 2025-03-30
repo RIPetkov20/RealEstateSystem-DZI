@@ -68,5 +68,18 @@ public class RealEstateDbContext : IdentityDbContext<ApplicationUser, Applicatio
         {
             b.ToTable("UserTokens");
         });
+
+        modelBuilder.Entity<Property>()
+            .HasOne(p => p.User)
+            .WithMany()
+            .HasForeignKey(p => p.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Configure Contract-User relationship
+        modelBuilder.Entity<Contract>()
+            .HasOne(c => c.User)
+            .WithMany()
+            .HasForeignKey(c => c.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

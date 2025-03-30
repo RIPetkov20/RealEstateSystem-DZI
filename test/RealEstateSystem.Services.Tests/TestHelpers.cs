@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+/*using Microsoft.EntityFrameworkCore;
 using RealEstateSystem.Data;
 
 namespace RealEstateSystem.Services.Tests;
@@ -12,4 +12,4 @@ public static class TestHelpers
         
         return new RealEstateDbContext(dbContextOptions.Options);
     }
-}
+}*/

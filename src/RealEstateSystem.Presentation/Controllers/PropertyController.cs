@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
 using AutoMapper;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -439,21 +440,5 @@ public class PropertyController : Controller
         public async Task<IActionResult> ConfirmDelete(int id)
         {
             return this.Ok(await this.propertyService.DeletePropertyAsync(id));
-        }
-
-        private async Task<string> SaveImageAsync(IFormFile imageFile)
-        {
-            var uploadsDir = Path.Combine("wwwroot", "images", "properties");
-            Directory.CreateDirectory(uploadsDir);
-
-            var uniqueName = Guid.NewGuid() + Path.GetExtension(imageFile.FileName);
-            var filePath = Path.Combine(uploadsDir, uniqueName);
-
-            using (var stream = new FileStream(filePath, FileMode.Create))
-            {
-                await imageFile.CopyToAsync(stream);
-            }
-
-            return uniqueName;
         }
     }

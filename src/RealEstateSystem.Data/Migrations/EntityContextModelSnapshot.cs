@@ -313,9 +313,14 @@ namespace RealEstateSystem.Data.Migrations
                     b.Property<DateTime>("StartDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("PropertyId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Contracts");
                 });
@@ -435,6 +440,9 @@ namespace RealEstateSystem.Data.Migrations
                     b.Property<bool>("Unfurnished")
                         .HasColumnType("bit");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<decimal?>("Yard")
                         .HasColumnType("decimal(18,2)");
 
@@ -452,6 +460,8 @@ namespace RealEstateSystem.Data.Migrations
                     b.HasIndex("FloorId");
 
                     b.HasIndex("PropertyTypeId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("Properties");
                 });
@@ -552,7 +562,15 @@ namespace RealEstateSystem.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("RealEstateSystem.Data.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Property");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("RealEstateSystem.Data.Property", b =>
@@ -577,6 +595,12 @@ namespace RealEstateSystem.Data.Migrations
                         .WithMany()
                         .HasForeignKey("PropertyTypeId");
 
+                    b.HasOne("RealEstateSystem.Data.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.Navigation("Area");
 
                     b.Navigation("ConstructionType");
@@ -586,6 +610,8 @@ namespace RealEstateSystem.Data.Migrations
                     b.Navigation("Floor");
 
                     b.Navigation("PropertyType");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("RealEstateSystem.Data.PropertyImage", b =>

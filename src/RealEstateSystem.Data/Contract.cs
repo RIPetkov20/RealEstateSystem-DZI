@@ -34,4 +34,7 @@ public class Contract
     // Additional Details
     public bool IsRental { get; set; } // True for rental, False for sale
     public string? ContractTerms { get; set; } // Additional terms and conditions
+
+    public Guid UserId { get; set; } // Foreign key to ApplicationUser
+    public ApplicationUser? User { get; set; }
 }

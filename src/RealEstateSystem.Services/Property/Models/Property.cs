@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using RealEstateSystem.Data;
 
@@ -43,4 +44,6 @@ public class Property
     public bool InAClosedComplex { get; set; }
     public bool Gasified { get; set; }
     public List<PropertyImage>? PropertyImages { get; set; } = new List<PropertyImage>();
+
+    public Guid UserId { get; set; }
 }

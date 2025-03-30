@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -69,4 +70,6 @@ public class Property
     public bool InAClosedComplex { get; set; }
     public bool Gasified { get; set; }
     public ICollection<PropertyImage> PropertyImages { get; set; } = new List<PropertyImage>();
+    public Guid UserId { get; set; } // Foreign key to ApplicationUser
+    public ApplicationUser? User { get; set; }
 }

@@ -2,12 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
-using AutoMapper;
 using Essentials.Results;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Query;
 using RealEstateSystem.Data;
 using RealEstateSystem.Services.Property.Contract;
 using RealEstateSystem.Services.Property.Models;
@@ -18,16 +19,21 @@ internal class PropertyService : IPropertyService
 {
     private readonly RealEstateDbContext context;
     private readonly IWebHostEnvironment environment;
+    private readonly IHttpContextAccessor httpContextAccessor;
 
-    public PropertyService(RealEstateDbContext context, IWebHostEnvironment environment)
+    public PropertyService(RealEstateDbContext context, IWebHostEnvironment environment, IHttpContextAccessor httpContextAccessor)
     {
         this.context = context;
         this.environment = environment;
+        this.httpContextAccessor = httpContextAccessor;
     }
 
     public async Task<IEnumerable<Models.Property>> GetAllPropertiesAsync()
     {
+        var userId = this.GetCurrentUserId();
+
         var properties = await this.context.Properties
+            .Where(p => p.UserId == userId)
             .Include(p => p.Area) // Include Area navigation property
             .Include(p => p.PropertyType)
             .Include(p => p.ConstructionType)
@@ -38,6 +44,7 @@ internal class PropertyService : IPropertyService
         return properties.Select(p => new Models.Property
         {
             Id = p.Id,
+            UserId = p.UserId,
             Name = p.Name,
             Space = p.Space,
             ConstructionTypeId = p.PropertyTypeId,
@@ -81,7 +88,10 @@ internal class PropertyService : IPropertyService
 
     public async Task<Models.Property?> GetPropertyByIdAsync(int id)
     {
+        var userId = this.GetCurrentUserId();
+
         var property = await this.context.Properties
+            .Where(p => p.Id == id && p.UserId == userId)
             .Include(p => p.Area)
             .Include(p => p.PropertyType) // Include Area entity
             .Include(p => p.ConstructionType)
@@ -97,6 +107,7 @@ internal class PropertyService : IPropertyService
         return new Models.Property
         {
             Id = property.Id,
+            UserId = property.UserId,
             Name = property.Name,
             Space = property.Space,
             ConstructionTypeId = property.PropertyTypeId,
@@ -138,18 +149,6 @@ internal class PropertyService : IPropertyService
         };
     }
 
-    /*public async Task<IEnumerable<Models.PropertyImage>> GetPropertyImagesAsync(int propertyId)
-    {
-        return await this.context.PropertyImages
-            .Where(pi => pi.PropertyId == propertyId)
-            .Select(pi => new Models.PropertyImage
-            {
-                Id = pi.Id,
-                ImagePath = pi.ImagePath,
-            })
-            .ToListAsync();
-    }*/
-
     public async Task<List<Area>> GetPropertyAreasAsync()
     {
         return await this.context.Areas.ToListAsync();
@@ -177,8 +176,11 @@ internal class PropertyService : IPropertyService
 
     public async Task AddPropertyAsync(Models.Property propertyModel, List<IFormFile>? imageFiles)
     {
+        var userId = this.GetCurrentUserId();
+
         var property = new Data.Property
         {
+            UserId = userId,
             Name = propertyModel.Name,
             Space = propertyModel.Space,
             ConstructionTypeId = propertyModel.ConstructionTypeId,
@@ -250,6 +252,8 @@ internal class PropertyService : IPropertyService
 
     public async Task UpdatePropertyAsync(Models.Property propertyModel, List<IFormFile>? newImageFiles, List<string>? imagesToRemove)
     {
+        var userId = this.GetCurrentUserId();
+
         var property = await this.context.Properties
             .Include(p => p.PropertyImages)
             .FirstOrDefaultAsync(p => p.Id == propertyModel.Id);
@@ -351,7 +355,10 @@ internal class PropertyService : IPropertyService
 
     public async Task<StandardResult> DeletePropertyAsync(int id)
     {
+        var userId = this.GetCurrentUserId();
+
         var property = await this.context.Properties.FindAsync(id);
+
         if (property != null)
         {
             this.context.Properties.Remove(property);
@@ -362,41 +369,14 @@ internal class PropertyService : IPropertyService
         return StandardResult.UnsuccessfulResult("Error during deleting course");
     }
 
-    /*private void UpdatePropertyImages(Data.Property property, List<Services.Property.Models.PropertyImage> imageModels)
+    private Guid GetCurrentUserId()
     {
-        // Remove images that are no longer in the incoming model.
-        var imagesToRemove = property.Images
-            .Where(existing => !imageModels.Any(m => m.Id == existing.Id))
-            .ToList();
-
-        foreach (var img in imagesToRemove)
+        var userIdClaim = this.httpContextAccessor.HttpContext?.User.FindFirst(ClaimTypes.NameIdentifier);
+        if (userIdClaim == null)
         {
-            property.Images.Remove(img);
-            // Optionally, delete the physical file if needed.
+            throw new UnauthorizedAccessException("User is not authenticated");
         }
 
-        // Update existing images or add new images
-        foreach (var model in imageModels)
-        {
-            if (model.Id == 0)
-            {
-                // New image: add it to the collection
-                property.Images.Add(new Data.PropertyImage
-                {
-                    ImagePath = model.ImagePath,
-                    DisplayOrder = model.DisplayOrder,
-                    PropertyId = property.Id,
-                });
-            }
-            else
-            {
-                // Existing image: update display order if needed
-                var existing = property.Images.FirstOrDefault(i => i.Id == model.Id);
-                if (existing != null)
-                {
-                    existing.DisplayOrder = model.DisplayOrder;
-                }
-            }
-        }
-    }*/
+        return Guid.Parse(userIdClaim.Value);
+    }
 }
