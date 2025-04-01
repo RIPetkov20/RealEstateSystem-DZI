@@ -1,4 +1,6 @@
 using System;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RealEstateSystem.Data;
 
@@ -6,35 +8,31 @@ public class Contract
 {
     public int Id { get; set; }
 
-    // Parties Involved
-    public string? BuyerName { get; set; } // Name of the buyer
-    public string? BuyerEmail { get; set; } // Email of the buyer
-    public string? BuyerPhone { get; set; } // Phone number of the buyer
-    public string? SellerName { get; set; } // Name of the seller
-    public string? SellerEmail { get; set; } // Email of the seller
-    public string? SellerPhone { get; set; } // Phone number of the seller
-    public string? OtherParties { get; set; } // Any other relevant parties (e.g., agents, lawyers)
+    // Foreign key to Property
+    public int PropertyId { get; set; }
+    [ForeignKey("PropertyId")]
+    public Property? Property { get; set; }
 
-    // Property Description
-    public int PropertyId { get; set; } // Foreign key to Property
-    public Property? Property { get; set; } // Navigation property
-    public string? PropertyAddress { get; set; } // Full address of the property
-    public string? LegalDescription { get; set; } // Legal description of the property (e.g., lot number, parcel ID)
+    // The date the contract is signed
+    public DateTime ContractDate { get; set; }
 
-    // Purchase Price and Terms
-    public decimal PurchasePrice { get; set; } // Total purchase price
-    public string? PaymentTerms { get; set; } // Payment terms (e.g., lump sum, installments)
-    public string? Contingencies { get; set; } // Any contingencies (e.g., inspection, financing)
+    // Optional expiry date (for rentals, etc.)
+    public DateTime? ExpiryDate { get; set; }
 
-    // Contract Duration
-    public DateTime StartDate { get; set; } // Start date of the contract
-    public DateTime EndDate { get; set; } // End date of the contract
-    public DateTime ClosingDate { get; set; } // Date when the transaction will be finalized
+    // Foreign key to a lookup table for contract types
+    public int ContractTypeId { get; set; }
+    [ForeignKey("ContractTypeId")]
+    public ContractType? ContractType { get; set; }
 
-    // Additional Details
-    public bool IsRental { get; set; } // True for rental, False for sale
-    public string? ContractTerms { get; set; } // Additional terms and conditions
+    // Extra fields (buyer/renter details)
+    [Column(TypeName = "nvarchar(MAX)")]
+    public string? CounterpartyName { get; set; }
+    [Column(TypeName = "nvarchar(MAX)")]
+    public string? CounterpartyContact { get; set; }
 
+    // The current status of the contract
+    public int? ContractStatusId { get; set; }
+    public ContractStatus? ContractStatus { get; set; }
     public Guid UserId { get; set; } // Foreign key to ApplicationUser
     public ApplicationUser? User { get; set; }
 }

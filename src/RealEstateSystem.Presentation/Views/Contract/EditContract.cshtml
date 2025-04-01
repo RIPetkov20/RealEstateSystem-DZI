@@ -1,0 +1,45 @@
+@model RealEstateSystem.Presentation.Models.ContractDetailsViewModel
+@{
+ViewData["Title"] = "Edit Contract";
+var contractTypes = ViewBag.ContractTypes as List<RealEstateSystem.Data.ContractType>;
+Layout = "_Layout";
+}
+<h2>Edit Contract</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="ContractDate"></label>
+        <input asp-for="ContractDate" class="form-control" type="date" />
+        <span asp-validation-for="ContractDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ExpiryDate"></label>
+        <input asp-for="ExpiryDate" class="form-control" type="date" />
+        <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Contract Type</label>
+        <select asp-for="ContractTypeId" class="form-control"
+                asp-items="@(new SelectList(contractTypes, "Id", "Name", Model.ContractTypeId))">
+        </select>
+        <span asp-validation-for="ContractTypeId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CounterpartyName"></label>
+        <input asp-for="CounterpartyName" class="form-control" />
+        <span asp-validation-for="CounterpartyName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CounterpartyContact"></label>
+        <input asp-for="CounterpartyContact" class="form-control" />
+        <span asp-validation-for="CounterpartyContact" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+</form>

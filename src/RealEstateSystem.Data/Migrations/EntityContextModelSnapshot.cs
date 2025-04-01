@@ -259,70 +259,69 @@ namespace RealEstateSystem.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("BuyerEmail")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("BuyerName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("BuyerPhone")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("ClosingDate")
+                    b.Property<DateTime>("ContractDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("Contingencies")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int?>("ContractStatusId")
+                        .HasColumnType("int");
 
-                    b.Property<string>("ContractTerms")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("ContractTypeId")
+                        .HasColumnType("int");
 
-                    b.Property<DateTime>("EndDate")
+                    b.Property<string>("CounterpartyContact")
+                        .HasColumnType("nvarchar(MAX)");
+
+                    b.Property<string>("CounterpartyName")
+                        .HasColumnType("nvarchar(MAX)");
+
+                    b.Property<DateTime?>("ExpiryDate")
                         .HasColumnType("datetime2");
-
-                    b.Property<bool>("IsRental")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("LegalDescription")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("OtherParties")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PaymentTerms")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("PropertyAddress")
-                        .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("PropertyId")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("PurchasePrice")
-                        .HasColumnType("decimal(18,2)");
-
-                    b.Property<string>("SellerEmail")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("SellerName")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("SellerPhone")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime>("StartDate")
-                        .HasColumnType("datetime2");
-
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("Id");
+
+                    b.HasIndex("ContractStatusId");
+
+                    b.HasIndex("ContractTypeId");
 
                     b.HasIndex("PropertyId");
 
-                    b.HasIndex("UserId");
-
                     b.ToTable("Contracts");
+                });
+
+            modelBuilder.Entity("RealEstateSystem.Data.ContractStatus", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ContractStatuses");
+                });
+
+            modelBuilder.Entity("RealEstateSystem.Data.ContractType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ContractTypes");
                 });
 
             modelBuilder.Entity("RealEstateSystem.Data.DegreeOfCompletion", b =>
@@ -428,6 +427,9 @@ namespace RealEstateSystem.Data.Migrations
                     b.Property<decimal?>("Price")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int?>("PropertyStatusId")
+                        .HasColumnType("int");
+
                     b.Property<int?>("PropertyTypeId")
                         .HasColumnType("int");
 
@@ -459,6 +461,8 @@ namespace RealEstateSystem.Data.Migrations
 
                     b.HasIndex("FloorId");
 
+                    b.HasIndex("PropertyStatusId");
+
                     b.HasIndex("PropertyTypeId");
 
                     b.HasIndex("UserId");
@@ -485,6 +489,22 @@ namespace RealEstateSystem.Data.Migrations
                     b.HasIndex("PropertyId");
 
                     b.ToTable("PropertyImages");
+                });
+
+            modelBuilder.Entity("RealEstateSystem.Data.PropertyStatus", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PropertyStatus");
                 });
 
             modelBuilder.Entity("RealEstateSystem.Data.PropertyType", b =>
@@ -556,21 +576,27 @@ namespace RealEstateSystem.Data.Migrations
 
             modelBuilder.Entity("RealEstateSystem.Data.Contract", b =>
                 {
-                    b.HasOne("RealEstateSystem.Data.Property", "Property")
+                    b.HasOne("RealEstateSystem.Data.ContractStatus", "ContractStatus")
                         .WithMany()
+                        .HasForeignKey("ContractStatusId");
+
+                    b.HasOne("RealEstateSystem.Data.ContractType", "ContractType")
+                        .WithMany()
+                        .HasForeignKey("ContractTypeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("RealEstateSystem.Data.Property", "Property")
+                        .WithMany("Contracts")
                         .HasForeignKey("PropertyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("RealEstateSystem.Data.ApplicationUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.Navigation("ContractStatus");
+
+                    b.Navigation("ContractType");
 
                     b.Navigation("Property");
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("RealEstateSystem.Data.Property", b =>
@@ -591,6 +617,10 @@ namespace RealEstateSystem.Data.Migrations
                         .WithMany()
                         .HasForeignKey("FloorId");
 
+                    b.HasOne("RealEstateSystem.Data.PropertyStatus", "PropertyStatus")
+                        .WithMany()
+                        .HasForeignKey("PropertyStatusId");
+
                     b.HasOne("RealEstateSystem.Data.PropertyType", "PropertyType")
                         .WithMany()
                         .HasForeignKey("PropertyTypeId");
@@ -608,6 +638,8 @@ namespace RealEstateSystem.Data.Migrations
                     b.Navigation("DegreeOfCompletion");
 
                     b.Navigation("Floor");
+
+                    b.Navigation("PropertyStatus");
 
                     b.Navigation("PropertyType");
 
@@ -627,6 +659,8 @@ namespace RealEstateSystem.Data.Migrations
 
             modelBuilder.Entity("RealEstateSystem.Data.Property", b =>
                 {
+                    b.Navigation("Contracts");
+
                     b.Navigation("PropertyImages");
                 });
 #pragma warning restore 612, 618

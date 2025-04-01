@@ -1,0 +1,20 @@
+@model RealEstateSystem.Presentation.Models.ContractDetailsViewModel
+@{
+ViewData["Title"] = "Contract Details";
+Layout = "_Layout";
+}
+<h2>Contract Details</h2>
+
+<div>
+    <h4>Property: @Model.PropertyId</h4>
+    <p><strong>Contract Date:</strong> @Model.ContractDate.ToShortDateString()</p>
+    <p><strong>Expiry Date:</strong> @(Model.ExpiryDate.HasValue ? Model.ExpiryDate.Value.ToShortDateString() : "N/A")</p>
+    <p><strong>Contract Type:</strong> @Model.ContractTypeName</p>
+    <p><strong>Counterparty Name:</strong> @Model.CounterpartyName</p>
+    <p><strong>Counterparty Contact:</strong> @Model.CounterpartyContact</p>
+</div>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edit</a>
+    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Delete</a>
+</div>

@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using RealEstateSystem.Services.Common;
+using RealEstateSystem.Services.Contract;
 using RealEstateSystem.Services.Identity;
 using RealEstateSystem.Services.Property;
 
@@ -15,6 +16,7 @@ public static class DependencyInjection
         services.AddCommonServices(configuration);
         services.AddIdentityServices();
         services.AddPropertyServices(configuration);
+        services.AddContractServices(configuration);
 
         return services;
     }

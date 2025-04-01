@@ -1,0 +1,48 @@
+@model List<RealEstateSystem.Presentation.Models.ContractDetailsViewModel>
+
+@{
+ViewData["Title"] = "Contracts";
+Layout = "_Layout";
+}
+<head>
+    <link rel="stylesheet" href="~/css/propertiesTable.css">
+</head>
+<div class="container mt-5">
+<h2>All Contracts</h2>
+
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered">
+            <thead>
+            <tr>
+                <th>#</th>
+                <th>Property ID</th>
+                <th>Contract Date</th>
+                <th>Expiry Date</th>
+                <th>Contract Type</th>
+                <th>Counterparty</th>
+                <th>Contact</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            @foreach (var contract in Model)
+            {
+                <tr>
+                    <td>@contract.Id</td>
+                    <td>@contract.PropertyId</td>
+                    <td>@contract.ContractDate.ToShortDateString()</td>
+                    <td>@contract.ExpiryDate</td>
+                    <td>@contract.ContractTypeName</td>
+                    <td>@contract.CounterpartyName</td>
+                    <td>@contract.CounterpartyContact</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@contract.Id" class="btn btn-info">Details</a>
+                        <a asp-action="Edit" asp-route-id="@contract.Id" class="btn btn-warning">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@contract.Id" class="btn btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        </div>
+</div>

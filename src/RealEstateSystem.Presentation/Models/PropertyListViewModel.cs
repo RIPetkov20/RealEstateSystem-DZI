@@ -11,4 +11,5 @@ public class PropertyListViewModel
     public int? SelectedAreaId { get; set; }
     public int? SelectedPropertyTypeId { get; set; }
     public PagingInfo PagingInfo { get; set; } = new PagingInfo();
+    public bool HasActiveContract { get; set; }
 }

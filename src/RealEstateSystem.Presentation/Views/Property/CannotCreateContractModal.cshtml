@@ -1,0 +1,20 @@
+@*<div class="modal fade" id="cannotCreateContractModal" tabindex="-1" aria-labelledby="cannotCreateContractModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Не можете да създате нов договор</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Имате съществуващ договор за този имот, който не е изтекъл.</p>
+            </div>
+            <div class="modal-footer">
+                <form asp-action="Index" asp-controller="Property">
+                    <button type="submit" class="btn btn-primary">
+                        Обратно към таблицата с имоти
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>*@

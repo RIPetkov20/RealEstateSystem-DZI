@@ -21,15 +21,17 @@ namespace RealEstateSystem.Presentation.Controllers;
 public class PropertyController : Controller
     {
         private readonly IPropertyService propertyService;
+        private readonly RealEstateDbContext context;
         private readonly int pageSize = 10;
 
         public PropertyController(RealEstateDbContext context, IPropertyService propertyService)
         {
             this.propertyService = propertyService;
+            this.context = context;
         }
 
         [HttpGet("/index")]
-        public async Task<IActionResult> Index(int? areaId, int? propertyTypeId, int page = 1)
+        public async Task<IActionResult> Index(int? areaId, int? propertyTypeId, int page = 1, bool showContractModal = false)
         {
             // Fetch all properties from the service
             var properties = await this.propertyService.GetAllPropertiesAsync();
@@ -54,6 +56,11 @@ public class PropertyController : Controller
                 .Take(this.pageSize)
                 .ToList();
 
+            var activeContracts = await this.context.Contracts
+                .Where(c => c.ExpiryDate > DateTime.UtcNow)
+                .Select(c => c.PropertyId)
+                .ToListAsync();
+
             // Map to ViewModel
             var viewModels = pagedProperties.Select(property => new PropertyViewModel
             {
@@ -69,6 +76,7 @@ public class PropertyController : Controller
                 Price = property.Price,
                 IsForRent = property.IsForRent,
                 IsForSale = property.IsForSale,
+                HasActiveContract = activeContracts.Contains(property.Id),
             }).ToList();
 
             var areas = await this.propertyService.GetPropertyAreasAsync();
@@ -90,6 +98,7 @@ public class PropertyController : Controller
                 },
             };
 
+            this.ViewBag.ShowContractModal = showContractModal;
             return this.View(model);
         }
 
@@ -229,7 +238,7 @@ public class PropertyController : Controller
             return this.RedirectToAction("Index");
         }*/
 
-        [HttpGet("/edit")]
+        [HttpGet("/edit/{id}")]
         public async Task<IActionResult> Edit(int id)
         {
             var property = await this.propertyService.GetPropertyByIdAsync(id);
@@ -283,7 +292,7 @@ public class PropertyController : Controller
             return this.View(viewModel);
         }
 
-        [HttpPost("/edit")]
+        [HttpPost("/edit/{id}")]
         public async Task<IActionResult> Edit(PropertyViewModel viewModel, List<string>? imagesToRemove)
         {
             /*viewModel.ImageFiles ??= imageFiles;*/
@@ -339,7 +348,7 @@ public class PropertyController : Controller
             return this.RedirectToAction("Index");
         }
 
-        [HttpGet("/details")]
+        [HttpGet("/details/{id}")]
         public async Task<IActionResult> Details(int id)
         {
             var property = await this.propertyService.GetPropertyByIdAsync(id);
@@ -390,7 +399,7 @@ public class PropertyController : Controller
             return this.View(viewModel);
         }
 
-        [HttpGet("/delete")]
+        /*[HttpGet("delete")]
         public async Task<IActionResult> Delete(int id)
         {
             var property = await this.propertyService.GetPropertyByIdAsync(id);
@@ -434,7 +443,7 @@ public class PropertyController : Controller
                 };
 
             return this.View(viewModel);
-        }
+        }*/
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> ConfirmDelete(int id)

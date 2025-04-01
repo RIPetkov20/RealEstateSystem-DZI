@@ -44,6 +44,8 @@ public class Property
     public bool InAClosedComplex { get; set; }
     public bool Gasified { get; set; }
     public List<PropertyImage>? PropertyImages { get; set; } = new List<PropertyImage>();
-
+    /*public List<Data.Contract>? Contracts { get; set; } = new List<Data.Contract>();*/
     public Guid UserId { get; set; }
+    public int? PropertyStatusId { get; set; }
+    public string? PropertyStatusName { get; set; }
 }
