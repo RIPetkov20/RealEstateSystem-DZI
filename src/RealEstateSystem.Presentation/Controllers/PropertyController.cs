@@ -30,7 +30,7 @@ public class PropertyController : Controller
             this.context = context;
         }
 
-        [HttpGet("/index")]
+        [HttpGet("property/index")]
         public async Task<IActionResult> Index(int? areaId, int? propertyTypeId, int page = 1, bool showContractModal = false)
         {
             // Fetch all properties from the service
@@ -127,7 +127,7 @@ public class PropertyController : Controller
             return this.View(viewModels);
         }*/
 
-        [HttpGet("/create")]
+        [HttpGet("property/create")]
         public async Task<IActionResult> Create()
         {
             var viewModel = new PropertyViewModel
@@ -143,7 +143,7 @@ public class PropertyController : Controller
             return this.View(viewModel);
         }
 
-        [HttpPost("/create")]
+        [HttpPost("property/create")]
         public async Task<IActionResult> Create(PropertyViewModel viewModel)
         {
             if (!this.ModelState.IsValid)
@@ -443,6 +443,10 @@ public class PropertyController : Controller
                 };
 
             return this.View(viewModel);
+        }*/
+        /*public IActionResult CreateContract(int id)
+        {
+            return this.RedirectToAction("Create1", "Contract", new { propertyId = id });
         }*/
 
         [HttpDelete("{id}")]

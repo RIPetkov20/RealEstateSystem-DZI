@@ -1,0 +1,99 @@
+@model RealEstateSystem.Services.Contract.Models.ContractDetailsModel
+
+@{
+    ViewData["Title"] = "Contract Details";
+}
+
+<div class="container">
+    <h1>@ViewData["Title"]</h1>
+
+    <div class="row mb-4">
+        <div class="col">
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
+                <i class="fas fa-edit"></i> Edit
+            </a>
+            <a asp-action="Index" class="btn btn-secondary">
+                <i class="fas fa-arrow-left"></i> Back to List
+            </a>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>Contract Information</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <dl class="row">
+                                <dt class="col-sm-4">Property:</dt>
+                                <dd class="col-sm-8">@Model.PropertyName</dd>
+
+                                <dt class="col-sm-4">Contract Type:</dt>
+                                <dd class="col-sm-8">@Model.ContractTypeName</dd>
+
+                                <dt class="col-sm-4">Contract Date:</dt>
+                                <dd class="col-sm-8">@Model.ContractDate.ToString("d")</dd>
+
+                                <dt class="col-sm-4">Start Date:</dt>
+                                <dd class="col-sm-8">@(Model.StartDate.HasValue ? Model.StartDate.Value.ToString("d") : "N/A")</dd>
+
+                                <dt class="col-sm-4">Expiry Date:</dt>
+                                <dd class="col-sm-8">@(Model.ExpiryDate.HasValue ? Model.ExpiryDate.Value.ToString("d") : "N/A")</dd>
+                            </dl>
+
+                        <div class="col-md-6">
+                            <dl class="row">
+                                <dt class="col-sm-4">Final Price/Rent:</dt>
+                                <dd class="col-sm-8">@Model.FinalPriceOrRent.ToString("C")</dd>
+
+                                @if (Model.MonthlyRent.HasValue)
+                                {
+                                    <dt class="col-sm-4">Monthly Rent:</dt>
+                                    <dd class="col-sm-8">@Model.MonthlyRent.Value.ToString("C")</dd>
+                                }
+
+                                @if (Model.SecurityDeposit.HasValue)
+                                {
+                                    <dt class="col-sm-4">Security Deposit:</dt>
+                                    <dd class="col-sm-8">@Model.SecurityDeposit.Value.ToString("C")</dd>
+                                }
+                            </dl>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.PaymentTerms))
+                    {
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <h5>Payment Terms</h5>
+                                <div class="card">
+                                    <div class="card-body">
+                                        @Model.PaymentTerms
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrEmpty(Model.AdditionalConditions))
+                    {
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <h5>Additional Conditions</h5>
+                                <div class="card">
+                                    <div class="card-body">
+                                        @Model.AdditionalConditions
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>

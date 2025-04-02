@@ -6,4 +6,5 @@ namespace RealEstateSystem.Data;
 
 public class ApplicationUser : IdentityUser<Guid>
 {
+    public ICollection<Contract> Contracts { get; set; } = new List<Contract>();
 }

@@ -22,4 +22,5 @@ public interface IPropertyService
     Task<List<DegreeOfCompletion>> GetDegreesOfCompletionAsync();
     Task<List<Floor>> GetFloorsAsync();
     /*Task<IEnumerable<Models.PropertyImage>> GetPropertyImagesAsync(int propertyId);*/
+    Task<IEnumerable<PropertyDropdownModel>> GetAllForDropdownAsync();
 }

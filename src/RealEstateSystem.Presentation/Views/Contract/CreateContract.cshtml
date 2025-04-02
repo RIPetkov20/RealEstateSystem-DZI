@@ -1,4 +1,4 @@
-@model RealEstateSystem.Presentation.Models.ContractDetailsViewModel
+@*@model RealEstateSystem.Presentation.Models.ContractDetailsViewModel
 
 @{
     ViewData["Title"] = "Create Contract";
@@ -12,7 +12,7 @@
 
     @if (activeContract != null)
     {
-        @*<div class="modal fade show" id="activeContractModal" tabindex="-1" role="dialog" aria-labelledby="activeContractModalLabel" style="display: block; background-color: rgba(0,0,0,0.5);" aria-modal="true">
+        $1$<div class="modal fade show" id="activeContractModal" tabindex="-1" role="dialog" aria-labelledby="activeContractModalLabel" style="display: block; background-color: rgba(0,0,0,0.5);" aria-modal="true">
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -30,7 +30,7 @@
                     </div>
                 </div>
             </div>
-        </div>*@
+        </div>#1#
     }
     else
     {
@@ -81,4 +81,4 @@
         document.body.classList.add('modal-open');
         document.body.style.overflow = 'hidden';
     </script>
-}
+}*@

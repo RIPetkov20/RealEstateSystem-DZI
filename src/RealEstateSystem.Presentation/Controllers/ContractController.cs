@@ -15,6 +15,7 @@ using RealEstateSystem.Presentation.Models;
 using RealEstateSystem.Services.Contract.Contract;
 using RealEstateSystem.Services.Contract.Internal;
 using RealEstateSystem.Services.Contract.Models;
+using RealEstateSystem.Services.Property.Contract;
 
 namespace RealEstateSystem.Presentation.Controllers;
 
@@ -22,225 +23,192 @@ namespace RealEstateSystem.Presentation.Controllers;
 public class ContractController : Controller
 {
     private readonly IContractService contractService;
-    private readonly RealEstateDbContext context;
+    private readonly IPropertyService propertyService;
 
-    public ContractController(IContractService contractService, RealEstateDbContext context)
+    public ContractController(
+        IContractService contractService,
+        IPropertyService propertyService)
     {
         this.contractService = contractService;
-        this.context = context;
+        this.propertyService = propertyService;
     }
 
-    [HttpGet]
-    [Route("/contractsIndex")]
+    // GET: Contracts
+    [HttpGet("contract/index")]
     public async Task<IActionResult> Index()
     {
-        var contracts = await this.contractService.GetAllContractsAsync();
-
-        var viewModel = contracts.Select(c => new ContractDetailsViewModel
-        {
-            Id = c.Id,
-            PropertyId = c.PropertyId,
-            ContractDate = c.ContractDate,
-            ExpiryDate = c.ExpiryDate,
-            ContractTypeId = c.ContractTypeId,
-            ContractTypeName = c.ContractTypeName,
-            CounterpartyName = c.CounterpartyName,
-            CounterpartyContact = c.CounterpartyContact,
-        }).ToList();
-
-        return this.View("ContractsIndex", viewModel);
+        var contracts = await this.contractService.GetAllAsync();
+        return this.View(contracts);
     }
 
-    // GET: Contract/Details/5
-    [HttpGet]
-    [Route("/contractDetails/{id}")]
+    // GET: Contracts/Details/5
+    [HttpGet("contract/details")]
     public async Task<IActionResult> Details(int id)
     {
-        // Get the service DTO.
-        var serviceModel = await this.contractService.GetContractByIdAsync(id);
-        if (serviceModel == null)
+        var exists = await this.contractService.ExistsAsync(id);
+        if (!exists)
         {
             return this.NotFound();
         }
 
-        // Map the service model to the view model.
-        var viewModel = new ContractDetailsViewModel
+        var contract = await this.contractService.GetByIdAsync(id);
+        return this.View(contract);
+    }
+
+    // GET: Contracts/Create
+    [HttpGet("contract/create")]
+    public async Task<IActionResult> Create(int? propertyId = null)
+    {
+        await this.PrepareViewDataForFormAsync(propertyId);
+
+        var model = new ContractFormModel
         {
-            Id = serviceModel.Id,
-            PropertyId = serviceModel.PropertyId,
-            ContractDate = serviceModel.ContractDate,
-            ExpiryDate = serviceModel.ExpiryDate,
-            ContractTypeId = serviceModel.ContractTypeId,
-            ContractTypeName = serviceModel.ContractTypeName,
-            CounterpartyName = serviceModel.CounterpartyName,
-            CounterpartyContact = serviceModel.CounterpartyContact,
+            ContractDate = DateTime.Today,
+            Client = new ClientModel(),
+            LandlordOrSeller = new LandlordOrSellerModel(),
         };
 
-        return this.View("ContractDetails", viewModel);
-    }
-
-    // GET: Contract/Create?propertyId=5
-    [HttpGet("/createContract")]
-    public async Task<IActionResult> Create(int propertyId)
-    {
-        bool hasActiveContract = await this.context.Contracts
-            .AnyAsync(c => c.PropertyId == propertyId && c.ExpiryDate > DateTime.UtcNow);
-
-        if (hasActiveContract)
+        if (propertyId.HasValue)
         {
-            // Store the error message in TempData
-            this.TempData["ContractError"] = "Имате съществуващ договор за този имот, който не е изтекъл.";
-            return this.RedirectToAction("Index", "Property"); // Redirect back to properties table
+            model.PropertyId = propertyId.Value;
         }
 
-        var property = await this.context.Properties.FindAsync(propertyId);
-        if (property == null)
-        {
-            return this.NotFound();
-        }
-
-        this.ViewBag.Property = property;
-        this.ViewBag.ContractTypes = await this.context.ContractTypes.ToListAsync();
-
-        return this.View("CreateContract", new ContractDetailsViewModel { PropertyId = propertyId });
+        return this.View(model);
     }
 
-    // POST: Contract/Create
-    [HttpPost("/createContract")]
+    // POST: Contracts/Create
+    [HttpPost("contract/create")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(ContractDetailsViewModel viewModel)
+    public async Task<IActionResult> Create(ContractFormModel model)
     {
-        var activeContract = await this.context.Contracts
-            .Where(c => c.PropertyId == viewModel.PropertyId && c.ExpiryDate > DateTime.Now)
-            .FirstOrDefaultAsync();
-
-        if (activeContract != null)
+        if (!this.ModelState.IsValid)
         {
-            // If active contract exists, redirect back to GET with proper error
-            var property = await this.context.Properties.FindAsync(viewModel.PropertyId);
-            if (property == null)
-            {
-                return this.NotFound();
-            }
-
-            this.ViewBag.ActiveContract = activeContract;
-            this.ViewBag.Property = property;
-            return this.View("CreateContract", viewModel);
+            await this.PrepareViewDataForFormAsync(model.PropertyId);
+            return this.View(model);
         }
 
-        if (this.ModelState.IsValid)
+        try
         {
-            // Map view model to service model.
-            var serviceModel = new ContractModel
-            {
-                // Note: Id is not set since it's new.
-                PropertyId = viewModel.PropertyId,
-                ContractDate = viewModel.ContractDate,
-                ExpiryDate = viewModel.ExpiryDate,
-                ContractTypeId = viewModel.ContractTypeId,
-                CounterpartyName = viewModel.CounterpartyName,
-                CounterpartyContact = viewModel.CounterpartyContact,
-            };
-
-            await this.contractService.CreateContractAsync(serviceModel);
-            return this.RedirectToAction("Index", "Property", new { id = viewModel.PropertyId });
+            await this.contractService.CreateAsync(model);
+            return this.RedirectToAction(nameof(this.Index));
         }
-
-        this.ViewBag.ContractTypes = await this.context.ContractTypes.ToListAsync();
-        return this.View("CreateContract", viewModel);
+        catch (Exception ex)
+        {
+            this.ModelState.AddModelError(string.Empty, $"Error creating contract: {ex.Message}");
+            await this.PrepareViewDataForFormAsync(model.PropertyId);
+            return this.View(model);
+        }
     }
 
-    // GET: Contract/Edit/5
-    [HttpGet("/editContract/{id}")]
+    // GET: Contracts/Edit/5
+    [HttpGet("contract/edit/{id}")]
     public async Task<IActionResult> Edit(int id)
     {
-        var serviceModel = await this.contractService.GetContractByIdAsync(id);
-        if (serviceModel == null)
+        var exists = await this.contractService.ExistsAsync(id);
+        if (!exists)
         {
             return this.NotFound();
         }
 
-        // Map service model to view model.
-        var viewModel = new ContractDetailsViewModel
+        var contractDetails = await this.contractService.GetByIdAsync(id);
+
+        var model = new ContractFormModel
         {
-            Id = serviceModel.Id,
-            PropertyId = serviceModel.PropertyId,
-            ContractDate = serviceModel.ContractDate,
-            ExpiryDate = serviceModel.ExpiryDate,
-            ContractTypeId = serviceModel.ContractTypeId,
-            ContractTypeName = serviceModel.ContractTypeName,
-            CounterpartyName = serviceModel.CounterpartyName,
-            CounterpartyContact = serviceModel.CounterpartyContact,
+            PropertyId = contractDetails.PropertyId,
+            ContractDate = contractDetails.ContractDate,
+            StartDate = contractDetails.StartDate,
+            ExpiryDate = contractDetails.ExpiryDate,
+            ContractTypeId = contractDetails.ContractTypeId,
+            MonthlyRent = contractDetails.MonthlyRent,
+            SecurityDeposit = contractDetails.SecurityDeposit,
+            FinalPriceOrRent = contractDetails.FinalPriceOrRent,
+            PaymentTerms = contractDetails.PaymentTerms,
+            AdditionalConditions = contractDetails.AdditionalConditions,
+            Client = contractDetails.Client,
+            LandlordOrSeller = contractDetails.LandlordOrSeller,
         };
 
-        this.ViewBag.ContractTypes = await this.context.ContractTypes.ToListAsync();
-        return this.View("EditContract", viewModel);
+        await this.PrepareViewDataForFormAsync(model.PropertyId);
+        return this.View(model);
     }
 
-    // POST: Contract/Edit/5
-    [HttpPost("/editContract/{id}")]
+    // POST: Contracts/Edit/5
+    [HttpPost("contract/edit/{id}")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, ContractDetailsViewModel viewModel)
+    public async Task<IActionResult> Edit(int id, ContractFormModel model)
     {
-        if (id != viewModel.Id)
+        var exists = await this.contractService.ExistsAsync(id);
+        if (!exists)
         {
             return this.NotFound();
         }
 
-        if (this.ModelState.IsValid)
+        if (!this.ModelState.IsValid)
         {
-            // Map view model to service model.
-            var serviceModel = new ContractModel
-            {
-                Id = viewModel.Id,
-                PropertyId = viewModel.PropertyId,
-                ContractDate = viewModel.ContractDate,
-                ExpiryDate = viewModel.ExpiryDate,
-                ContractTypeId = viewModel.ContractTypeId,
-                CounterpartyName = viewModel.CounterpartyName,
-                CounterpartyContact = viewModel.CounterpartyContact,
-            };
-
-            await this.contractService.UpdateContractAsync(serviceModel);
-            return this.RedirectToAction("Details", new { id = viewModel.Id });
+            await this.PrepareViewDataForFormAsync(model.PropertyId);
+            return this.View(model);
         }
 
-        this.ViewBag.ContractTypes = await this.context.ContractTypes.ToListAsync();
-        return this.View(viewModel);
+        try
+        {
+            await this.contractService.UpdateAsync(id, model);
+            return this.RedirectToAction(nameof(this.Index));
+        }
+        catch (Exception ex)
+        {
+            this.ModelState.AddModelError(string.Empty, $"Error updating contract: {ex.Message}");
+            await this.PrepareViewDataForFormAsync(model.PropertyId);
+            return this.View(model);
+        }
     }
 
-    // GET: Contract/Delete/5
-    [HttpGet("/Delete/{id}")]
+    // GET: Contracts/Delete/5
+    [HttpGet("contract/delete/{id}")]
     public async Task<IActionResult> Delete(int id)
     {
-        var serviceModel = await this.contractService.GetContractByIdAsync(id);
-        if (serviceModel == null)
+        var exists = await this.contractService.ExistsAsync(id);
+        if (!exists)
         {
             return this.NotFound();
         }
 
-        // Map service model to view model.
-        var viewModel = new ContractDetailsViewModel
-        {
-            Id = serviceModel.Id,
-            PropertyId = serviceModel.PropertyId,
-            ContractDate = serviceModel.ContractDate,
-            ExpiryDate = serviceModel.ExpiryDate,
-            ContractTypeId = serviceModel.ContractTypeId,
-            ContractTypeName = serviceModel.ContractTypeName,
-            CounterpartyName = serviceModel.CounterpartyName,
-            CounterpartyContact = serviceModel.CounterpartyContact,
-        };
-
-        return this.View(viewModel);
+        var contract = await this.contractService.GetByIdAsync(id);
+        return this.View(contract);
     }
 
-    // POST: Contract/Delete/5
-    [HttpPost("/Delete/{id}")]
+    // POST: Contracts/Delete/5
+    [HttpPost("contract/delete/{id}")]
+    [ActionName("Delete")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DeleteConfirmed(int id)
     {
-        await this.contractService.DeleteContractAsync(id);
-        return this.RedirectToAction("Index", "Property");
+        var exists = await this.contractService.ExistsAsync(id);
+        if (!exists)
+        {
+            return this.NotFound();
+        }
+
+        try
+        {
+            await this.contractService.DeleteAsync(id);
+            return this.RedirectToAction(nameof(this.Index));
+        }
+        catch (Exception ex)
+        {
+            this.ModelState.AddModelError(string.Empty, $"Error deleting contract: {ex.Message}");
+            var contract = await this.contractService.GetByIdAsync(id);
+            return this.View(contract);
+        }
+    }
+
+    private async Task PrepareViewDataForFormAsync(int? propertyId = null)
+    {
+        // Get contract types
+        var contractTypes = await this.contractService.GetContractTypesAsync();
+        this.ViewData["ContractTypeId"] = new SelectList(contractTypes, "Id", "Name");
+
+        // Get available properties for the current user
+        var properties = await this.propertyService.GetAllForDropdownAsync();
+        this.ViewData["PropertyId"] = new SelectList(properties, "Id", "Name", propertyId);
     }
 }

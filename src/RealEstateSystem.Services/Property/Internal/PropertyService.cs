@@ -252,7 +252,7 @@ internal class PropertyService : IPropertyService
 
     public async Task UpdatePropertyAsync(Models.Property propertyModel, List<IFormFile>? newImageFiles, List<string>? imagesToRemove)
     {
-        var userId = this.GetCurrentUserId();
+        //var userId = this.GetCurrentUserId();
 
         var property = await this.context.Properties
             .Include(p => p.PropertyImages)
@@ -367,6 +367,23 @@ internal class PropertyService : IPropertyService
         }
 
         return StandardResult.UnsuccessfulResult("Error during deleting course");
+    }
+
+    public async Task<IEnumerable<PropertyDropdownModel>> GetAllForDropdownAsync()
+    {
+        var userId = this.GetCurrentUserId();
+
+        var properties = await this.context.Properties
+            .Where(p => p.UserId == userId)
+            .OrderBy(p => p.Name)
+            .Select(p => new PropertyDropdownModel
+            {
+                Id = p.Id,
+                Name = p.Name,
+            })
+            .ToListAsync();
+
+        return properties;
     }
 
     private Guid GetCurrentUserId()

@@ -8,11 +8,11 @@ namespace RealEstateSystem.Services.Contract.Contract;
 
 public interface IContractService
 {
-    Task<List<ContractModel>> GetAllContractsAsync();
-    Task CreateContractAsync(ContractModel model);
-    Task UpdateContractAsync(ContractModel model);
-    Task DeleteContractAsync(int contractId);
-    Task<ContractModel?> GetContractByIdAsync(int contractId);
-    /*Task<IEnumerable<ContractModel>> GetContractsByUserIdAsync(Guid userId);*/
-    Task<List<ContractModel>> GetContractsByPropertyIdAsync(int propertyId);
+    Task<IEnumerable<ContractListingModel>> GetAllAsync();
+    Task<ContractDetailsModel> GetByIdAsync(int id);
+    Task<int> CreateAsync(ContractFormModel model);
+    Task UpdateAsync(int id, ContractFormModel model);
+    Task DeleteAsync(int id);
+    Task<bool> ExistsAsync(int id);
+    Task<IEnumerable<ContractTypeModel>> GetContractTypesAsync();
 }

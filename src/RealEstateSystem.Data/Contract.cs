@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -15,6 +16,9 @@ public class Contract
 
     // The date the contract is signed
     public DateTime ContractDate { get; set; }
+    public DateTime? StartDate { get; set; } // both rental and sale
+    public decimal? MonthlyRent { get; set; }
+    public decimal? SecurityDeposit { get; set; }
 
     // Optional expiry date (for rentals, etc.)
     public DateTime? ExpiryDate { get; set; }
@@ -24,15 +28,26 @@ public class Contract
     [ForeignKey("ContractTypeId")]
     public ContractType? ContractType { get; set; }
 
-    // Extra fields (buyer/renter details)
-    [Column(TypeName = "nvarchar(MAX)")]
-    public string? CounterpartyName { get; set; }
-    [Column(TypeName = "nvarchar(MAX)")]
-    public string? CounterpartyContact { get; set; }
+    // Foreign key for Client details
+    public int? ClientId { get; set; }
+    [ForeignKey("ClientId")]
+    public Client? Client { get; set; }
 
-    // The current status of the contract
-    public int? ContractStatusId { get; set; }
-    public ContractStatus? ContractStatus { get; set; }
-    public Guid UserId { get; set; } // Foreign key to ApplicationUser
+    // Foreign key for Landlord or Renter details
+    public int? LandlordOrSellerId { get; set; }
+    [ForeignKey("LandlordOrSellerId")]
+    public LandlordOrSeller? LandlordOrSeller { get; set; }
+
+    public decimal FinalPriceOrRent { get; set; }
+
+    // Foreign key to ApplicationUser
+    public Guid UserId { get; set; }
     public ApplicationUser? User { get; set; }
+
+    [Column(TypeName = "nvarchar(MAX)")]
+    public string? PaymentTerms { get; set; }
+
+    [Column(TypeName = "nvarchar(MAX)")]
+    public string? AdditionalConditions { get; set; }
+    public DateTime? UpdatedAt { get; set; }
 }

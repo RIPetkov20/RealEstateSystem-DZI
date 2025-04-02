@@ -23,6 +23,10 @@ public class RealEstateDbContext : IdentityDbContext<ApplicationUser, Applicatio
     public DbSet<PropertyImage> PropertyImages { get; set; }
     public DbSet<ContractStatus> ContractStatuses { get; set; }
     public DbSet<ContractType> ContractTypes { get; set; }
+    public DbSet<PartyType> PartyTypes { get; set; }
+    public DbSet<Client> Clients { get; set; }
+    public DbSet<LandlordOrSeller> LandlordOrSellers { get; set; }
+    public DbSet<PropertyStatus> PropertyStatuses { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -63,14 +67,25 @@ public class RealEstateDbContext : IdentityDbContext<ApplicationUser, Applicatio
             b.ToTable("UserTokens");
         });
         modelBuilder.Entity<Property>()
-            .HasOne(p => p.User)
-            .WithMany()
-            .HasForeignKey(p => p.UserId)
-            .OnDelete(DeleteBehavior.Restrict);
-        // Configure Contract-User relationship
+            .HasMany(p => p.Contracts)
+            .WithOne(c => c.Property)
+            .HasForeignKey(c => c.PropertyId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // Add seed data for PropertyStatus
+        modelBuilder.Entity<PropertyStatus>().HasData(
+            new PropertyStatus { Id = 1, Name = "Available" },
+            new PropertyStatus { Id = 2, Name = "Rented" },
+            new PropertyStatus { Id = 3, Name = "Sold" });
+
+        // Add seed data for ContractType
+        modelBuilder.Entity<ContractType>().HasData(
+            new ContractType { Id = 1, Name = "Rent" },
+            new ContractType { Id = 2, Name = "Sale" });
+
         modelBuilder.Entity<Contract>()
-            .HasOne(c => c.User)
-            .WithMany()
+            .HasOne(c => c.User) // Ensure Contract has a User reference
+            .WithMany(u => u.Contracts) // Ensure User has many Contracts
             .HasForeignKey(c => c.UserId)
             .OnDelete(DeleteBehavior.Restrict);
     }
