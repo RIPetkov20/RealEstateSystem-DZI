@@ -366,7 +366,7 @@ internal class PropertyService : IPropertyService
             return StandardResult.SuccessfulResult();
         }
 
-        return StandardResult.UnsuccessfulResult("Error during deleting course");
+        return StandardResult.UnsuccessfulResult("Error during deleting property");
     }
 
     public async Task<IEnumerable<PropertyDropdownModel>> GetAllForDropdownAsync()

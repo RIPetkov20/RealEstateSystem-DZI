@@ -252,6 +252,9 @@ namespace RealEstateSystem.Data.Migrations
                     b.Property<string>("IdentificationNumber")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsLegalEntity")
+                        .HasColumnType("bit");
+
                     b.Property<string>("IssuedBy")
                         .HasColumnType("nvarchar(MAX)");
 
@@ -263,6 +266,12 @@ namespace RealEstateSystem.Data.Migrations
 
                     b.Property<int?>("PhoneNumber")
                         .HasColumnType("int");
+
+                    b.Property<string>("RepresentativeOfficeName")
+                        .HasColumnType("nvarchar(MAX)");
+
+                    b.Property<string>("UIC")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -454,6 +463,9 @@ namespace RealEstateSystem.Data.Migrations
                     b.Property<string>("IdentificationNumber")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsLegalEntity")
+                        .HasColumnType("bit");
+
                     b.Property<string>("IssuedBy")
                         .HasColumnType("nvarchar(MAX)");
 
@@ -465,6 +477,12 @@ namespace RealEstateSystem.Data.Migrations
 
                     b.Property<int?>("PhoneNumber")
                         .HasColumnType("int");
+
+                    b.Property<string>("RepresentativeOfficeName")
+                        .HasColumnType("nvarchar(MAX)");
+
+                    b.Property<string>("UIC")
+                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 

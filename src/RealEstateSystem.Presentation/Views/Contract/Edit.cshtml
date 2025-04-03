@@ -1,4 +1,4 @@
-@model RealEstateSystem.Services.Contract.Models.ContractFormModel
+@model RealEstateSystem.Presentation.Models.ContractFormViewModel
 
 @{
 ViewData["Title"] = "Edit Contract";
@@ -7,7 +7,7 @@ ViewData["Title"] = "Edit Contract";
 <div class="container">
     <h1>@ViewData["Title"]</h1>
 
-    <form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <form asp-action="Edit" method="post">
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
         <div class="card mb-4">
@@ -88,37 +88,24 @@ ViewData["Title"] = "Edit Contract";
         </div>
 
         <div class="row">
+            <!-- Client Information -->
             <div class="col-md-6">
                 <div class="card mb-4">
                     <div class="card-header">
                         <h4>Client Information</h4>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="clientIsLegalEntity" asp-for="Client!.IsLegalEntity">
+                            <label class="form-check-label" for="clientIsLegalEntity">Is Legal Entity (Business)</label>
+                        </div>
                     </div>
                     <div class="card-body">
                         <input type="hidden" asp-for="Client!.Id" />
+
+                        <!-- Common fields for both natural persons and legal entities -->
                         <div class="form-group">
                             <label asp-for="Client!.Name" class="control-label">Name</label>
                             <input asp-for="Client!.Name" class="form-control" />
                             <span asp-validation-for="Client!.Name" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="Client!.IdentificationNumber" class="control-label">Identification Number</label>
-                            <input asp-for="Client!.IdentificationNumber" class="form-control" />
-                            <span asp-validation-for="Client!.IdentificationNumber" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="Client!.IdCardNumber" class="control-label">ID Card Number</label>
-                            <input asp-for="Client!.IdCardNumber" class="form-control" type="number" />
-                            <span asp-validation-for="Client!.IdCardNumber" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="Client!.IssuedOn" class="control-label">Issued On</label>
-                            <input asp-for="Client!.IssuedOn" class="form-control" type="date" />
-                            <span asp-validation-for="Client!.IssuedOn" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="Client!.IssuedBy" class="control-label">Issued By</label>
-                            <input asp-for="Client!.IssuedBy" class="form-control" />
-                            <span asp-validation-for="Client!.IssuedBy" class="text-danger"></span>
                         </div>
                         <div class="form-group">
                             <label asp-for="Client!.Address" class="control-label">Address</label>
@@ -130,41 +117,66 @@ ViewData["Title"] = "Edit Contract";
                             <input asp-for="Client!.PhoneNumber" class="form-control" type="number" />
                             <span asp-validation-for="Client!.PhoneNumber" class="text-danger"></span>
                         </div>
+
+                        <!-- Natural person fields -->
+                        <div id="clientNaturalPersonFields">
+                            <div class="form-group">
+                                <label asp-for="Client!.IdentificationNumber" class="control-label">Identification Number</label>
+                                <input asp-for="Client!.IdentificationNumber" class="form-control" />
+                                <span asp-validation-for="Client!.IdentificationNumber" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Client!.IdCardNumber" class="control-label">ID Card Number</label>
+                                <input asp-for="Client!.IdCardNumber" class="form-control" type="number" />
+                                <span asp-validation-for="Client!.IdCardNumber" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Client!.IssuedOn" class="control-label">Issued On</label>
+                                <input asp-for="Client!.IssuedOn" class="form-control" type="date" />
+                                <span asp-validation-for="Client!.IssuedOn" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Client!.IssuedBy" class="control-label">Issued By</label>
+                                <input asp-for="Client!.IssuedBy" class="form-control" />
+                                <span asp-validation-for="Client!.IssuedBy" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Legal entity fields -->
+                        <div id="clientLegalEntityFields" style="display: none;">
+                            <div class="form-group">
+                                <label asp-for="Client!.UIC" class="control-label">UIC (Unique Identification Code)</label>
+                                <input asp-for="Client!.UIC" class="form-control" />
+                                <span asp-validation-for="Client!.UIC" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="Client!.RepresentativeOfficeName" class="control-label">Representative Office Name</label>
+                                <input asp-for="Client!.RepresentativeOfficeName" class="form-control" />
+                                <span asp-validation-for="Client!.RepresentativeOfficeName" class="text-danger"></span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
+            <!-- Landlord/Seller Information -->
             <div class="col-md-6">
                 <div class="card mb-4">
                     <div class="card-header">
                         <h4>Landlord/Seller Information</h4>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="landlordIsLegalEntity" asp-for="LandlordOrSeller!.IsLegalEntity">
+                            <label class="form-check-label" for="landlordIsLegalEntity">Is Legal Entity (Business)</label>
+                        </div>
                     </div>
                     <div class="card-body">
                         <input type="hidden" asp-for="LandlordOrSeller!.Id" />
+
+                        <!-- Common fields for both natural persons and legal entities -->
                         <div class="form-group">
                             <label asp-for="LandlordOrSeller!.Name" class="control-label">Name</label>
                             <input asp-for="LandlordOrSeller!.Name" class="form-control" />
                             <span asp-validation-for="LandlordOrSeller!.Name" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="LandlordOrSeller!.IdentificationNumber" class="control-label">Identification Number</label>
-                            <input asp-for="LandlordOrSeller!.IdentificationNumber" class="form-control" />
-                            <span asp-validation-for="LandlordOrSeller!.IdentificationNumber" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="LandlordOrSeller!.IdCardNumber" class="control-label">ID Card Number</label>
-                            <input asp-for="LandlordOrSeller!.IdCardNumber" class="form-control" type="number" />
-                            <span asp-validation-for="LandlordOrSeller!.IdCardNumber" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="LandlordOrSeller!.IssuedOn" class="control-label">Issued On</label>
-                            <input asp-for="LandlordOrSeller!.IssuedOn" class="form-control" type="date" />
-                            <span asp-validation-for="LandlordOrSeller!.IssuedOn" class="text-danger"></span>
-                        </div>
-                        <div class="form-group">
-                            <label asp-for="LandlordOrSeller!.IssuedBy" class="control-label">Issued By</label>
-                            <input asp-for="LandlordOrSeller!.IssuedBy" class="form-control" />
-                            <span asp-validation-for="LandlordOrSeller!.IssuedBy" class="text-danger"></span>
                         </div>
                         <div class="form-group">
                             <label asp-for="LandlordOrSeller!.Address" class="control-label">Address</label>
@@ -175,6 +187,44 @@ ViewData["Title"] = "Edit Contract";
                             <label asp-for="LandlordOrSeller!.PhoneNumber" class="control-label">Phone Number</label>
                             <input asp-for="LandlordOrSeller!.PhoneNumber" class="form-control" type="number" />
                             <span asp-validation-for="LandlordOrSeller!.PhoneNumber" class="text-danger"></span>
+                        </div>
+
+                        <!-- Natural person fields -->
+                        <div id="landlordNaturalPersonFields">
+                            <div class="form-group">
+                                <label asp-for="LandlordOrSeller!.IdentificationNumber" class="control-label">Identification Number</label>
+                                <input asp-for="LandlordOrSeller!.IdentificationNumber" class="form-control" />
+                                <span asp-validation-for="LandlordOrSeller!.IdentificationNumber" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="LandlordOrSeller!.IdCardNumber" class="control-label">ID Card Number</label>
+                                <input asp-for="LandlordOrSeller!.IdCardNumber" class="form-control" type="number" />
+                                <span asp-validation-for="LandlordOrSeller!.IdCardNumber" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="LandlordOrSeller!.IssuedOn" class="control-label">Issued On</label>
+                                <input asp-for="LandlordOrSeller!.IssuedOn" class="form-control" type="date" />
+                                <span asp-validation-for="LandlordOrSeller!.IssuedOn" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="LandlordOrSeller!.IssuedBy" class="control-label">Issued By</label>
+                                <input asp-for="LandlordOrSeller!.IssuedBy" class="form-control" />
+                                <span asp-validation-for="LandlordOrSeller!.IssuedBy" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <!-- Legal entity fields -->
+                        <div id="landlordLegalEntityFields" style="display: none;">
+                            <div class="form-group">
+                                <label asp-for="LandlordOrSeller!.UIC" class="control-label">UIC (Unique Identification Code)</label>
+                                <input asp-for="LandlordOrSeller!.UIC" class="form-control" />
+                                <span asp-validation-for="LandlordOrSeller!.UIC" class="text-danger"></span>
+                            </div>
+                            <div class="form-group">
+                                <label asp-for="LandlordOrSeller!.RepresentativeOfficeName" class="control-label">Representative Office Name</label>
+                                <input asp-for="LandlordOrSeller!.RepresentativeOfficeName" class="form-control" />
+                                <span asp-validation-for="LandlordOrSeller!.RepresentativeOfficeName" class="text-danger"></span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -207,7 +257,33 @@ ViewData["Title"] = "Edit Contract";
             }
         });
 
-        // Trigger change event on page load to set initial state
+        // Show/hide client fields based on entity type
+        $("#clientIsLegalEntity").change(function() {
+            if ($(this).is(":checked")) {
+                $("#clientNaturalPersonFields").hide();
+                $("#clientLegalEntityFields").show();
+            } else {
+                $("#clientNaturalPersonFields").show();
+                $("#clientLegalEntityFields").hide();
+            }
+        });
+
+        // Show/hide landlord fields based on entity type
+        $("#landlordIsLegalEntity").change(function() {
+            if ($(this).is(":checked")) {
+                $("#landlordNaturalPersonFields").hide();
+                $("#landlordLegalEntityFields").show();
+            } else {
+                $("#landlordNaturalPersonFields").show();
+                $("#landlordLegalEntityFields").hide();
+            }
+        });
+
+        // Initialize based on initial state
+        $("#clientIsLegalEntity").trigger("change");
+        $("#landlordIsLegalEntity").trigger("change");
+
+        // Trigger change event on page load to set initial state for contract type
         $("#ContractTypeId").trigger("change");
     });
 </script>

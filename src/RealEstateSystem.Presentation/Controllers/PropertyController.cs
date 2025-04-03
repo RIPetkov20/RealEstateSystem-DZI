@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
-using AutoMapper;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
@@ -399,57 +398,7 @@ public class PropertyController : Controller
             return this.View(viewModel);
         }
 
-        /*[HttpGet("delete")]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var property = await this.propertyService.GetPropertyByIdAsync(id);
-            if (property == null)
-            {
-                return this.NotFound();
-            }
-
-            var viewModel = new PropertyViewModel
-                {
-                    Id = property.Id,
-                    Name = property.Name,
-                    Space = property.Space,
-                    ConstructionTypeId = property.ConstructionTypeId,
-                    ConstructionTypeName = property.ConstructionTypeName,
-                    YearOfConstruction = property.YearOfConstruction,
-                    DegreeOfCompletionId = property.DegreeOfCompletionId,
-                    FloorId = property.FloorId,
-                    FloorName = property.FloorName,
-                    FloorNumber = property.FloorNumber,
-                    Yard = property.Yard,
-                    Description = property.Description,
-                    PropertyTypeId = property.PropertyTypeId,
-                    PropertyTypeName = property.PropertyTypeName,
-                    Location = property.Location,
-                    LocationLat = property.LocationLat,
-                    LocationLng = property.LocationLng,
-                    Owner = property.Owner,
-                    Price = property.Price!.Value,
-                    IsForRent = property.IsForRent,
-                    IsForSale = property.IsForSale,
-                    Furnished = property.Furnished,
-                    Unfurnished = property.Unfurnished,
-                    SeaPanorama = property.SeaPanorama,
-                    MountainPanorama = property.MountainPanorama,
-                    GarageOrParkingSpace = property.GarageOrParkingSpace,
-                    AfterRepair = property.AfterRepair,
-                    ForRepair = property.ForRepair,
-                    InAClosedComplex = property.InAClosedComplex,
-                    Gasified = property.Gasified,
-                };
-
-            return this.View(viewModel);
-        }*/
-        /*public IActionResult CreateContract(int id)
-        {
-            return this.RedirectToAction("Create1", "Contract", new { propertyId = id });
-        }*/
-
-        [HttpDelete("{id}")]
+        [HttpDelete("property/{id}")]
         public async Task<IActionResult> ConfirmDelete(int id)
         {
             return this.Ok(await this.propertyService.DeletePropertyAsync(id));

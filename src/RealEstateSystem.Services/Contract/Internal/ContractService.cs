@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
+using Essentials.Results;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using RealEstateSystem.Data;
@@ -211,7 +212,7 @@ internal class ContractService : IContractService
         await this.context.SaveChangesAsync();
     }
 
-    public async Task DeleteAsync(int id)
+    /*public async Task DeleteAsync(int id)
     {
         var userId = this.GetCurrentUserId();
 
@@ -236,6 +237,34 @@ internal class ContractService : IContractService
 
         this.context.Contracts.Remove(contract);
         await this.context.SaveChangesAsync();
+    }*/
+
+    public async Task<StandardResult> DeleteAsync(int id)
+    {
+        var userId = this.GetCurrentUserId();
+
+        var contract = await this.context.Contracts
+            .Where(c => c.Id == id && c.UserId == userId)
+            .FirstOrDefaultAsync();
+
+        if (contract != null)
+        {
+            // Update property status back to Available (assuming Id=1)
+            var property = await this.context.Properties
+                .Where(p => p.Id == contract.PropertyId && p.UserId == userId)
+                .FirstOrDefaultAsync();
+
+            if (property != null)
+            {
+                property.PropertyStatusId = 1; // Available status
+            }
+
+            this.context.Contracts.Remove(contract);
+            await this.context.SaveChangesAsync();
+            return StandardResult.SuccessfulResult();
+        }
+
+        return StandardResult.UnsuccessfulResult("Error during deleting contract");
     }
 
     public async Task<bool> ExistsAsync(int id)
@@ -257,7 +286,12 @@ internal class ContractService : IContractService
 
     private async Task<Client> GetOrCreateClientAsync(ClientModel model)
     {
-        Client? client;
+        if (model == null)
+        {
+            throw new ArgumentNullException(nameof(model), "Client model cannot be null");
+        }
+
+        Client? client = null;
 
         if (model.Id > 0)
         {
@@ -266,13 +300,38 @@ internal class ContractService : IContractService
             if (client != null)
             {
                 // Update existing client
-                client.Name = model.Name;
-                client.IdentificationNumber = model.IdentificationNumber;
-                client.IdCardNumber = model.IdCardNumber;
-                client.IssuedOn = model.IssuedOn;
-                client.IssuedBy = model.IssuedBy;
-                client.Address = model.Address;
+                client.IsLegalEntity = model.IsLegalEntity;
+
+                // Common fields
+                client.Name = model.Name ?? string.Empty;
+                client.Address = model.Address ?? string.Empty;
                 client.PhoneNumber = model.PhoneNumber;
+
+                if (model.IsLegalEntity)
+                {
+                    // Update legal entity fields
+                    client.UIC = model.UIC ?? string.Empty;
+                    client.RepresentativeOfficeName = model.RepresentativeOfficeName ?? string.Empty;
+
+                    // Clear natural person fields
+                    client.IdentificationNumber = null;
+                    client.IdCardNumber = null;
+                    client.IssuedOn = null;
+                    client.IssuedBy = null;
+                }
+                else
+                {
+                    // Update natural person fields
+                    client.IdentificationNumber = model.IdentificationNumber ?? string.Empty;
+                    client.IdCardNumber = model.IdCardNumber;
+                    client.IssuedOn = model.IssuedOn;
+                    client.IssuedBy = model.IssuedBy ?? string.Empty;
+
+                    // Clear legal entity fields
+                    client.UIC = null;
+                    client.RepresentativeOfficeName = null;
+                }
+
                 return client;
             }
         }
@@ -280,14 +339,26 @@ internal class ContractService : IContractService
         // Create new client
         client = new Client
         {
-            Name = model.Name,
-            IdentificationNumber = model.IdentificationNumber,
-            IdCardNumber = model.IdCardNumber,
-            IssuedOn = model.IssuedOn,
-            IssuedBy = model.IssuedBy,
-            Address = model.Address,
+            IsLegalEntity = model.IsLegalEntity,
+            Name = model.Name ?? string.Empty,
+            Address = model.Address ?? string.Empty,
             PhoneNumber = model.PhoneNumber,
         };
+
+        if (model.IsLegalEntity)
+        {
+            // Set legal entity fields
+            client.UIC = model.UIC ?? string.Empty;
+            client.RepresentativeOfficeName = model.RepresentativeOfficeName ?? string.Empty;
+        }
+        else
+        {
+            // Set natural person fields
+            client.IdentificationNumber = model.IdentificationNumber ?? string.Empty;
+            client.IdCardNumber = model.IdCardNumber;
+            client.IssuedOn = model.IssuedOn;
+            client.IssuedBy = model.IssuedBy ?? string.Empty;
+        }
 
         await this.context.Clients.AddAsync(client);
         await this.context.SaveChangesAsync();
@@ -296,7 +367,12 @@ internal class ContractService : IContractService
 
     private async Task<LandlordOrSeller> GetOrCreateLandlordOrSellerAsync(LandlordOrSellerModel model)
     {
-        LandlordOrSeller? landlordOrSeller;
+        if (model == null)
+        {
+            throw new ArgumentNullException(nameof(model), "LandlordOrSeller model cannot be null");
+        }
+
+        LandlordOrSeller? landlordOrSeller = null;
 
         if (model.Id > 0)
         {
@@ -305,13 +381,37 @@ internal class ContractService : IContractService
             if (landlordOrSeller != null)
             {
                 // Update existing landlord/seller
-                landlordOrSeller.Name = model.Name;
-                landlordOrSeller.IdentificationNumber = model.IdentificationNumber;
-                landlordOrSeller.IdCardNumber = model.IdCardNumber;
-                landlordOrSeller.IssuedOn = model.IssuedOn;
-                landlordOrSeller.IssuedBy = model.IssuedBy;
-                landlordOrSeller.Address = model.Address;
+                landlordOrSeller.IsLegalEntity = model.IsLegalEntity;
+
+                // Common fields
+                landlordOrSeller.Name = model.Name ?? string.Empty;
+                landlordOrSeller.Address = model.Address ?? string.Empty;
                 landlordOrSeller.PhoneNumber = model.PhoneNumber;
+
+                if (model.IsLegalEntity)
+                {
+                    // Update legal entity fields
+                    landlordOrSeller.UIC = model.UIC ?? string.Empty;
+                    landlordOrSeller.RepresentativeOfficeName = model.RepresentativeOfficeName ?? string.Empty;
+
+                    // Clear natural person fields
+                    landlordOrSeller.IdentificationNumber = null;
+                    landlordOrSeller.IdCardNumber = null;
+                    landlordOrSeller.IssuedOn = null;
+                    landlordOrSeller.IssuedBy = null;
+                }
+                else
+                {
+                    landlordOrSeller!.IdentificationNumber = model.IdentificationNumber ?? string.Empty;
+                    landlordOrSeller.IdCardNumber = model.IdCardNumber;
+                    landlordOrSeller.IssuedOn = model.IssuedOn;
+                    landlordOrSeller.IssuedBy = model.IssuedBy ?? string.Empty;
+
+                    // Clear legal entity fields
+                    landlordOrSeller.UIC = null;
+                    landlordOrSeller.RepresentativeOfficeName = null;
+                }
+
                 return landlordOrSeller;
             }
         }
@@ -319,14 +419,26 @@ internal class ContractService : IContractService
         // Create new landlord/seller
         landlordOrSeller = new LandlordOrSeller
         {
-            Name = model.Name,
-            IdentificationNumber = model.IdentificationNumber,
-            IdCardNumber = model.IdCardNumber,
-            IssuedOn = model.IssuedOn,
-            IssuedBy = model.IssuedBy,
-            Address = model.Address,
+            IsLegalEntity = model.IsLegalEntity,
+            Name = model.Name ?? string.Empty,
+            Address = model.Address ?? string.Empty,
             PhoneNumber = model.PhoneNumber,
         };
+
+        if (model.IsLegalEntity)
+        {
+            // Set legal entity fields
+            landlordOrSeller.UIC = model.UIC ?? string.Empty;
+            landlordOrSeller.RepresentativeOfficeName = model.RepresentativeOfficeName ?? string.Empty;
+        }
+        else
+        {
+            // Set natural person fields
+            landlordOrSeller.IdentificationNumber = model.IdentificationNumber ?? string.Empty;
+            landlordOrSeller.IdCardNumber = model.IdCardNumber;
+            landlordOrSeller.IssuedOn = model.IssuedOn;
+            landlordOrSeller.IssuedBy = model.IssuedBy ?? string.Empty;
+        }
 
         await this.context.LandlordOrSellers.AddAsync(landlordOrSeller);
         await this.context.SaveChangesAsync();

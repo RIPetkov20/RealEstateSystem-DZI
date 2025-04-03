@@ -24,6 +24,7 @@ public class ContractController : Controller
 {
     private readonly IContractService contractService;
     private readonly IPropertyService propertyService;
+    private readonly int pageSize = 10;
 
     public ContractController(
         IContractService contractService,
@@ -35,10 +36,40 @@ public class ContractController : Controller
 
     // GET: Contracts
     [HttpGet("contract/index")]
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(int page = 1)
     {
         var contracts = await this.contractService.GetAllAsync();
-        return this.View(contracts);
+
+        var contractList = contracts.ToList();
+        var totalItems = contractList.Count;
+
+        var pagedContracts = contracts
+            .Skip((page - 1) * this.pageSize)
+            .Take(this.pageSize)
+            .ToList();
+
+        var viewModels = pagedContracts.Select(c => new ContractIndexViewModel
+        {
+            Id = c.Id,
+            PropertyName = c.PropertyName,
+            ContractDate = c.ContractDate,
+            ExpiryDate = c.ExpiryDate,
+            ContractTypeName = c.ContractTypeName,
+            ClientName = c.ClientName,
+            FinalPriceOrRent = c.FinalPriceOrRent,
+        }).ToList();
+
+        var model = new ContractListViewModel
+        {
+            Contracts = viewModels,
+            PagingInfo = new PagingInfo
+            {
+                CurrentPage = page,
+                ItemsPerPage = this.pageSize,
+                TotalItems = totalItems,
+            },
+        };
+        return this.View(model);
     }
 
     // GET: Contracts/Details/5
@@ -51,8 +82,57 @@ public class ContractController : Controller
             return this.NotFound();
         }
 
-        var contract = await this.contractService.GetByIdAsync(id);
-        return this.View(contract);
+        var contractModel = await this.contractService.GetByIdAsync(id);
+        var viewModel = new ContractDetailsViewModel
+        {
+            Id = contractModel.Id,
+            PropertyName = contractModel.PropertyName,
+            ContractDate = contractModel.ContractDate,
+            StartDate = contractModel.StartDate,
+            ExpiryDate = contractModel.ExpiryDate,
+            ContractTypeName = contractModel.ContractTypeName,
+            MonthlyRent = contractModel.MonthlyRent,
+            SecurityDeposit = contractModel.SecurityDeposit,
+            FinalPriceOrRent = contractModel.FinalPriceOrRent,
+            PaymentTerms = contractModel.PaymentTerms,
+            AdditionalConditions = contractModel.AdditionalConditions,
+            Client = new ClientViewModel
+            {
+                Id = contractModel.Client!.Id,
+                IsLegalEntity = contractModel.Client.IsLegalEntity,
+                // Common fields
+                Name = contractModel.Client.Name,
+                Address = contractModel.Client.Address,
+                PhoneNumber = contractModel.Client.PhoneNumber,
+                // Natural person fields
+                IdentificationNumber = contractModel.Client.IdentificationNumber,
+                IdCardNumber = contractModel.Client.IdCardNumber,
+                IssuedOn = contractModel.Client.IssuedOn,
+                IssuedBy = contractModel.Client.IssuedBy,
+                // Legal entity fields
+                UIC = contractModel.Client.UIC,
+                RepresentativeOfficeName = contractModel.Client.RepresentativeOfficeName,
+            },
+            LandlordOrSeller = new LandlordOrSellerViewModel
+            {
+                Id = contractModel.LandlordOrSeller!.Id,
+                IsLegalEntity = contractModel.LandlordOrSeller.IsLegalEntity,
+                // Common fields
+                Name = contractModel.LandlordOrSeller.Name,
+                Address = contractModel.LandlordOrSeller.Address,
+                PhoneNumber = contractModel.LandlordOrSeller.PhoneNumber,
+                // Natural person fields
+                IdentificationNumber = contractModel.LandlordOrSeller.IdentificationNumber,
+                IdCardNumber = contractModel.LandlordOrSeller.IdCardNumber,
+                IssuedOn = contractModel.LandlordOrSeller.IssuedOn,
+                IssuedBy = contractModel.LandlordOrSeller.IssuedBy,
+                // Legal entity fields
+                UIC = contractModel.LandlordOrSeller.UIC,
+                RepresentativeOfficeName = contractModel.LandlordOrSeller.RepresentativeOfficeName,
+            },
+        };
+
+        return this.View(viewModel);
     }
 
     // GET: Contracts/Create
@@ -61,42 +141,111 @@ public class ContractController : Controller
     {
         await this.PrepareViewDataForFormAsync(propertyId);
 
-        var model = new ContractFormModel
+        var viewModel = new ContractFormViewModel
         {
             ContractDate = DateTime.Today,
-            Client = new ClientModel(),
-            LandlordOrSeller = new LandlordOrSellerModel(),
+            Client = new ClientViewModel
+            {
+                IsLegalEntity = false,
+            },
+            LandlordOrSeller = new LandlordOrSellerViewModel
+            {
+                IsLegalEntity = false,
+            },
         };
 
         if (propertyId.HasValue)
         {
-            model.PropertyId = propertyId.Value;
+            viewModel.PropertyId = propertyId.Value;
         }
 
-        return this.View(model);
+        return this.View(viewModel);
     }
 
     // POST: Contracts/Create
     [HttpPost("contract/create")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(ContractFormModel model)
+    public async Task<IActionResult> Create(ContractFormViewModel viewModel)
     {
         if (!this.ModelState.IsValid)
         {
-            await this.PrepareViewDataForFormAsync(model.PropertyId);
-            return this.View(model);
+            await this.PrepareViewDataForFormAsync(viewModel.PropertyId);
+            return this.View(viewModel);
         }
 
         try
         {
-            await this.contractService.CreateAsync(model);
+            // Map the view model to the service model
+            var serviceModel = new ContractFormModel
+            {
+                PropertyId = viewModel.PropertyId,
+                ContractDate = viewModel.ContractDate,
+                StartDate = viewModel.StartDate,
+                ExpiryDate = viewModel.ExpiryDate,
+                ContractTypeId = viewModel.ContractTypeId,
+                MonthlyRent = viewModel.MonthlyRent,
+                SecurityDeposit = viewModel.SecurityDeposit,
+                FinalPriceOrRent = viewModel.FinalPriceOrRent,
+                PaymentTerms = viewModel.PaymentTerms,
+                AdditionalConditions = viewModel.AdditionalConditions,
+                Client = new ClientModel
+                {
+                    Id = viewModel.Client!.Id,
+                    IsLegalEntity = viewModel.Client.IsLegalEntity,
+                    // Common fields
+                    Name = viewModel.Client.Name,
+                    Address = viewModel.Client.Address,
+                    PhoneNumber = viewModel.Client.PhoneNumber,
+                },
+                LandlordOrSeller = new LandlordOrSellerModel
+                {
+                    Id = viewModel.LandlordOrSeller!.Id,
+                    IsLegalEntity = viewModel.LandlordOrSeller.IsLegalEntity,
+                    // Common fields
+                    Name = viewModel.LandlordOrSeller.Name,
+                    Address = viewModel.LandlordOrSeller.Address,
+                    PhoneNumber = viewModel.LandlordOrSeller.PhoneNumber,
+                },
+            };
+
+            if (viewModel.Client.IsLegalEntity)
+            {
+                // Legal entity fields
+                serviceModel.Client.UIC = viewModel.Client.UIC;
+                serviceModel.Client.RepresentativeOfficeName = viewModel.Client.RepresentativeOfficeName;
+            }
+            else
+            {
+                // Natural person fields
+                serviceModel.Client.IdentificationNumber = viewModel.Client.IdentificationNumber;
+                serviceModel.Client.IdCardNumber = viewModel.Client.IdCardNumber;
+                serviceModel.Client.IssuedOn = viewModel.Client.IssuedOn;
+                serviceModel.Client.IssuedBy = viewModel.Client.IssuedBy;
+            }
+
+            if (viewModel.LandlordOrSeller.IsLegalEntity)
+            {
+                // Legal entity fields
+                serviceModel.LandlordOrSeller.UIC = viewModel.LandlordOrSeller.UIC;
+                serviceModel.LandlordOrSeller.RepresentativeOfficeName = viewModel.LandlordOrSeller.RepresentativeOfficeName;
+            }
+            else
+            {
+                // Natural person fields
+                serviceModel.LandlordOrSeller.IdentificationNumber = viewModel.LandlordOrSeller.IdentificationNumber;
+                serviceModel.LandlordOrSeller.IdCardNumber = viewModel.LandlordOrSeller.IdCardNumber;
+                serviceModel.LandlordOrSeller.IssuedOn = viewModel.LandlordOrSeller.IssuedOn;
+                serviceModel.LandlordOrSeller.IssuedBy = viewModel.LandlordOrSeller.IssuedBy;
+            }
+
+            await this.contractService.CreateAsync(serviceModel);
             return this.RedirectToAction(nameof(this.Index));
         }
         catch (Exception ex)
         {
             this.ModelState.AddModelError(string.Empty, $"Error creating contract: {ex.Message}");
-            await this.PrepareViewDataForFormAsync(model.PropertyId);
-            return this.View(model);
+            await this.PrepareViewDataForFormAsync(viewModel.PropertyId);
+            return this.View(viewModel);
         }
     }
 
@@ -110,32 +259,64 @@ public class ContractController : Controller
             return this.NotFound();
         }
 
-        var contractDetails = await this.contractService.GetByIdAsync(id);
+        var contractModel = await this.contractService.GetByIdAsync(id);
 
-        var model = new ContractFormModel
+        var viewModel = new ContractFormViewModel
         {
-            PropertyId = contractDetails.PropertyId,
-            ContractDate = contractDetails.ContractDate,
-            StartDate = contractDetails.StartDate,
-            ExpiryDate = contractDetails.ExpiryDate,
-            ContractTypeId = contractDetails.ContractTypeId,
-            MonthlyRent = contractDetails.MonthlyRent,
-            SecurityDeposit = contractDetails.SecurityDeposit,
-            FinalPriceOrRent = contractDetails.FinalPriceOrRent,
-            PaymentTerms = contractDetails.PaymentTerms,
-            AdditionalConditions = contractDetails.AdditionalConditions,
-            Client = contractDetails.Client,
-            LandlordOrSeller = contractDetails.LandlordOrSeller,
+            PropertyId = contractModel.PropertyId,
+            ContractDate = contractModel.ContractDate,
+            StartDate = contractModel.StartDate,
+            ExpiryDate = contractModel.ExpiryDate,
+            ContractTypeId = contractModel.ContractTypeId,
+            MonthlyRent = contractModel.MonthlyRent,
+            SecurityDeposit = contractModel.SecurityDeposit,
+            FinalPriceOrRent = contractModel.FinalPriceOrRent,
+            PaymentTerms = contractModel.PaymentTerms,
+            AdditionalConditions = contractModel.AdditionalConditions,
+            Client = new ClientViewModel
+            {
+                Id = contractModel.Client!.Id,
+                IsLegalEntity = contractModel.Client.IsLegalEntity,
+                // Common fields
+                Name = contractModel.Client.Name,
+                Address = contractModel.Client.Address,
+                PhoneNumber = contractModel.Client.PhoneNumber,
+                // Natural person fields
+                IdentificationNumber = contractModel.Client.IdentificationNumber,
+                IdCardNumber = contractModel.Client.IdCardNumber,
+                IssuedOn = contractModel.Client.IssuedOn,
+                IssuedBy = contractModel.Client.IssuedBy,
+                // Legal entity fields
+                UIC = contractModel.Client.UIC,
+                RepresentativeOfficeName = contractModel.Client.RepresentativeOfficeName,
+            },
+            LandlordOrSeller = new LandlordOrSellerViewModel
+            {
+                Id = contractModel.LandlordOrSeller!.Id,
+                IsLegalEntity = contractModel.LandlordOrSeller.IsLegalEntity,
+                // Common fields
+                Name = contractModel.LandlordOrSeller.Name,
+                Address = contractModel.LandlordOrSeller.Address,
+                PhoneNumber = contractModel.LandlordOrSeller.PhoneNumber,
+                // Natural person fields
+                IdentificationNumber = contractModel.LandlordOrSeller.IdentificationNumber,
+                IdCardNumber = contractModel.LandlordOrSeller.IdCardNumber,
+                IssuedOn = contractModel.LandlordOrSeller.IssuedOn,
+                IssuedBy = contractModel.LandlordOrSeller.IssuedBy,
+                // Legal entity fields
+                UIC = contractModel.LandlordOrSeller.UIC,
+                RepresentativeOfficeName = contractModel.LandlordOrSeller.RepresentativeOfficeName,
+            },
         };
 
-        await this.PrepareViewDataForFormAsync(model.PropertyId);
-        return this.View(model);
+        await this.PrepareViewDataForFormAsync(viewModel.PropertyId);
+        return this.View(viewModel);
     }
 
     // POST: Contracts/Edit/5
     [HttpPost("contract/edit/{id}")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Edit(int id, ContractFormModel model)
+    public async Task<IActionResult> Edit(int id, ContractFormViewModel viewModel)
     {
         var exists = await this.contractService.ExistsAsync(id);
         if (!exists)
@@ -145,67 +326,102 @@ public class ContractController : Controller
 
         if (!this.ModelState.IsValid)
         {
-            await this.PrepareViewDataForFormAsync(model.PropertyId);
-            return this.View(model);
+            await this.PrepareViewDataForFormAsync(viewModel.PropertyId);
+            return this.View(viewModel);
         }
 
         try
         {
-            await this.contractService.UpdateAsync(id, model);
+            // Map the view model to the service model
+            var serviceModel = new ContractFormModel
+            {
+                PropertyId = viewModel.PropertyId,
+                ContractDate = viewModel.ContractDate,
+                StartDate = viewModel.StartDate,
+                ExpiryDate = viewModel.ExpiryDate,
+                ContractTypeId = viewModel.ContractTypeId,
+                MonthlyRent = viewModel.MonthlyRent,
+                SecurityDeposit = viewModel.SecurityDeposit,
+                FinalPriceOrRent = viewModel.FinalPriceOrRent,
+                PaymentTerms = viewModel.PaymentTerms,
+                AdditionalConditions = viewModel.AdditionalConditions,
+                Client = new ClientModel
+                {
+                    Id = viewModel.Client!.Id,
+                    IsLegalEntity = viewModel.Client.IsLegalEntity,
+                    // Common fields
+                    Name = viewModel.Client.Name,
+                    Address = viewModel.Client.Address,
+                    PhoneNumber = viewModel.Client.PhoneNumber,
+                },
+                LandlordOrSeller = new LandlordOrSellerModel
+                {
+                    Id = viewModel.LandlordOrSeller!.Id,
+                    IsLegalEntity = viewModel.LandlordOrSeller.IsLegalEntity,
+                    // Common fields
+                    Name = viewModel.LandlordOrSeller.Name,
+                    Address = viewModel.LandlordOrSeller.Address,
+                    PhoneNumber = viewModel.LandlordOrSeller.PhoneNumber,
+                },
+            };
+
+            if (viewModel.Client.IsLegalEntity)
+            {
+                // Legal entity fields
+                serviceModel.Client.UIC = viewModel.Client.UIC;
+                serviceModel.Client.RepresentativeOfficeName = viewModel.Client.RepresentativeOfficeName;
+            }
+            else
+            {
+                // Natural person fields
+                serviceModel.Client.IdentificationNumber = viewModel.Client.IdentificationNumber;
+                serviceModel.Client.IdCardNumber = viewModel.Client.IdCardNumber;
+                serviceModel.Client.IssuedOn = viewModel.Client.IssuedOn;
+                serviceModel.Client.IssuedBy = viewModel.Client.IssuedBy;
+            }
+
+            if (viewModel.LandlordOrSeller.IsLegalEntity)
+            {
+                // Legal entity fields
+                serviceModel.LandlordOrSeller.UIC = viewModel.LandlordOrSeller.UIC;
+                serviceModel.LandlordOrSeller.RepresentativeOfficeName = viewModel.LandlordOrSeller.RepresentativeOfficeName;
+            }
+            else
+            {
+                // Natural person fields
+                serviceModel.LandlordOrSeller.IdentificationNumber = viewModel.LandlordOrSeller.IdentificationNumber;
+                serviceModel.LandlordOrSeller.IdCardNumber = viewModel.LandlordOrSeller.IdCardNumber;
+                serviceModel.LandlordOrSeller.IssuedOn = viewModel.LandlordOrSeller.IssuedOn;
+                serviceModel.LandlordOrSeller.IssuedBy = viewModel.LandlordOrSeller.IssuedBy;
+            }
+
+            await this.contractService.UpdateAsync(id, serviceModel);
             return this.RedirectToAction(nameof(this.Index));
         }
         catch (Exception ex)
         {
             this.ModelState.AddModelError(string.Empty, $"Error updating contract: {ex.Message}");
-            await this.PrepareViewDataForFormAsync(model.PropertyId);
-            return this.View(model);
+            await this.PrepareViewDataForFormAsync(viewModel.PropertyId);
+            return this.View(viewModel);
         }
     }
 
-    // GET: Contracts/Delete/5
-    [HttpGet("contract/delete/{id}")]
-    public async Task<IActionResult> Delete(int id)
+    [HttpDelete("contract/{id}")]
+    public async Task<IActionResult> ConfirmDelete(int id)
     {
-        var exists = await this.contractService.ExistsAsync(id);
-        if (!exists)
-        {
-            return this.NotFound();
-        }
-
-        var contract = await this.contractService.GetByIdAsync(id);
-        return this.View(contract);
-    }
-
-    // POST: Contracts/Delete/5
-    [HttpPost("contract/delete/{id}")]
-    [ActionName("Delete")]
-    [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int id)
-    {
-        var exists = await this.contractService.ExistsAsync(id);
-        if (!exists)
-        {
-            return this.NotFound();
-        }
-
-        try
-        {
-            await this.contractService.DeleteAsync(id);
-            return this.RedirectToAction(nameof(this.Index));
-        }
-        catch (Exception ex)
-        {
-            this.ModelState.AddModelError(string.Empty, $"Error deleting contract: {ex.Message}");
-            var contract = await this.contractService.GetByIdAsync(id);
-            return this.View(contract);
-        }
+        return this.Ok(await this.contractService.DeleteAsync(id));
     }
 
     private async Task PrepareViewDataForFormAsync(int? propertyId = null)
     {
-        // Get contract types
         var contractTypes = await this.contractService.GetContractTypesAsync();
-        this.ViewData["ContractTypeId"] = new SelectList(contractTypes, "Id", "Name");
+        var contractTypeViewModels = contractTypes.Select(ct => new ContractTypeViewModel
+        {
+            Id = ct.Id,
+            Name = ct.Name,
+        });
+
+        this.ViewData["ContractTypeId"] = new SelectList(contractTypeViewModels, "Id", "Name");
 
         // Get available properties for the current user
         var properties = await this.propertyService.GetAllForDropdownAsync();

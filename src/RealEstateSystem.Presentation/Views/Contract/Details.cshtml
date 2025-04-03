@@ -1,7 +1,9 @@
-@model RealEstateSystem.Services.Contract.Models.ContractDetailsModel
+@using Microsoft.AspNetCore.Html
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model RealEstateSystem.Presentation.Models.ContractDetailsViewModel
 
 @{
-    ViewData["Title"] = "Contract Details";
+ViewData["Title"] = "Contract Details";
 }
 
 <div class="container">
@@ -28,37 +30,38 @@
                     <div class="row">
                         <div class="col-md-6">
                             <dl class="row">
-                                <dt class="col-sm-4">Property:</dt>
-                                <dd class="col-sm-8">@Model.PropertyName</dd>
+                                <dt class="col-sm-4">@Html.DisplayNameFor(model => model.PropertyName):</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.PropertyName)</dd>
 
-                                <dt class="col-sm-4">Contract Type:</dt>
-                                <dd class="col-sm-8">@Model.ContractTypeName</dd>
+                                <dt class="col-sm-4">@Html.DisplayNameFor(model => model.ContractTypeName):</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.ContractTypeName)</dd>
 
-                                <dt class="col-sm-4">Contract Date:</dt>
-                                <dd class="col-sm-8">@Model.ContractDate.ToString("d")</dd>
+                                <dt class="col-sm-4">@Html.DisplayNameFor(model => model.ContractDate):</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.ContractDate)</dd>
 
-                                <dt class="col-sm-4">Start Date:</dt>
-                                <dd class="col-sm-8">@(Model.StartDate.HasValue ? Model.StartDate.Value.ToString("d") : "N/A")</dd>
+                                <dt class="col-sm-4">@Html.DisplayNameFor(model => model.StartDate):</dt>
+                                <dd class="col-sm-8">@(Model.StartDate.HasValue ? Html.DisplayFor(model => model.StartDate) : new HtmlString("N/A"))</dd>
 
-                                <dt class="col-sm-4">Expiry Date:</dt>
-                                <dd class="col-sm-8">@(Model.ExpiryDate.HasValue ? Model.ExpiryDate.Value.ToString("d") : "N/A")</dd>
+                                <dt class="col-sm-4">@Html.DisplayNameFor(model => model.ExpiryDate):</dt>
+                                <dd class="col-sm-8">@(Model.ExpiryDate.HasValue ? Html.DisplayFor(model => model.ExpiryDate) : new HtmlString("N/A"))</dd>
                             </dl>
+                        </div>
 
                         <div class="col-md-6">
                             <dl class="row">
-                                <dt class="col-sm-4">Final Price/Rent:</dt>
-                                <dd class="col-sm-8">@Model.FinalPriceOrRent.ToString("C")</dd>
+                                <dt class="col-sm-4">@Html.DisplayNameFor(model => model.FinalPriceOrRent):</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.FinalPriceOrRent)</dd>
 
                                 @if (Model.MonthlyRent.HasValue)
                                 {
-                                    <dt class="col-sm-4">Monthly Rent:</dt>
-                                    <dd class="col-sm-8">@Model.MonthlyRent.Value.ToString("C")</dd>
+                                <dt class="col-sm-4">@Html.DisplayNameFor(model => model.MonthlyRent):</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.MonthlyRent)</dd>
                                 }
 
                                 @if (Model.SecurityDeposit.HasValue)
                                 {
-                                    <dt class="col-sm-4">Security Deposit:</dt>
-                                    <dd class="col-sm-8">@Model.SecurityDeposit.Value.ToString("C")</dd>
+                                <dt class="col-sm-4">@Html.DisplayNameFor(model => model.SecurityDeposit):</dt>
+                                <dd class="col-sm-8">@Html.DisplayFor(model => model.SecurityDeposit)</dd>
                                 }
                             </dl>
                         </div>
@@ -66,34 +69,127 @@
 
                     @if (!string.IsNullOrEmpty(Model.PaymentTerms))
                     {
-                        <div class="row mt-3">
-                            <div class="col-12">
-                                <h5>Payment Terms</h5>
-                                <div class="card">
-                                    <div class="card-body">
-                                        @Model.PaymentTerms
-                                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <h5>@Html.DisplayNameFor(model => model.PaymentTerms)</h5>
+                            <div class="card">
+                                <div class="card-body">
+                                    @Model.PaymentTerms
                                 </div>
                             </div>
                         </div>
+                    </div>
                     }
 
                     @if (!string.IsNullOrEmpty(Model.AdditionalConditions))
                     {
-                        <div class="row mt-3">
-                            <div class="col-12">
-                                <h5>Additional Conditions</h5>
-                                <div class="card">
-                                    <div class="card-body">
-                                        @Model.AdditionalConditions
-                                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <h5>@Html.DisplayNameFor(model => model.AdditionalConditions)</h5>
+                            <div class="card">
+                                <div class="card-body">
+                                    @Model.AdditionalConditions
                                 </div>
                             </div>
                         </div>
+                    </div>
                     }
-</div>
-</div>
-</div>
-</div>
-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>Client Information</h4>
+                    <span class="badge @(Model.Client!.IsLegalEntity ? "bg-primary" : "bg-secondary")">
+                        @(Model.Client.IsLegalEntity ? "Legal Entity" : "Natural Person")
+                    </span>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Client!.Name):</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Client!.Name)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Client!.Address):</dt>
+                        <dd class="col-sm-8">@(String.IsNullOrEmpty(Model.Client.Address) ? "N/A" : Model.Client.Address)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Client!.PhoneNumber):</dt>
+                        <dd class="col-sm-8">@(Model.Client.PhoneNumber?.ToString() ?? "N/A")</dd>
+
+                        @if (Model.Client.IsLegalEntity)
+                        {
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Client!.UIC):</dt>
+                        <dd class="col-sm-8">@(String.IsNullOrEmpty(Model.Client.UIC) ? "N/A" : Model.Client.UIC)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Client!.RepresentativeOfficeName):</dt>
+                        <dd class="col-sm-8">@(String.IsNullOrEmpty(Model.Client.RepresentativeOfficeName) ? "N/A" : Model.Client.RepresentativeOfficeName)</dd>
+                        }
+                        else
+                        {
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Client!.IdentificationNumber):</dt>
+                        <dd class="col-sm-8">@(String.IsNullOrEmpty(Model.Client.IdentificationNumber) ? "N/A" : Model.Client.IdentificationNumber)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Client!.IdCardNumber):</dt>
+                        <dd class="col-sm-8">@(Model.Client.IdCardNumber?.ToString() ?? "N/A")</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Client!.IssuedOn):</dt>
+                        <dd class="col-sm-8">@(Model.Client.IssuedOn.HasValue ? Html.DisplayFor(model => model.Client!.IssuedOn) : new HtmlString("N/A"))</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Client!.IssuedBy):</dt>
+                        <dd class="col-sm-8">@(String.IsNullOrEmpty(Model.Client.IssuedBy) ? "N/A" : Model.Client.IssuedBy)</dd>
+                        }
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h4>Landlord/Seller Information</h4>
+                    <span class="badge @(Model.LandlordOrSeller!.IsLegalEntity ? "bg-primary" : "bg-secondary")">
+                        @(Model.LandlordOrSeller.IsLegalEntity ? "Legal Entity" : "Natural Person")
+                    </span>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.LandlordOrSeller!.Name):</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.LandlordOrSeller!.Name)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.LandlordOrSeller!.Address):</dt>
+                        <dd class="col-sm-8">@(String.IsNullOrEmpty(Model.LandlordOrSeller.Address) ? "N/A" : Model.LandlordOrSeller.Address)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.LandlordOrSeller!.PhoneNumber):</dt>
+                        <dd class="col-sm-8">@(Model.LandlordOrSeller.PhoneNumber?.ToString() ?? "N/A")</dd>
+
+                        @if (Model.LandlordOrSeller.IsLegalEntity)
+                        {
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.LandlordOrSeller!.UIC):</dt>
+                        <dd class="col-sm-8">@(String.IsNullOrEmpty(Model.LandlordOrSeller.UIC) ? "N/A" : Model.LandlordOrSeller.UIC)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.LandlordOrSeller!.RepresentativeOfficeName):</dt>
+                        <dd class="col-sm-8">@(String.IsNullOrEmpty(Model.LandlordOrSeller.RepresentativeOfficeName) ? "N/A" : Model.LandlordOrSeller.RepresentativeOfficeName)</dd>
+                        }
+                        else
+                        {
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.LandlordOrSeller!.IdentificationNumber):</dt>
+                        <dd class="col-sm-8">@(String.IsNullOrEmpty(Model.LandlordOrSeller.IdentificationNumber) ? "N/A" : Model.LandlordOrSeller.IdentificationNumber)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.LandlordOrSeller!.IdCardNumber):</dt>
+                        <dd class="col-sm-8">@(Model.LandlordOrSeller.IdCardNumber?.ToString() ?? "N/A")</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.LandlordOrSeller!.IssuedOn):</dt>
+                        <dd class="col-sm-8">@(Model.LandlordOrSeller.IssuedOn.HasValue ? Html.DisplayFor(model => model.LandlordOrSeller!.IssuedOn) : new HtmlString("N/A"))</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.LandlordOrSeller!.IssuedBy):</dt>
+                        <dd class="col-sm-8">@(String.IsNullOrEmpty(Model.LandlordOrSeller.IssuedBy) ? "N/A" : Model.LandlordOrSeller.IssuedBy)</dd>
+                        }
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

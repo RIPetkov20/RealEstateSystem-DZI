@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Essentials.Results;
 using RealEstateSystem.Data;
 using RealEstateSystem.Services.Contract.Models;
 
@@ -12,7 +13,7 @@ public interface IContractService
     Task<ContractDetailsModel> GetByIdAsync(int id);
     Task<int> CreateAsync(ContractFormModel model);
     Task UpdateAsync(int id, ContractFormModel model);
-    Task DeleteAsync(int id);
+    Task<StandardResult> DeleteAsync(int id);
     Task<bool> ExistsAsync(int id);
     Task<IEnumerable<ContractTypeModel>> GetContractTypesAsync();
 }
