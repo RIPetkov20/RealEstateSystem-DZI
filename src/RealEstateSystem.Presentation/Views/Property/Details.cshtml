@@ -304,8 +304,9 @@
     <div class="property-details-header">
         <h1>@Model.Name</h1>
         <div class="property-price">
-            <span class="currency">$</span>
+            
             <span class="amount">@String.Format("{0:n0}", Model.Price)</span>
+            <span class="currency">€</span>
             @if(Model.IsForRent) {
                 <span class="price-type">@Properties.PropertyIsForRent</span>
             }

@@ -57,6 +57,33 @@
       <_ContentIncludedByDefault Remove="Views\Home\Samples\BlankPage.cshtml" />
       <_ContentIncludedByDefault Remove="Views\Home\Samples\Register.cshtml" />
       <_ContentIncludedByDefault Remove="Views\Home\Charts\Chartjs.cshtml" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\cloudy-day-1.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\cloudy-day-2.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\cloudy-day-3.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\cloudy-night-1.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\cloudy-night-2.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\cloudy.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\day.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\night.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\rainy-1.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\rainy-2.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\rainy-3.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\rainy-4.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\rainy-5.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\rainy-6.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\rainy-7.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\snowy-1.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\snowy-4.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\snowy-6.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\thunder.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\vectormap\weather.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\Flag\flag-01.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\Flag\flag-02.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\Flag\flag-03.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\Flag\flag-04.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\Flag\flag-05.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\Flag\flag-06.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\Flag\flag001.png" />
     </ItemGroup>
 
     <ItemGroup>

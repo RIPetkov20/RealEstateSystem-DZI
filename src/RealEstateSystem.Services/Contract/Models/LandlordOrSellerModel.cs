@@ -13,8 +13,8 @@ public class LandlordOrSellerModel
     public int? PhoneNumber { get; set; }
 
     // Natural person fields
-    public string? IdentificationNumber { get; set; }
-    public int? IdCardNumber { get; set; }
+    public int? IdentificationNumber { get; set; }
+    public string? IdCardNumber { get; set; }
     public DateTime? IssuedOn { get; set; }
     public string? IssuedBy { get; set; }
 

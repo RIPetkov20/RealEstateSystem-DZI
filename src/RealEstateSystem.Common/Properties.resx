@@ -99,8 +99,8 @@
     <data name="Select" xml:space="preserve">
         <value>Изберете</value>
     </data>
-    <data name="PropertyIsForRentOrForSale" xml:space="preserve">
-        <value>Под наем/В продажба</value>
+    <data name="PropertyStatus" xml:space="preserve">
+        <value>Статус</value>
     </data>
     <data name="PropertyIsForSaleTd" xml:space="preserve">
         <value>В продажба</value>
@@ -221,5 +221,8 @@
     </data>
     <data name="CurrentImage" xml:space="preserve">
         <value>Качени снимки</value>
+    </data>
+    <data name="CreateContract" xml:space="preserve">
+        <value>Създай договор</value>
     </data>
 </root>

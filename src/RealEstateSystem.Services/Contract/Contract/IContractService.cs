@@ -16,4 +16,6 @@ public interface IContractService
     Task<StandardResult> DeleteAsync(int id);
     Task<bool> ExistsAsync(int id);
     Task<IEnumerable<ContractTypeModel>> GetContractTypesAsync();
+    Task<IEnumerable<EntityTypeModel>> GetEntityTypesAsync();
+    Task<IEnumerable<PaymentMethodModel>> GetPaymentMethodsAsync();
 }

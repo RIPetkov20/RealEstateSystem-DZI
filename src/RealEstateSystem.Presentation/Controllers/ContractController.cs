@@ -1,19 +1,16 @@
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using RealEstateSystem.Data;
 using RealEstateSystem.Presentation.Models;
 using RealEstateSystem.Services.Contract.Contract;
-using RealEstateSystem.Services.Contract.Internal;
 using RealEstateSystem.Services.Contract.Models;
 using RealEstateSystem.Services.Property.Contract;
 
@@ -94,12 +91,15 @@ public class ContractController : Controller
             MonthlyRent = contractModel.MonthlyRent,
             SecurityDeposit = contractModel.SecurityDeposit,
             FinalPriceOrRent = contractModel.FinalPriceOrRent,
+            PaymentMethodId = contractModel.PaymentMethodId,
+            PaymentMethodName = contractModel.PaymentMethodName,
             PaymentTerms = contractModel.PaymentTerms,
             AdditionalConditions = contractModel.AdditionalConditions,
             Client = new ClientViewModel
             {
                 Id = contractModel.Client!.Id,
                 IsLegalEntity = contractModel.Client.IsLegalEntity,
+                EntityTypeId = contractModel.Client.IsLegalEntity ? 1 : 0,
                 // Common fields
                 Name = contractModel.Client.Name,
                 Address = contractModel.Client.Address,
@@ -117,6 +117,7 @@ public class ContractController : Controller
             {
                 Id = contractModel.LandlordOrSeller!.Id,
                 IsLegalEntity = contractModel.LandlordOrSeller.IsLegalEntity,
+                EntityTypeId = contractModel.LandlordOrSeller.IsLegalEntity ? 1 : 0,
                 // Common fields
                 Name = contractModel.LandlordOrSeller.Name,
                 Address = contractModel.LandlordOrSeller.Address,
@@ -147,10 +148,12 @@ public class ContractController : Controller
             Client = new ClientViewModel
             {
                 IsLegalEntity = false,
+                EntityTypeId = 0, // Default to natural person
             },
             LandlordOrSeller = new LandlordOrSellerViewModel
             {
                 IsLegalEntity = false,
+                EntityTypeId = 0, // Default to natural person
             },
         };
 
@@ -167,6 +170,17 @@ public class ContractController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(ContractFormViewModel viewModel)
     {
+        // Set IsLegalEntity based on the EntityTypeId
+        if (viewModel.Client != null)
+        {
+            viewModel.Client.IsLegalEntity = viewModel.Client.EntityTypeId == 1;
+        }
+
+        if (viewModel.LandlordOrSeller != null)
+        {
+            viewModel.LandlordOrSeller.IsLegalEntity = viewModel.LandlordOrSeller.EntityTypeId == 1;
+        }
+
         if (!this.ModelState.IsValid)
         {
             await this.PrepareViewDataForFormAsync(viewModel.PropertyId);
@@ -183,9 +197,8 @@ public class ContractController : Controller
                 StartDate = viewModel.StartDate,
                 ExpiryDate = viewModel.ExpiryDate,
                 ContractTypeId = viewModel.ContractTypeId,
-                MonthlyRent = viewModel.MonthlyRent,
-                SecurityDeposit = viewModel.SecurityDeposit,
                 FinalPriceOrRent = viewModel.FinalPriceOrRent,
+                PaymentMethodId = viewModel.PaymentMethodId,
                 PaymentTerms = viewModel.PaymentTerms,
                 AdditionalConditions = viewModel.AdditionalConditions,
                 Client = new ClientModel
@@ -207,6 +220,16 @@ public class ContractController : Controller
                     PhoneNumber = viewModel.LandlordOrSeller.PhoneNumber,
                 },
             };
+
+            // Only set rental fields if the contract type is for rent
+            var contractTypes = await this.contractService.GetContractTypesAsync();
+            var selectedContractType = contractTypes.FirstOrDefault(ct => ct.Id == viewModel.ContractTypeId);
+
+            if (selectedContractType?.Name?.Contains("За наемане") == true)
+            {
+                serviceModel.MonthlyRent = viewModel.MonthlyRent;
+                serviceModel.SecurityDeposit = viewModel.SecurityDeposit;
+            }
 
             if (viewModel.Client.IsLegalEntity)
             {
@@ -271,12 +294,14 @@ public class ContractController : Controller
             MonthlyRent = contractModel.MonthlyRent,
             SecurityDeposit = contractModel.SecurityDeposit,
             FinalPriceOrRent = contractModel.FinalPriceOrRent,
+            PaymentMethodId = contractModel.PaymentMethodId,
             PaymentTerms = contractModel.PaymentTerms,
             AdditionalConditions = contractModel.AdditionalConditions,
             Client = new ClientViewModel
             {
                 Id = contractModel.Client!.Id,
                 IsLegalEntity = contractModel.Client.IsLegalEntity,
+                EntityTypeId = contractModel.Client.IsLegalEntity ? 1 : 0, // Set EntityTypeId based on IsLegalEntity
                 // Common fields
                 Name = contractModel.Client.Name,
                 Address = contractModel.Client.Address,
@@ -294,6 +319,7 @@ public class ContractController : Controller
             {
                 Id = contractModel.LandlordOrSeller!.Id,
                 IsLegalEntity = contractModel.LandlordOrSeller.IsLegalEntity,
+                EntityTypeId = contractModel.LandlordOrSeller.IsLegalEntity ? 1 : 0, // Set EntityTypeId based on IsLegalEntity
                 // Common fields
                 Name = contractModel.LandlordOrSeller.Name,
                 Address = contractModel.LandlordOrSeller.Address,
@@ -324,6 +350,17 @@ public class ContractController : Controller
             return this.NotFound();
         }
 
+        // Set IsLegalEntity based on the EntityTypeId
+        if (viewModel.Client != null)
+        {
+            viewModel.Client.IsLegalEntity = viewModel.Client.EntityTypeId == 1;
+        }
+
+        if (viewModel.LandlordOrSeller != null)
+        {
+            viewModel.LandlordOrSeller.IsLegalEntity = viewModel.LandlordOrSeller.EntityTypeId == 1;
+        }
+
         if (!this.ModelState.IsValid)
         {
             await this.PrepareViewDataForFormAsync(viewModel.PropertyId);
@@ -340,9 +377,8 @@ public class ContractController : Controller
                 StartDate = viewModel.StartDate,
                 ExpiryDate = viewModel.ExpiryDate,
                 ContractTypeId = viewModel.ContractTypeId,
-                MonthlyRent = viewModel.MonthlyRent,
-                SecurityDeposit = viewModel.SecurityDeposit,
                 FinalPriceOrRent = viewModel.FinalPriceOrRent,
+                PaymentMethodId = viewModel.PaymentMethodId,
                 PaymentTerms = viewModel.PaymentTerms,
                 AdditionalConditions = viewModel.AdditionalConditions,
                 Client = new ClientModel
@@ -364,6 +400,16 @@ public class ContractController : Controller
                     PhoneNumber = viewModel.LandlordOrSeller.PhoneNumber,
                 },
             };
+
+            // Only set rental fields if the contract type is for rent
+            var contractTypes = await this.contractService.GetContractTypesAsync();
+            var selectedContractType = contractTypes.FirstOrDefault(ct => ct.Id == viewModel.ContractTypeId);
+
+            if (selectedContractType?.Name?.Contains("За наемане") == true)
+            {
+                serviceModel.MonthlyRent = viewModel.MonthlyRent;
+                serviceModel.SecurityDeposit = viewModel.SecurityDeposit;
+            }
 
             if (viewModel.Client.IsLegalEntity)
             {
@@ -414,6 +460,7 @@ public class ContractController : Controller
 
     private async Task PrepareViewDataForFormAsync(int? propertyId = null)
     {
+        // Get contract types for dropdown
         var contractTypes = await this.contractService.GetContractTypesAsync();
         var contractTypeViewModels = contractTypes.Select(ct => new ContractTypeViewModel
         {
@@ -422,6 +469,25 @@ public class ContractController : Controller
         });
 
         this.ViewData["ContractTypeId"] = new SelectList(contractTypeViewModels, "Id", "Name");
+
+        // Get entity types for dropdowns
+        var entityTypes = await this.contractService.GetEntityTypesAsync();
+        var entityTypeViewModels = entityTypes.Select(et => new EntityTypeViewModel
+        {
+            Id = et.Id,
+            Name = et.Name,
+        });
+
+        this.ViewData["EntityTypeId"] = new SelectList(entityTypeViewModels, "Id", "Name");
+
+        var paymentMethods = await this.contractService.GetPaymentMethodsAsync();
+        var paymentMethodViewModels = paymentMethods.Select(pm => new PaymentMethodViewModel
+        {
+            Id = pm.Id,
+            Name = pm.Name,
+        });
+
+        this.ViewData["PaymentMethodId"] = new SelectList(paymentMethodViewModels, "Id", "Name");
 
         // Get available properties for the current user
         var properties = await this.propertyService.GetAllForDropdownAsync();

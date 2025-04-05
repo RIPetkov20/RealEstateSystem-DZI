@@ -34,4 +34,7 @@ public class ContractFormModel
 
     [Required]
     public LandlordOrSellerModel? LandlordOrSeller { get; set; }
+
+    [Required]
+    public int? PaymentMethodId { get; set; }
 }

@@ -36,4 +36,6 @@ public class ContractDetailsViewModel
 
     public ClientViewModel? Client { get; set; }
     public LandlordOrSellerViewModel? LandlordOrSeller { get; set; }
+    public int? PaymentMethodId { get; set; }
+    public string? PaymentMethodName { get; set; }
 }

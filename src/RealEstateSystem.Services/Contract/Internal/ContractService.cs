@@ -1,11 +1,15 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
 using Essentials.Results;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
+using QuestPDF.Fluent;
+using QuestPDF.Helpers;
+using QuestPDF.Infrastructure;
 using RealEstateSystem.Data;
 using RealEstateSystem.Services.Contract.Contract;
 using RealEstateSystem.Services.Contract.Models;
@@ -65,6 +69,8 @@ internal class ContractService : IContractService
                 MonthlyRent = c.MonthlyRent,
                 SecurityDeposit = c.SecurityDeposit,
                 FinalPriceOrRent = c.FinalPriceOrRent,
+                PaymentMethodId = c.PaymentMethodId,
+                PaymentMethodName = c.PaymentMethod != null ? c.PaymentMethod.Name : null,
                 PaymentTerms = c.PaymentTerms,
                 AdditionalConditions = c.AdditionalConditions,
                 Client = new ClientModel
@@ -77,6 +83,9 @@ internal class ContractService : IContractService
                     IssuedBy = c.Client.IssuedBy,
                     Address = c.Client.Address,
                     PhoneNumber = c.Client.PhoneNumber,
+                    IsLegalEntity = c.Client.IsLegalEntity,
+                    UIC = c.Client.UIC,
+                    RepresentativeOfficeName = c.Client.RepresentativeOfficeName,
                 },
                 LandlordOrSeller = new LandlordOrSellerModel
                 {
@@ -88,6 +97,9 @@ internal class ContractService : IContractService
                     IssuedBy = c.LandlordOrSeller.IssuedBy,
                     Address = c.LandlordOrSeller.Address,
                     PhoneNumber = c.LandlordOrSeller.PhoneNumber,
+                    IsLegalEntity = c.LandlordOrSeller.IsLegalEntity,
+                    UIC = c.LandlordOrSeller.UIC,
+                    RepresentativeOfficeName = c.LandlordOrSeller.RepresentativeOfficeName,
                 },
             })
             .FirstOrDefaultAsync();
@@ -112,15 +124,23 @@ internal class ContractService : IContractService
             StartDate = model.StartDate,
             ExpiryDate = model.ExpiryDate,
             ContractTypeId = model.ContractTypeId,
+            PaymentMethodId = model.PaymentMethodId,
             ClientId = client.Id,
             LandlordOrSellerId = landlordOrSeller.Id,
             FinalPriceOrRent = model.FinalPriceOrRent,
-            MonthlyRent = model.MonthlyRent,
-            SecurityDeposit = model.SecurityDeposit,
-            PaymentTerms = model.PaymentTerms,
-            AdditionalConditions = model.AdditionalConditions,
             UserId = userId,
         };
+
+        var contractType = await this.context.ContractTypes.FindAsync(model.ContractTypeId);
+        if (contractType!.Name != null && contractType.Name.Contains("За наемане"))
+        {
+            // Set rental-specific fields only for Rent contracts
+            contract.MonthlyRent = model.MonthlyRent;
+            contract.SecurityDeposit = model.SecurityDeposit;
+        }
+
+        contract.PaymentTerms = model.PaymentTerms;
+        contract.AdditionalConditions = model.AdditionalConditions;
 
         await this.context.Contracts.AddAsync(contract);
 
@@ -131,15 +151,13 @@ internal class ContractService : IContractService
 
         if (property != null)
         {
-            var contractType = await this.context.ContractTypes.FindAsync(model.ContractTypeId);
-
             // Assuming contract types "Rent" has Id=1 and "Sale" has Id=2
-            if (contractType!.Name != null && contractType.Name.Contains("Rent"))
+            if (contractType.Name != null && contractType.Name.Contains("За наемане"))
             {
                 // Set property status to "Rented" (assuming Id=2)
                 property.PropertyStatusId = 2; // Rented status
             }
-            else if (contractType.Name != null && contractType.Name.Contains("Sale"))
+            else if (contractType.Name != null && contractType.Name.Contains("За продажба"))
             {
                 // Set property status to "Sold" (assuming Id=3)
                 property.PropertyStatusId = 3; // Sold status
@@ -177,11 +195,25 @@ internal class ContractService : IContractService
         contract.ClientId = client.Id;
         contract.LandlordOrSellerId = landlordOrSeller.Id;
         contract.FinalPriceOrRent = model.FinalPriceOrRent;
-        contract.MonthlyRent = model.MonthlyRent;
-        contract.SecurityDeposit = model.SecurityDeposit;
+        contract.PaymentMethodId = model.PaymentMethodId;
         contract.PaymentTerms = model.PaymentTerms;
         contract.AdditionalConditions = model.AdditionalConditions;
         contract.UpdatedAt = DateTime.UtcNow;
+
+        // Check the contract type and set appropriate fields
+        var contractType = await this.context.ContractTypes.FindAsync(model.ContractTypeId);
+        if (contractType!.Name != null && contractType.Name.Contains("За наемане"))
+        {
+            // Set rental-specific fields only for Rent contracts
+            contract.MonthlyRent = model.MonthlyRent;
+            contract.SecurityDeposit = model.SecurityDeposit;
+        }
+        else
+        {
+            // For non-rental contracts, clear the rental-specific fields
+            contract.MonthlyRent = null;
+            contract.SecurityDeposit = null;
+        }
 
         // Check if contract type has changed and update property status accordingly
         var oldContractType = await this.context.ContractTypes.FindAsync(contract.ContractTypeId);
@@ -196,12 +228,12 @@ internal class ContractService : IContractService
             if (property != null)
             {
                 // Assuming contract types "Rent" has Id=1 and "Sale" has Id=2
-                if (newContractType.Name != null && newContractType.Name.Contains("Rent"))
+                if (newContractType.Name != null && newContractType.Name.Contains("За наемане"))
                 {
                     // Set property status to "Rented" (assuming Id=2)
                     property.PropertyStatusId = 2; // Rented status
                 }
-                else if (newContractType.Name != null && newContractType.Name.Contains("Sale"))
+                else if (newContractType.Name != null && newContractType.Name.Contains("За продажба"))
                 {
                     // Set property status to "Sold" (assuming Id=3)
                     property.PropertyStatusId = 3; // Sold status
@@ -238,6 +270,16 @@ internal class ContractService : IContractService
         this.context.Contracts.Remove(contract);
         await this.context.SaveChangesAsync();
     }*/
+
+    public async Task<IEnumerable<PaymentMethodModel>> GetPaymentMethodsAsync()
+    {
+        return await this.context.PaymentMethods
+            .Select(pm => new PaymentMethodModel
+            {
+                Id = pm.Id,
+                Name = pm.Name,
+            }).ToListAsync();
+    }
 
     public async Task<StandardResult> DeleteAsync(int id)
     {
@@ -284,6 +326,16 @@ internal class ContractService : IContractService
             }).ToListAsync();
     }
 
+    public async Task<IEnumerable<EntityTypeModel>> GetEntityTypesAsync()
+    {
+        // Create a list of entity types
+        return new List<EntityTypeModel>
+        {
+            new EntityTypeModel { Id = 0, Name = "Физическо лице" },
+            new EntityTypeModel { Id = 1, Name = "Юридическо лице" },
+        };
+    }
+
     private async Task<Client> GetOrCreateClientAsync(ClientModel model)
     {
         if (model == null)
@@ -322,8 +374,8 @@ internal class ContractService : IContractService
                 else
                 {
                     // Update natural person fields
-                    client.IdentificationNumber = model.IdentificationNumber ?? string.Empty;
-                    client.IdCardNumber = model.IdCardNumber;
+                    client.IdentificationNumber = model.IdentificationNumber;
+                    client.IdCardNumber = model.IdCardNumber ?? string.Empty;
                     client.IssuedOn = model.IssuedOn;
                     client.IssuedBy = model.IssuedBy ?? string.Empty;
 
@@ -354,8 +406,8 @@ internal class ContractService : IContractService
         else
         {
             // Set natural person fields
-            client.IdentificationNumber = model.IdentificationNumber ?? string.Empty;
-            client.IdCardNumber = model.IdCardNumber;
+            client.IdentificationNumber = model.IdentificationNumber;
+            client.IdCardNumber = model.IdCardNumber ?? string.Empty;
             client.IssuedOn = model.IssuedOn;
             client.IssuedBy = model.IssuedBy ?? string.Empty;
         }
@@ -402,8 +454,8 @@ internal class ContractService : IContractService
                 }
                 else
                 {
-                    landlordOrSeller!.IdentificationNumber = model.IdentificationNumber ?? string.Empty;
-                    landlordOrSeller.IdCardNumber = model.IdCardNumber;
+                    landlordOrSeller!.IdentificationNumber = model.IdentificationNumber;
+                    landlordOrSeller.IdCardNumber = model.IdCardNumber ?? string.Empty;
                     landlordOrSeller.IssuedOn = model.IssuedOn;
                     landlordOrSeller.IssuedBy = model.IssuedBy ?? string.Empty;
 
@@ -434,8 +486,8 @@ internal class ContractService : IContractService
         else
         {
             // Set natural person fields
-            landlordOrSeller.IdentificationNumber = model.IdentificationNumber ?? string.Empty;
-            landlordOrSeller.IdCardNumber = model.IdCardNumber;
+            landlordOrSeller.IdentificationNumber = model.IdentificationNumber;
+            landlordOrSeller.IdCardNumber = model.IdCardNumber ?? string.Empty;
             landlordOrSeller.IssuedOn = model.IssuedOn;
             landlordOrSeller.IssuedBy = model.IssuedBy ?? string.Empty;
         }

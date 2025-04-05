@@ -17,8 +17,8 @@ public class Client
     public int? PhoneNumber { get; set; }
 
     // Fields specific to natural persons
-    public string? IdentificationNumber { get; set; }
-    public int? IdCardNumber { get; set; }
+    public int? IdentificationNumber { get; set; }
+    public string? IdCardNumber { get; set; }
     public DateTime? IssuedOn { get; set; }
     [Column(TypeName = "nvarchar(MAX)")]
     public string? IssuedBy { get; set; }

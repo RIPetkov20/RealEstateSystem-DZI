@@ -50,4 +50,6 @@ public class Contract
     [Column(TypeName = "nvarchar(MAX)")]
     public string? AdditionalConditions { get; set; }
     public DateTime? UpdatedAt { get; set; }
+    public int? PaymentMethodId { get; set; }
+    public PaymentMethod? PaymentMethod { get; set; }
 }

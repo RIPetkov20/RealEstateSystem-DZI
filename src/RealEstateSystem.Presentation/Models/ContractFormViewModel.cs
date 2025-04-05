@@ -12,9 +12,11 @@ public class ContractFormViewModel
     [DataType(DataType.Date)]
     public DateTime ContractDate { get; set; }
 
+    [Required]
     [DataType(DataType.Date)]
     public DateTime? StartDate { get; set; }
 
+    [Required]
     [DataType(DataType.Date)]
     public DateTime? ExpiryDate { get; set; }
 
@@ -31,6 +33,7 @@ public class ContractFormViewModel
     [DataType(DataType.Currency)]
     public decimal FinalPriceOrRent { get; set; }
 
+    [Required]
     [DataType(DataType.MultilineText)]
     public string? PaymentTerms { get; set; }
 
@@ -42,4 +45,7 @@ public class ContractFormViewModel
 
     [Required]
     public LandlordOrSellerViewModel? LandlordOrSeller { get; set; }
+
+    [Required]
+    public int? PaymentMethodId { get; set; }
 }

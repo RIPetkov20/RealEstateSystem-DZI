@@ -27,17 +27,16 @@ public class RealEstateDbContext : IdentityDbContext<ApplicationUser, Applicatio
     public DbSet<Client> Clients { get; set; }
     public DbSet<LandlordOrSeller> LandlordOrSellers { get; set; }
     public DbSet<PropertyStatus> PropertyStatuses { get; set; }
+    public DbSet<PaymentMethod> PaymentMethods { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        base.OnModelCreating(modelBuilder); // This is crucial for Identity configurations
-        // Configure Property-PropertyImage relationship
+        base.OnModelCreating(modelBuilder);
         modelBuilder.Entity<PropertyImage>()
             .HasOne(p => p.Property)
             .WithMany(p => p.PropertyImages)
             .HasForeignKey(p => p.PropertyId)
             .OnDelete(DeleteBehavior.Cascade);
-        // Optional: Customize Identity table names (if needed)
         modelBuilder.Entity<ApplicationUser>(b =>
         {
             b.ToTable("Users");
@@ -72,21 +71,28 @@ public class RealEstateDbContext : IdentityDbContext<ApplicationUser, Applicatio
             .HasForeignKey(c => c.PropertyId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // Add seed data for PropertyStatus
         modelBuilder.Entity<PropertyStatus>().HasData(
-            new PropertyStatus { Id = 1, Name = "Available" },
-            new PropertyStatus { Id = 2, Name = "Rented" },
-            new PropertyStatus { Id = 3, Name = "Sold" });
+            new PropertyStatus { Id = 1, Name = "Свободен" },
+            new PropertyStatus { Id = 2, Name = "Нает" },
+            new PropertyStatus { Id = 3, Name = "Продаден" },
+            new PropertyStatus { Id = 4, Name = "За продажба" },
+            new PropertyStatus { Id = 5, Name = "За наемане" });
 
-        // Add seed data for ContractType
         modelBuilder.Entity<ContractType>().HasData(
-            new ContractType { Id = 1, Name = "Rent" },
-            new ContractType { Id = 2, Name = "Sale" });
+            new ContractType { Id = 1, Name = "За наемане" },
+            new ContractType { Id = 2, Name = "За продажба" });
 
         modelBuilder.Entity<Contract>()
-            .HasOne(c => c.User) // Ensure Contract has a User reference
-            .WithMany(u => u.Contracts) // Ensure User has many Contracts
+            .HasOne(c => c.User)
+            .WithMany(u => u.Contracts)
             .HasForeignKey(c => c.UserId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<PaymentMethod>().HasData(
+            new PaymentMethod { Id = 1, Name = "Банков превод" },
+            new PaymentMethod { Id = 2, Name = "В брой" },
+            new PaymentMethod { Id = 3, Name = "Чек" },
+            new PaymentMethod { Id = 4, Name = "Кредитна карта" },
+            new PaymentMethod { Id = 5, Name = "Директен дебит" });
     }
 }

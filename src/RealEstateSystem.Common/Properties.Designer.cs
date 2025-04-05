@@ -141,6 +141,15 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Създай договор.
+        /// </summary>
+        public static string CreateContract {
+            get {
+                return ResourceManager.GetString("CreateContract", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Създай.
         /// </summary>
         public static string CreateProperty {
@@ -375,15 +384,6 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Под наем/В продажба.
-        /// </summary>
-        public static string PropertyIsForRentOrForSale {
-            get {
-                return ResourceManager.GetString("PropertyIsForRentOrForSale", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to Под наем.
         /// </summary>
         public static string PropertyIsForRentTd {
@@ -578,6 +578,15 @@ namespace RealEstateSystem.Common {
         public static string PropertySpace {
             get {
                 return ResourceManager.GetString("PropertySpace", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Статус.
+        /// </summary>
+        public static string PropertyStatus {
+            get {
+                return ResourceManager.GetString("PropertyStatus", resourceCulture);
             }
         }
         

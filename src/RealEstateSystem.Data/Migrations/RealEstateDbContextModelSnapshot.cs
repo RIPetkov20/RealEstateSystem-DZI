@@ -246,11 +246,11 @@ namespace RealEstateSystem.Data.Migrations
                     b.Property<string>("Address")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("IdCardNumber")
-                        .HasColumnType("int");
-
-                    b.Property<string>("IdentificationNumber")
+                    b.Property<string>("IdCardNumber")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("IdentificationNumber")
+                        .HasColumnType("int");
 
                     b.Property<bool>("IsLegalEntity")
                         .HasColumnType("bit");
@@ -329,6 +329,9 @@ namespace RealEstateSystem.Data.Migrations
                     b.Property<decimal?>("MonthlyRent")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<int?>("PaymentMethodId")
+                        .HasColumnType("int");
+
                     b.Property<string>("PaymentTerms")
                         .HasColumnType("nvarchar(MAX)");
 
@@ -356,6 +359,8 @@ namespace RealEstateSystem.Data.Migrations
                     b.HasIndex("ContractTypeId");
 
                     b.HasIndex("LandlordOrSellerId");
+
+                    b.HasIndex("PaymentMethodId");
 
                     b.HasIndex("PropertyId");
 
@@ -405,12 +410,12 @@ namespace RealEstateSystem.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Rent"
+                            Name = "За наемане"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Sale"
+                            Name = "За продажба"
                         });
                 });
 
@@ -457,11 +462,11 @@ namespace RealEstateSystem.Data.Migrations
                     b.Property<string>("Address")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("IdCardNumber")
-                        .HasColumnType("int");
-
-                    b.Property<string>("IdentificationNumber")
+                    b.Property<string>("IdCardNumber")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("IdentificationNumber")
+                        .HasColumnType("int");
 
                     b.Property<bool>("IsLegalEntity")
                         .HasColumnType("bit");
@@ -505,6 +510,50 @@ namespace RealEstateSystem.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("PartyTypes");
+                });
+
+            modelBuilder.Entity("RealEstateSystem.Data.PaymentMethod", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("PaymentMethods");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Банков превод"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "В брой"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Чек"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Кредитна карта"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "Директен дебит"
+                        });
                 });
 
             modelBuilder.Entity("RealEstateSystem.Data.Property", b =>
@@ -661,17 +710,27 @@ namespace RealEstateSystem.Data.Migrations
                         new
                         {
                             Id = 1,
-                            Name = "Available"
+                            Name = "Свободен"
                         },
                         new
                         {
                             Id = 2,
-                            Name = "Rented"
+                            Name = "Нает"
                         },
                         new
                         {
                             Id = 3,
-                            Name = "Sold"
+                            Name = "Продаден"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "За продажба"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Name = "За наемане"
                         });
                 });
 
@@ -762,6 +821,10 @@ namespace RealEstateSystem.Data.Migrations
                         .WithMany()
                         .HasForeignKey("LandlordOrSellerId");
 
+                    b.HasOne("RealEstateSystem.Data.PaymentMethod", "PaymentMethod")
+                        .WithMany()
+                        .HasForeignKey("PaymentMethodId");
+
                     b.HasOne("RealEstateSystem.Data.Property", "Property")
                         .WithMany("Contracts")
                         .HasForeignKey("PropertyId")
@@ -779,6 +842,8 @@ namespace RealEstateSystem.Data.Migrations
                     b.Navigation("ContractType");
 
                     b.Navigation("LandlordOrSeller");
+
+                    b.Navigation("PaymentMethod");
 
                     b.Navigation("Property");
 

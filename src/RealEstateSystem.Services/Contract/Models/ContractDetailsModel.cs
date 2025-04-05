@@ -19,4 +19,7 @@ public class ContractDetailsModel
     public string? AdditionalConditions { get; set; }
     public ClientModel? Client { get; set; }
     public LandlordOrSellerModel? LandlordOrSeller { get; set; }
+
+    public int? PaymentMethodId { get; set; }
+    public string? PaymentMethodName { get; set; }
 }

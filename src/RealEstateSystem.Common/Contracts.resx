@@ -18,4 +18,46 @@
     <resheader name="writer">
         <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
     </resheader>
+    <data name="ContractsTabTitle" xml:space="preserve">
+        <value>Договори</value>
+    </data>
+    <data name="ContractsTitle" xml:space="preserve">
+        <value>Договори</value>
+    </data>
+    <data name="CreateNewContract" xml:space="preserve">
+        <value>Създай нов договор</value>
+    </data>
+    <data name="PropertyName" xml:space="preserve">
+        <value>Име на имот</value>
+    </data>
+    <data name="ContractDate" xml:space="preserve">
+        <value>Дата на сключване</value>
+    </data>
+    <data name="ExpiryDate" xml:space="preserve">
+        <value>Изтича на</value>
+    </data>
+    <data name="ContractTypeName" xml:space="preserve">
+        <value>Вид на договор</value>
+    </data>
+    <data name="ClientName" xml:space="preserve">
+        <value>Име на клиент</value>
+    </data>
+    <data name="FinalPriceOrRent" xml:space="preserve">
+        <value>Крайна цена</value>
+    </data>
+    <data name="Actions" xml:space="preserve">
+        <value>Действия</value>
+    </data>
+    <data name="ViewContractDetails" xml:space="preserve">
+        <value>Детайли</value>
+    </data>
+    <data name="EditContract" xml:space="preserve">
+        <value>Редактирай</value>
+    </data>
+    <data name="DeleteContract" xml:space="preserve">
+        <value>Изтрий</value>
+    </data>
+    <data name="CreateYourFirstContract" xml:space="preserve">
+        <value>Създай първия си договор.</value>
+    </data>
 </root>

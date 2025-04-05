@@ -9,322 +9,6 @@
     <link rel="stylesheet" href="~/css/propertiesTable.css">
 </head>
 
-@*<div class="container mt-5">
-    <div class="card">
-        <div class="card-header d-flex justify-content-between align-items-center">
-            <div class="header-title">
-                <h2 class="display-7 fw-bold text-primary">@Properties.PropertiesTitle</h2>
-            </div>
-            <div>
-                <a asp-action="Create" class="text-center btn btn-primary btn-icon mt-lg-0 mt-md-0 mt-3">
-                    <i class="btn-inner">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                        </svg>
-                    </i>@Properties.AddProperty
-                </a>
-            </div>
-        </div>
-
-        <form method="get" class="p-3">
-            <div class="row g-3">
-                <div class="col-md-4">
-                    <label for="areaId" class="form-label">Select Area:</label>
-                    <select name="areaId" id="areaId" class="form-select">
-                        <option value="">All Areas</option>
-                        @foreach (var area in Model.AvailableAreas)
-                        {
-                        <option value="@area.Id" selected="@(area.Id == Model.SelectedAreaId)">
-                            @area.Name
-                        </option>
-                        }
-                    </select>
-                </div>
-
-                <div class="col-md-4">
-                    <label for="propertyTypeId" class="form-label">Select Property Type:</label>
-                    <select name="propertyTypeId" id="propertyTypeId" class="form-select">
-                        <option value="">All Property Types</option>
-                        @foreach (var type in Model.AvailablePropertyTypes)
-                        {
-                        <option value="@type.Id" selected="@(type.Id == Model.SelectedPropertyTypeId)">
-                            @type.Name
-                        </option>
-                        }
-                    </select>
-                </div>
-
-                <div class="col-md-4 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary me-2">Filter</button>
-                    <a href="/index" class="btn btn-secondary">Reset</a>
-                </div>
-            </div>
-        </form>
-
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover mb-0">
-                    <thead>
-                    <tr>
-                        <th>@Properties.PropertyName</th>
-                        <th>@Properties.PropertyArea</th>
-                        <th>@Properties.PropertyType</th>
-                        <th>@Properties.PropertyLocation</th>
-                        <th>@Properties.PropertyPrice</th>
-                        <th>@Properties.PropertyIsForRentOrForSale</th>
-                        <th>@Properties.PropertyActions</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @if (Model.Properties.Any())
-                    {
-                    foreach (var property in Model.Properties)
-                    {
-                    <tr>
-                        <td>@property.Name</td>
-                        <td>@property.AreaName</td>
-                        <td>@property.PropertyTypeName</td>
-                        <td>@property.Location</td>
-                        <td>@property.Price €</td>
-                        <td>
-                            @if (property.IsForSale)
-                            {
-                            <span class="badge bg-success">@Properties.PropertyIsForSaleTd</span>
-                            }
-                            else
-                            {
-                            <span class="badge bg-info">@Properties.PropertyIsForRentTd</span>
-                            }
-                        </td>
-                        <td class="actions-column">
-                            <div class="d-flex gap-2">
-                                <a asp-action="Edit" asp-route-id="@property.Id" class="btn btn-sm btn-outline-primary" data-bs-toggle="tooltip" title="@Properties.EditPropertyDetails">
-                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M11.4925 2.78906H7.75349C4.67849 2.78906 2.75049 4.96606 2.75049 8.04806V16.3621C2.75049 19.4441 4.66949 21.6211 7.75349 21.6211H16.5775C19.6625 21.6211 21.5815 19.4441 21.5815 16.3621V12.3341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M8.82812 10.921L16.3011 3.44799C17.2321 2.51799 18.7411 2.51799 19.6721 3.44799L20.8891 4.66499C21.8201 5.59599 21.8201 7.10599 20.8891 8.03599L13.3801 15.545C12.9731 15.952 12.4211 16.181 11.8451 16.181H8.09912L8.19312 12.401C8.20712 11.845 8.43412 11.315 8.82812 10.921Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-lienjoin="round"></path>
-                                        <path d="M15.1655 4.60254L19.7315 9.16854" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                    </svg>
-                                </a>
-                                <a class="delete-property-btn btn btn-sm btn-outline-danger" data-id="@property.Id" data-bs-toggle="tooltip" title="@Properties.DeleteProperty">
-                                    <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
-                                        <path d="M19.3248 9.46826C19.3248 9.46826 18.7818 16.2033 18.4668 19.0403C18.3168 20.3953 17.4798 21.1893 16.1088 21.2143C13.4998 21.2613 10.8878 21.2643 8.27979 21.2093C6.96079 21.1823 6.13779 20.3783 5.99079 19.0473C5.67379 16.1853 5.13379 9.46826 5.13379 9.46826" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        <path d="M20.708 6.23975H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        <path d="M17.4406 6.23973C16.6556 6.23973 15.9796 5.68473 15.8256 4.91573L15.5826 3.69973C15.4326 3.13873 14.9246 2.75073 14.3456 2.75073H10.1126C9.53358 2.75073 9.02558 3.13873 8.87558 3.69973L8.63258 4.91573C8.47858 5.68473 7.80258 6.23973 7.01758 6.23973" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                    </svg>
-                                </a>
-                                <a asp-action="Details" asp-route-id="@property.Id" class="btn btn-sm btn-outline-info" data-bs-toggle="tooltip" title="@Properties.PropertyDetails">
-                                    <svg class="icon-20" width="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M15.1614 12.0531C15.1614 13.7991 13.7454 15.2141 11.9994 15.2141C10.2534 15.2141 8.83838 13.7991 8.83838 12.0531C8.83838 10.3061 10.2534 8.89111 11.9994 8.89111C13.7454 8.89111 15.1614 10.3061 15.1614 12.0531Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M11.998 19.355C15.806 19.355 19.289 16.617 21.25 12.053C19.289 7.48898 15.806 4.75098 11.998 4.75098H12.002C8.194 4.75098 4.711 7.48898 2.75 12.053C4.711 16.617 8.194 19.355 12.002 19.355H11.998Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                    </svg>
-                                </a>
-                            </div>
-                        </td>
-                    </tr>
-                    }
-                    }
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <div class="card-footer">
-            <nav aria-label="Page navigation">
-                <ul class="pagination justify-content-center">
-                    <li class="page-item @(Model.PagingInfo.CurrentPage == 1 ? "disabled" : "")">
-                        <a class="page-link" href="?page=@(Model.PagingInfo.CurrentPage - 1)&areaId=@Model.SelectedAreaId&propertyTypeId=@Model.SelectedPropertyTypeId" aria-label="Previous">
-                            <span aria-hidden="true">«</span>
-                        </a>
-                    </li>
-
-                    @if (Model.PagingInfo != null)
-                    {
-                    for (int i = 1; i <= Model.PagingInfo.TotalPages; i++)
-                    {
-                    <li class="page-item @(i == Model.PagingInfo.CurrentPage ? "active" : "")">
-                        <a class="page-link" href="?page=@i&areaId=@Model.SelectedAreaId&propertyTypeId=@Model.SelectedPropertyTypeId">@i</a>
-                    </li>
-                    }
-                    }
-
-                    @{
-                    System.Diagnostics.Debug.Assert(Model.PagingInfo != null, "Model.PagingInfo != null");
-                    }
-                    <li class="page-item @(Model.PagingInfo.CurrentPage == Model.PagingInfo.TotalPages ? "disabled" : "")">
-                        <a class="page-link" href="?page=@(Model.PagingInfo.CurrentPage + 1)&areaId=@Model.SelectedAreaId&propertyTypeId=@Model.SelectedPropertyTypeId" aria-label="Next">
-                            <span aria-hidden="true">»</span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-    </div>
-</div>*@
-@*<div class="container mt-5">
-    <div class="card">
-        <div class="card-header d-flex justify-content-between">
-            <div class="header-title">
-                <h2 class="display-7 fw-bold text-primary">@Properties.PropertiesTitle</h2>
-            </div>
-            <div>
-                <a asp-action="Create" class="text-center btn btn-primary btn-icon mt-lg-0 mt-md-0 mt-3">
-                    <i class="btn-inner">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
-                        </svg>
-                    </i>@Properties.AddProperty
-                </a>
-            </div>
-        </div>
-        <!--new -->
-        <form method="get" class="mb-3">
-            <div class="row">
-                <div class="col-md-4">
-                    <label for="areaId" class="form-label">Select Area:</label>
-                    <select name="areaId" id="areaId" class="form-select">
-                        <option value="">All Areas</option>
-                        @foreach (var area in Model.AvailableAreas)
-                        {
-                        <option value="@area.Id" selected="@(area.Id == Model.SelectedAreaId)">
-                            @area.Name
-                        </option>
-                        }
-                    </select>
-                </div>
-
-                <div class="col-md-4">
-                    <label for="propertyTypeId" class="form-label">Select Property Type:</label>
-                    <select name="propertyTypeId" id="propertyTypeId" class="form-select">
-                        <option value="">All Property Types</option>
-                        @foreach (var type in Model.AvailablePropertyTypes)
-                        {
-                        <option value="@type.Id" selected="@(type.Id == Model.SelectedPropertyTypeId)">
-                            @type.Name
-                        </option>
-                        }
-                    </select>
-                </div>
-
-                <div class="col-md-4 d-flex align-items-end">
-                    <button type="submit" class="btn btn-primary">Filter</button>
-                    <a href="/index" class="btn btn-secondary ms-2">Reset</a>
-                </div>
-            </div>
-        </form>
-
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-bordered">
-                    <thead>
-                    <tr>
-                        <th>@Properties.PropertyName</th>
-                        $2$<th>@Properties.PropertyDescription</th>#2#
-                        <th>@Properties.PropertyArea</th>
-                        <th>@Properties.PropertyType</th>
-                        <th>@Properties.PropertyLocation</th>
-                        $2$<th>@Properties.PropertyOwner</th>#2#
-                        <th>@Properties.PropertyPrice</th>
-                        <th>@Properties.PropertyIsForRentOrForSale</th>
-                        <th>@Properties.PropertyActions</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @if (Model.Properties.Any())
-                    {
-                    foreach (var property in Model.Properties)
-                    {
-                    <tr>
-                        <td>@property.Name</td>
-                        $2$<td>@property.Description</td>#2#
-                        <td>@property.AreaName</td>
-                        <td>@property.PropertyTypeName</td>
-                        <td>@property.Location</td>
-                        $2$<td>@property.Owner</td>#2#
-                        <td>@property.Price €</td>
-                        <td>
-                            @if (property.IsForSale)
-                            {
-                                <span>@Properties.PropertyIsForSaleTd</span>
-                            }
-                            else
-                            {
-                                <span>@Properties.PropertyIsForRentTd</span>
-                            }
-                        <td>
-                            <div class="d-flex gap-2">
-                                <a asp-action="Edit" asp-route-id="@property.Id" class="btn btn-sm btn-icon text-primary flex-end" data-bs-toggle="tooltip" aria-label="Edit" data-bs-original-title="@Properties.EditPropertyDetails">
-                                    <span class="btn-inner">
-                                        <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M11.4925 2.78906H7.75349C4.67849 2.78906 2.75049 4.96606 2.75049 8.04806V16.3621C2.75049 19.4441 4.66949 21.6211 7.75349 21.6211H16.5775C19.6625 21.6211 21.5815 19.4441 21.5815 16.3621V12.3341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M8.82812 10.921L16.3011 3.44799C17.2321 2.51799 18.7411 2.51799 19.6721 3.44799L20.8891 4.66499C21.8201 5.59599 21.8201 7.10599 20.8891 8.03599L13.3801 15.545C12.9731 15.952 12.4211 16.181 11.8451 16.181H8.09912L8.19312 12.401C8.20712 11.845 8.43412 11.315 8.82812 10.921Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path d="M15.1655 4.60254L19.7315 9.16854" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        </svg>
-                                    </span>
-                                </a>
-                                <a class="delete-property-btn" data-id="@property.Id">
-                                    <i class="btn btn-sm btn-icon text-danger" data-bs-toggle="tooltip" href="#" aria-label="Delete User" data-bs-original-title="@Properties.DeleteProperty">
-                                        <span class="btn-inner">
-                                            <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
-                                                <path d="M19.3248 9.46826C19.3248 9.46826 18.7818 16.2033 18.4668 19.0403C18.3168 20.3953 17.4798 21.1893 16.1088 21.2143C13.4998 21.2613 10.8878 21.2643 8.27979 21.2093C6.96079 21.1823 6.13779 20.3783 5.99079 19.0473C5.67379 16.1853 5.13379 9.46826 5.13379 9.46826" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M20.708 6.23975H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                                <path d="M17.4406 6.23973C16.6556 6.23973 15.9796 5.68473 15.8256 4.91573L15.5826 3.69973C15.4326 3.13873 14.9246 2.75073 14.3456 2.75073H10.1126C9.53358 2.75073 9.02558 3.13873 8.87558 3.69973L8.63258 4.91573C8.47858 5.68473 7.80258 6.23973 7.01758 6.23973" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            </svg>
-                                        </span>
-                                    </i>
-                                </a>
-                                <a asp-action="Details" asp-route-id="@property.Id" class="btn btn-sm btn-icon text-primary flex-end" data-bs-toggle="tooltip" aria-label="Edit" data-bs-original-title="@Properties.PropertyDetails">
-                                    <span class="btn-inner">
-                                        <svg class="icon-20" width="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M15.1614 12.0531C15.1614 13.7991 13.7454 15.2141 11.9994 15.2141C10.2534 15.2141 8.83838 13.7991 8.83838 12.0531C8.83838 10.3061 10.2534 8.89111 11.9994 8.89111C13.7454 8.89111 15.1614 10.3061 15.1614 12.0531Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.998 19.355C15.806 19.355 19.289 16.617 21.25 12.053C19.289 7.48898 15.806 4.75098 11.998 4.75098H12.002C8.194 4.75098 4.711 7.48898 2.75 12.053C4.711 16.617 8.194 19.355 12.002 19.355H11.998Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                        </svg>
-                                    </span>
-                                </a>
-                            </div>
-                        </td>
-                    </tr>
-                    }
-                    }
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Pagination -->
-        <div class="card-footer">
-            <nav aria-label="Page navigation">
-                <ul class="pagination justify-content-center">
-                    <li class="page-item @(Model.PagingInfo.CurrentPage == 1 ? "disabled" : "")">
-                        <a class="page-link" href="?page=@(Model.PagingInfo.CurrentPage - 1)&areaId=@Model.SelectedAreaId&propertyTypeId=@Model.SelectedPropertyTypeId" aria-label="Previous">
-                            <span aria-hidden="true">«</span>
-                        </a>
-                    </li>
-
-                    @if (Model.PagingInfo != null)
-                    {
-                        for (int i = 1; i <= Model.PagingInfo.TotalPages; i++)
-                        {
-                        <li class="page-item @(i == Model.PagingInfo.CurrentPage ? "active" : "")">
-                            <a class="page-link" href="?page=@i&areaId=@Model.SelectedAreaId&propertyTypeId=@Model.SelectedPropertyTypeId">@i</a>
-                        </li>
-                        }
-                    }
-
-                    @{
-                    System.Diagnostics.Debug.Assert(Model.PagingInfo != null, "Model.PagingInfo != null");
-                    }
-                    <li class="page-item @(Model.PagingInfo.CurrentPage == Model.PagingInfo.TotalPages ? "disabled" : "")">
-                        <a class="page-link" href="?page=@(Model.PagingInfo.CurrentPage + 1)&areaId=@Model.SelectedAreaId&propertyTypeId=@Model.SelectedPropertyTypeId" aria-label="Next">
-                            <span aria-hidden="true">»</span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-
-    </div>
-</div>*@
-
 <div class="container mt-5">
     <div class="card property-card">
         <div class="card-header d-flex justify-content-between align-items-center">
@@ -388,7 +72,7 @@
                         <th>@Properties.PropertyArea</th>
                         <th>@Properties.PropertyLocation</th>
                         <th>@Properties.PropertyPrice</th>
-                        <th>@Properties.PropertyIsForRentOrForSale</th>
+                        <th>@Properties.PropertyStatus</th>
                         <th>@Properties.PropertyActions</th>
                     </tr>
                     </thead>
@@ -445,7 +129,7 @@
                                         </span>
                                     </a>
                                     <a asp-controller="Contract" asp-action="Create" asp-route-id="@property.Id" class="btn btn-sm btn-icon text-primary flex-end">
-                                        <i data-bs-toggle="tooltip" href="#" aria-label="Create Contract" data-bs-original-title="CreateContract">
+                                        <i data-bs-toggle="tooltip" href="#" aria-label="Create Contract" data-bs-original-title="@Properties.CreateContract">
                                             <span class="btn-inner">
                                                 <svg class="icon-20" width="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                     <path d="M12.0001 8.32739V15.6537" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -532,7 +216,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="cannotCreateContractModal" tabindex="-1" aria-labelledby="cannotCreateContractModalLabel" aria-hidden="true">
+@*<div class="modal fade" id="cannotCreateContractModal" tabindex="-1" aria-labelledby="cannotCreateContractModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
@@ -549,7 +233,7 @@
             </div>
         </div>
     </div>
-</div>
+</div>*@
 
 
 @section Scripts {
@@ -573,8 +257,8 @@
                     .then(r => r.json().then(result => {
                         if (result.succeeded) {
                             Swal.fire({
-                                title: "Deleted!",
-                                text: "The property has been deleted.",
+                                title: "Изтрит!",
+                                text: "Имотът беше изтрит",
                                 icon: "success",
                                 confirmButtonColor: "#3a57e8",
                             }).then(() => {
@@ -582,8 +266,8 @@
                             });
                         } else {
                             Swal.fire({
-                                title: "Error!",
-                                text: "Something went wrong.",
+                                title: "Грешка!",
+                                text: "Нещо се обърка.",
                                 icon: "error",
                                 confirmButtonColor: "#c03221",
                             });
@@ -594,7 +278,7 @@
     });
     
 </script>
-    @if (TempData["ContractError"] != null)
+    @*@if (TempData["ContractError"] != null)
     {
         <script>
         document.addEventListener("DOMContentLoaded", function () {
@@ -602,5 +286,5 @@
             contractErrorModal.show();
         });
     </script>
-    }
+    }*@
 }
