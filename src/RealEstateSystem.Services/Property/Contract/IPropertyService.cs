@@ -23,4 +23,5 @@ public interface IPropertyService
     Task<List<Floor>> GetFloorsAsync();
     /*Task<IEnumerable<Models.PropertyImage>> GetPropertyImagesAsync(int propertyId);*/
     Task<IEnumerable<PropertyDropdownModel>> GetAllForDropdownAsync();
+    Task<List<PropertyStatus>> GetPropertyStatusesAsync();
 }

@@ -39,6 +39,7 @@ internal class PropertyService : IPropertyService
             .Include(p => p.ConstructionType)
             .Include(p => p.DegreeOfCompletion)
             .Include(p => p.Floor)
+            .Include(p => p.PropertyStatus)
             .Include(p => p.PropertyImages)
             .ToListAsync();
         return properties.Select(p => new Models.Property
@@ -77,6 +78,8 @@ internal class PropertyService : IPropertyService
             ForRepair = p.ForRepair,
             InAClosedComplex = p.InAClosedComplex,
             Gasified = p.Gasified,
+            PropertyStatusId = p.PropertyStatusId,
+            PropertyStatusName = p.PropertyStatus?.Name,
             PropertyImages = p.PropertyImages.Select(pi => new Models.PropertyImage
             {
                 Id = pi.Id,
@@ -97,6 +100,7 @@ internal class PropertyService : IPropertyService
             .Include(p => p.ConstructionType)
             .Include(p => p.DegreeOfCompletion)
             .Include(p => p.Floor)
+            .Include(p => p.PropertyStatus)
             .Include(p => p.PropertyImages)
             .FirstOrDefaultAsync(p => p.Id == id);
         if (property == null)
@@ -140,6 +144,8 @@ internal class PropertyService : IPropertyService
             ForRepair = property.ForRepair,
             InAClosedComplex = property.InAClosedComplex,
             Gasified = property.Gasified,
+            PropertyStatusId = property.PropertyStatusId,
+            PropertyStatusName = property.PropertyStatus?.Name,
             PropertyImages = property.PropertyImages.Select(pi => new Models.PropertyImage
             {
                 Id = pi.Id,
@@ -174,9 +180,25 @@ internal class PropertyService : IPropertyService
         return await this.context.Floors.ToListAsync();
     }
 
+    public async Task<List<PropertyStatus>> GetPropertyStatusesAsync()
+    {
+        return await this.context.PropertyStatuses.ToListAsync();
+    }
+
     public async Task AddPropertyAsync(Models.Property propertyModel, List<IFormFile>? imageFiles)
     {
         var userId = this.GetCurrentUserId();
+
+        int propertyStatusId = 1; // Default to "Available" (ID: 1)
+
+        if (propertyModel.IsForRent)
+        {
+            propertyStatusId = 5; // "For Rent" (ID: 5)
+        }
+        else if (propertyModel.IsForSale)
+        {
+            propertyStatusId = 4; // "For Sale" (ID: 4)
+        }
 
         var property = new Data.Property
         {
@@ -208,6 +230,7 @@ internal class PropertyService : IPropertyService
             ForRepair = propertyModel.ForRepair,
             InAClosedComplex = propertyModel.InAClosedComplex,
             Gasified = propertyModel.Gasified,
+            PropertyStatusId = propertyStatusId,
         };
 
         await this.context.Properties.AddAsync(property);
@@ -288,6 +311,28 @@ internal class PropertyService : IPropertyService
         property.ForRepair = propertyModel.ForRepair;
         property.InAClosedComplex = propertyModel.InAClosedComplex;
         property.Gasified = propertyModel.Gasified;
+
+        if (property.PropertyStatusId != 2 && property.PropertyStatusId != 3)
+        {
+            // Determine PropertyStatusId based on IsForRent and IsForSale flags
+            if (propertyModel.IsForRent)
+            {
+                property.PropertyStatusId = 5; // "For Rent" (ID: 5)
+            }
+            else if (propertyModel.IsForSale)
+            {
+                property.PropertyStatusId = 4; // "For Sale" (ID: 4)
+            }
+            else
+            {
+                property.PropertyStatusId = 1; // "Available" (ID: 1)
+            }
+        }
+
+        if (propertyModel.PropertyStatusId > 0)
+        {
+            property.PropertyStatusId = propertyModel.PropertyStatusId;
+        }
 
         if (imagesToRemove != null && imagesToRemove.Any())
         {

@@ -75,6 +75,8 @@ public class PropertyController : Controller
                 Price = property.Price,
                 IsForRent = property.IsForRent,
                 IsForSale = property.IsForSale,
+                PropertyStatusId = property.PropertyStatusId,
+                PropertyStatusName = property.PropertyStatusName,
                 HasActiveContract = activeContracts.Contains(property.Id),
             }).ToList();
 
@@ -137,6 +139,7 @@ public class PropertyController : Controller
                 AvailableDegreesOfCompletion = await this.propertyService.GetDegreesOfCompletionAsync(),
                 AvailableFloors = await this.propertyService.GetFloorsAsync(),
                 ImageFiles = new List<IFormFile>(),
+                PropertyStatusId = 1,
                 ExistingImagePaths = new List<string>(),
             };
             return this.View(viewModel);
@@ -281,6 +284,8 @@ public class PropertyController : Controller
                     ForRepair = property.ForRepair,
                     InAClosedComplex = property.InAClosedComplex,
                     Gasified = property.Gasified,
+                    PropertyStatusId = property.PropertyStatusId, // Add this line
+                    PropertyStatusName = property.PropertyStatusName,
                     ExistingImagePaths = property.PropertyImages?
                         .Select(pi => pi.ImagePath ?? string.Empty)
                         .Where(path => !string.IsNullOrEmpty(path))

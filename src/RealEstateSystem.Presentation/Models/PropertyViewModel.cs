@@ -111,6 +111,8 @@ public class PropertyViewModel
     public List<string>? ExistingImagePaths { get; set; } = new List<string>();
 
     public bool HasActiveContract { get; set; }
+    public int? PropertyStatusId { get; set; }
+    public string? PropertyStatusName { get; set; }
     // For tracking deleted images during edit
     /*public List<int>? DeletedImageIds { get; set; }*/
 
