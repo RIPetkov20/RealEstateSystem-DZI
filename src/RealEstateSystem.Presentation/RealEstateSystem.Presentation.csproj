@@ -84,6 +84,27 @@
       <_ContentIncludedByDefault Remove="wwwroot\images\Flag\flag-05.png" />
       <_ContentIncludedByDefault Remove="wwwroot\images\Flag\flag-06.png" />
       <_ContentIncludedByDefault Remove="wwwroot\images\Flag\flag001.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\icons\01.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\icons\02.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\icons\03.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\icons\04.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\icons\05.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\icons\06.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\icons\07.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\icons\08.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\shapes\01.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\shapes\02.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\shapes\03.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\shapes\04.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\shapes\05.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\shapes\06.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\dashboard\top-header.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\dashboard\top-header1.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\dashboard\top-header2.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\dashboard\top-header3.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\dashboard\top-header4.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\dashboard\top-header5.png" />
+      <_ContentIncludedByDefault Remove="wwwroot\images\dashboard\top-image.jpg" />
     </ItemGroup>
 
     <ItemGroup>

@@ -12,6 +12,7 @@ using RealEstateSystem.Data;
 using RealEstateSystem.Presentation.Models;
 using RealEstateSystem.Services.Contract.Contract;
 using RealEstateSystem.Services.Contract.Models;
+using RealEstateSystem.Services.PdfExport.Contract;
 using RealEstateSystem.Services.Property.Contract;
 
 namespace RealEstateSystem.Presentation.Controllers;
@@ -21,14 +22,17 @@ public class ContractController : Controller
 {
     private readonly IContractService contractService;
     private readonly IPropertyService propertyService;
+    private readonly IPdfExportService pdfExportService;
     private readonly int pageSize = 10;
 
     public ContractController(
         IContractService contractService,
-        IPropertyService propertyService)
+        IPropertyService propertyService,
+        IPdfExportService pdfExportService)
     {
         this.contractService = contractService;
         this.propertyService = propertyService;
+        this.pdfExportService = pdfExportService;
     }
 
     // GET: Contracts
@@ -456,6 +460,31 @@ public class ContractController : Controller
     public async Task<IActionResult> ConfirmDelete(int id)
     {
         return this.Ok(await this.contractService.DeleteAsync(id));
+    }
+
+    [HttpGet("contract/pdf/{id}")]
+    public async Task<IActionResult> GeneratePdf(int id)
+    {
+        var exists = await this.contractService.ExistsAsync(id);
+        if (!exists)
+        {
+            return this.NotFound();
+        }
+
+        try
+        {
+            var pdfBytes = await this.pdfExportService.GenerateContractPdfAsync(id);
+            // Get the contract details to use in the file name
+            var contractDetails = await this.contractService.GetByIdAsync(id);
+            var fileName = $"Contract_{contractDetails.PropertyName}_{contractDetails.ContractDate:yyyyMMdd}.pdf";
+
+            return this.File(pdfBytes, "application/pdf", fileName);
+        }
+        catch (Exception ex)
+        {
+            // Log the error
+            return this.StatusCode(500, $"Error generating PDF: {ex.Message}");
+        }
     }
 
     private async Task PrepareViewDataForFormAsync(int? propertyId = null)

@@ -32,6 +32,7 @@ public class RealEstateDbContext : IdentityDbContext<ApplicationUser, Applicatio
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
+
         modelBuilder.Entity<PropertyImage>()
             .HasOne(p => p.Property)
             .WithMany(p => p.PropertyImages)

@@ -1,9 +1,12 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace RealEstateSystem.Presentation.Models;
 
 public class RegisterViewModel
 {
+    [Required]
+    [Column(TypeName = "nvarchar(MAX)")]
     public string? UserName { get; set; }
 
     [Required(

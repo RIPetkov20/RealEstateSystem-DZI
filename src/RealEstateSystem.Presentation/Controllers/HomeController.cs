@@ -28,38 +28,11 @@ public class HomeController : Controller
     [AllowAnonymous]
     public IActionResult Index()
     {
-        var viewModel = new IndexViewModel
-        {
-            Title = "Index Title",
-            Name = "PEsho",
-        };
+        var viewModel = new IndexViewModel();
 
         this.ViewBag.Message = "Welcome to RealEstateSystem!!";
 
-        //return this.Ok(emailSent);
-
         return this.View(viewModel);
-    }
-
-    [HttpGet("/BasicForms1")]
-    public IActionResult BasicForms1()
-    {
-        return this.View();
-    }
-
-    public IActionResult Buttons()
-    {
-        return this.RedirectToPage("Buttons");
-    }
-
-    public IActionResult Typography1()
-    {
-        return this.RedirectToPage("/Typography1");
-    }
-
-    public IActionResult BasicTables()
-    {
-        return this.RedirectToPage("/Tables/BasicTables");
     }
 
     public async Task<IActionResult> Login()

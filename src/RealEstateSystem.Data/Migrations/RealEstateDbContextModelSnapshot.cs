@@ -204,7 +204,8 @@ namespace RealEstateSystem.Data.Migrations
 
                     b.Property<string>("UserName")
                         .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
+                        .HasColumnType("nvarchar(256)")
+                        .UseCollation("Latin1_General_100_CI_AS_SC_UTF8");
 
                     b.HasKey("Id");
 

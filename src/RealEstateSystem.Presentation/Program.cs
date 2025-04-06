@@ -1,13 +1,10 @@
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Builder;
-using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using RealEstateSystem.Data;
 using RealEstateSystem.Presentation;
 using RealEstateSystem.Services;
-using RealEstateSystem.Services.Property.Contract;
-using RealEstateSystem.Services.Property.Internal;
 
 var builder = WebApplication.CreateBuilder(args);
 
