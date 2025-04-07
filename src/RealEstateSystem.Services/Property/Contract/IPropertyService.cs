@@ -1,9 +1,7 @@
-using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Essentials.Results;
 using Microsoft.AspNetCore.Http;
-using RealEstateSystem.Common;
 using RealEstateSystem.Data;
 using RealEstateSystem.Services.Property.Models;
 
@@ -21,7 +19,6 @@ public interface IPropertyService
     Task<List<ConstructionType>> GetConstructionTypesAsync();
     Task<List<DegreeOfCompletion>> GetDegreesOfCompletionAsync();
     Task<List<Floor>> GetFloorsAsync();
-    /*Task<IEnumerable<Models.PropertyImage>> GetPropertyImagesAsync(int propertyId);*/
     Task<IEnumerable<PropertyDropdownModel>> GetAllForDropdownAsync();
     Task<List<PropertyStatus>> GetPropertyStatusesAsync();
 }

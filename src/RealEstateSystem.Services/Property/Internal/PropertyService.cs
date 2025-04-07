@@ -8,7 +8,6 @@ using Essentials.Results;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Query;
 using RealEstateSystem.Data;
 using RealEstateSystem.Services.Property.Contract;
 using RealEstateSystem.Services.Property.Models;
@@ -34,13 +33,14 @@ internal class PropertyService : IPropertyService
 
         var properties = await this.context.Properties
             .Where(p => p.UserId == userId)
-            .Include(p => p.Area) // Include Area navigation property
+            .Include(p => p.Area)
             .Include(p => p.PropertyType)
             .Include(p => p.ConstructionType)
             .Include(p => p.DegreeOfCompletion)
             .Include(p => p.Floor)
             .Include(p => p.PropertyStatus)
             .Include(p => p.PropertyImages)
+            .OrderByDescending(p => p.Id)
             .ToListAsync();
         return properties.Select(p => new Models.Property
         {
@@ -96,7 +96,7 @@ internal class PropertyService : IPropertyService
         var property = await this.context.Properties
             .Where(p => p.Id == id && p.UserId == userId)
             .Include(p => p.Area)
-            .Include(p => p.PropertyType) // Include Area entity
+            .Include(p => p.PropertyType)
             .Include(p => p.ConstructionType)
             .Include(p => p.DegreeOfCompletion)
             .Include(p => p.Floor)
@@ -151,7 +151,6 @@ internal class PropertyService : IPropertyService
                 Id = pi.Id,
                 ImagePath = pi.ImagePath,
             }).ToList(),
-            // Default to empty list,
         };
     }
 
@@ -189,15 +188,15 @@ internal class PropertyService : IPropertyService
     {
         var userId = this.GetCurrentUserId();
 
-        int propertyStatusId = 1; // Default to "Available" (ID: 1)
+        int propertyStatusId = 1;
 
         if (propertyModel.IsForRent)
         {
-            propertyStatusId = 5; // "For Rent" (ID: 5)
+            propertyStatusId = 5;
         }
         else if (propertyModel.IsForSale)
         {
-            propertyStatusId = 4; // "For Sale" (ID: 4)
+            propertyStatusId = 4;
         }
 
         var property = new Data.Property
@@ -243,22 +242,18 @@ internal class PropertyService : IPropertyService
             {
                 if (imageFile.Length > 0)
                 {
-                    // Generate unique filename
                     var fileName = $"{Guid.NewGuid()}_{imageFile.FileName}";
                     var uploadFolder = Path.Combine(this.environment.WebRootPath, "images", "properties");
 
-                    // Ensure directory exists
                     Directory.CreateDirectory(uploadFolder);
 
                     var filePath = Path.Combine(uploadFolder, fileName);
 
-                    // Save file
                     using (var stream = new FileStream(filePath, FileMode.Create))
                     {
                         await imageFile.CopyToAsync(stream);
                     }
 
-                    // Create PropertyImage entry
                     propertyImages.Add(new Data.PropertyImage
                     {
                         PropertyId = property.Id,
@@ -267,7 +262,6 @@ internal class PropertyService : IPropertyService
                 }
             }
 
-            // Add images to context
             await this.context.PropertyImages.AddRangeAsync(propertyImages);
             await this.context.SaveChangesAsync();
         }
@@ -275,8 +269,6 @@ internal class PropertyService : IPropertyService
 
     public async Task UpdatePropertyAsync(Models.Property propertyModel, List<IFormFile>? newImageFiles, List<string>? imagesToRemove)
     {
-        //var userId = this.GetCurrentUserId();
-
         var property = await this.context.Properties
             .Include(p => p.PropertyImages)
             .FirstOrDefaultAsync(p => p.Id == propertyModel.Id);
@@ -314,18 +306,17 @@ internal class PropertyService : IPropertyService
 
         if (property.PropertyStatusId != 2 && property.PropertyStatusId != 3)
         {
-            // Determine PropertyStatusId based on IsForRent and IsForSale flags
             if (propertyModel.IsForRent)
             {
-                property.PropertyStatusId = 5; // "For Rent" (ID: 5)
+                property.PropertyStatusId = 5;
             }
             else if (propertyModel.IsForSale)
             {
-                property.PropertyStatusId = 4; // "For Sale" (ID: 4)
+                property.PropertyStatusId = 4;
             }
             else
             {
-                property.PropertyStatusId = 1; // "Available" (ID: 1)
+                property.PropertyStatusId = 1;
             }
         }
 
@@ -342,7 +333,6 @@ internal class PropertyService : IPropertyService
 
             foreach (var imageToDelete in imagesToDelete)
             {
-                    // Remove physical file
                 if (!string.IsNullOrEmpty(imageToDelete.ImagePath))
                 {
                     var filePath = Path.Combine(this.environment.WebRootPath, "images", "properties", imageToDelete.ImagePath);
@@ -352,12 +342,10 @@ internal class PropertyService : IPropertyService
                     }
                 }
 
-                    // Remove from database
                 this.context.PropertyImages.Remove(imageToDelete);
             }
         }
 
-            // Add new images
         if (newImageFiles != null && newImageFiles.Any())
         {
             var newPropertyImages = new List<Data.PropertyImage>();
@@ -365,22 +353,18 @@ internal class PropertyService : IPropertyService
             {
                 if (imageFile.Length > 0)
                 {
-                        // Generate unique filename
                     var fileName = $"{Guid.NewGuid()}_{imageFile.FileName}";
                     var uploadFolder = Path.Combine(this.environment.WebRootPath, "images", "properties");
 
-                        // Ensure directory exists
                     Directory.CreateDirectory(uploadFolder);
 
                     var filePath = Path.Combine(uploadFolder, fileName);
 
-                        // Save file
                     using (var stream = new FileStream(filePath, FileMode.Create))
                     {
                         await imageFile.CopyToAsync(stream);
                     }
 
-                        // Create PropertyImage entry
                     newPropertyImages.Add(new Data.PropertyImage
                     {
                         PropertyId = property.Id,
@@ -389,11 +373,9 @@ internal class PropertyService : IPropertyService
                 }
             }
 
-                // Add new images to context
             await this.context.PropertyImages.AddRangeAsync(newPropertyImages);
         }
 
-        // Save the changes in the context
         this.context.Properties.Update(property);
         await this.context.SaveChangesAsync();
     }

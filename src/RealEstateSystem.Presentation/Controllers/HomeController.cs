@@ -30,19 +30,9 @@ public class HomeController : Controller
     {
         var viewModel = new IndexViewModel();
 
-        this.ViewBag.Message = "Welcome to RealEstateSystem!!";
+        this.ViewBag.Message = "Welcome to RealEstateSystem!";
 
         return this.View(viewModel);
-    }
-
-    public async Task<IActionResult> Login()
-    {
-        return this.View();
-    }
-
-    public async Task<IActionResult> Register()
-    {
-        return this.View();
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

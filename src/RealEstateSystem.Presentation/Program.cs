@@ -43,7 +43,6 @@ builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddData(builder.Configuration);
 builder.Services.AddServices(builder.Configuration);
-//builder.Services.AddInquiryServices();
 
 builder.Services.AddMvc();
 
@@ -53,12 +52,10 @@ await app.PrepareAsync();
 
 if (app.Environment.IsDevelopment())
 {
-    //do nothing
 }
 else
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
     app.UseHttpsRedirection();
 }

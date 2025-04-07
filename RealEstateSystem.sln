@@ -18,6 +18,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "SolutionFiles", "SolutionFi
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RealEstateSystem.Services.Tests", "test\RealEstateSystem.Services.Tests\RealEstateSystem.Services.Tests.csproj", "{4D47BDE9-64FE-4192-95D0-E729635EF531}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RealEstateSystem.Presentation.Tests", "test\RealEstateSystem.Presentation.Tests\RealEstateSystem.Presentation.Tests.csproj", "{00AA4E18-F5E6-4F3F-9636-E6DCA9EC473E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -44,5 +46,9 @@ Global
 		{4D47BDE9-64FE-4192-95D0-E729635EF531}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4D47BDE9-64FE-4192-95D0-E729635EF531}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4D47BDE9-64FE-4192-95D0-E729635EF531}.Release|Any CPU.Build.0 = Release|Any CPU
+		{00AA4E18-F5E6-4F3F-9636-E6DCA9EC473E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{00AA4E18-F5E6-4F3F-9636-E6DCA9EC473E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{00AA4E18-F5E6-4F3F-9636-E6DCA9EC473E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{00AA4E18-F5E6-4F3F-9636-E6DCA9EC473E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

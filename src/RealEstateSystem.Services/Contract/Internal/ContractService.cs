@@ -176,15 +176,18 @@ internal class ContractService : IContractService
             throw new InvalidOperationException($"Contract with ID {id} not found or doesn't belong to current user.");
         }
 
-        var client = await this.GetOrCreateClientAsync(model.Client!);
+        // Store the old contract type ID before updating
+        int oldContractTypeId = contract.ContractTypeId;
 
+        var client = await this.GetOrCreateClientAsync(model.Client!);
         var landlordOrSeller = await this.GetOrCreateLandlordOrSellerAsync(model.LandlordOrSeller!);
 
+        // Update contract
         contract.PropertyId = model.PropertyId;
         contract.ContractDate = model.ContractDate;
         contract.StartDate = model.StartDate;
         contract.ExpiryDate = model.ExpiryDate;
-        contract.ContractTypeId = model.ContractTypeId;
+        contract.ContractTypeId = model.ContractTypeId;  // Update with new type ID
         contract.ClientId = client.Id;
         contract.LandlordOrSellerId = landlordOrSeller.Id;
         contract.FinalPriceOrRent = model.FinalPriceOrRent;
@@ -205,7 +208,8 @@ internal class ContractService : IContractService
             contract.SecurityDeposit = null;
         }
 
-        var oldContractType = await this.context.ContractTypes.FindAsync(contract.ContractTypeId);
+        // Now use the stored oldContractTypeId instead of the already updated contract.ContractTypeId
+        var oldContractType = await this.context.ContractTypes.FindAsync(oldContractTypeId);
         var newContractType = await this.context.ContractTypes.FindAsync(model.ContractTypeId);
 
         if (oldContractType!.Name != newContractType!.Name)
