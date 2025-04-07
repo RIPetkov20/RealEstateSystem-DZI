@@ -28,6 +28,9 @@ public class RealEstateDbContext : IdentityDbContext<ApplicationUser, Applicatio
     public DbSet<LandlordOrSeller> LandlordOrSellers { get; set; }
     public DbSet<PropertyStatus> PropertyStatuses { get; set; }
     public DbSet<PaymentMethod> PaymentMethods { get; set; }
+    public DbSet<InquiryTypeEntity> InquiryTypes { get; set; }
+    public DbSet<InquiryStatusEntity> InquiryStatuses { get; set; }
+    public DbSet<PropertyInquiry> PropertyInquiries { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -89,11 +92,33 @@ public class RealEstateDbContext : IdentityDbContext<ApplicationUser, Applicatio
             .HasForeignKey(c => c.UserId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        modelBuilder.Entity<PropertyInquiry>()
+            .HasOne(pi => pi.Property)
+            .WithMany()
+            .HasForeignKey(pi => pi.PropertyId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<PropertyInquiry>()
+            .HasOne(pi => pi.Client)
+            .WithMany()
+            .HasForeignKey(pi => pi.ClientId)
+            .OnDelete(DeleteBehavior.Restrict);
+
         modelBuilder.Entity<PaymentMethod>().HasData(
             new PaymentMethod { Id = 1, Name = "Банков превод" },
             new PaymentMethod { Id = 2, Name = "В брой" },
             new PaymentMethod { Id = 3, Name = "Чек" },
             new PaymentMethod { Id = 4, Name = "Кредитна карта" },
             new PaymentMethod { Id = 5, Name = "Директен дебит" });
+
+        modelBuilder.Entity<InquiryTypeEntity>().HasData(
+            new InquiryTypeEntity { Id = 1, Name = "Наемане" },
+            new InquiryTypeEntity { Id = 2, Name = "Покупка" });
+
+        modelBuilder.Entity<InquiryStatusEntity>().HasData(
+            new InquiryStatusEntity { Id = 1, Name = "Ново" },
+            new InquiryStatusEntity { Id = 2, Name = "Прочетено" },
+            new InquiryStatusEntity { Id = 3, Name = "Установена връзка с клиента" },
+            new InquiryStatusEntity { Id = 4, Name = "Затворено" });
     }
 }

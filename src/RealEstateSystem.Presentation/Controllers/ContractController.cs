@@ -35,7 +35,6 @@ public class ContractController : Controller
         this.pdfExportService = pdfExportService;
     }
 
-    // GET: Contracts
     [HttpGet("contract/index")]
     public async Task<IActionResult> Index(int page = 1)
     {

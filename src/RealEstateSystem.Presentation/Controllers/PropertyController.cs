@@ -16,7 +16,7 @@ using Property = RealEstateSystem.Services.Property.Models.Property;
 
 namespace RealEstateSystem.Presentation.Controllers;
 
-[Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
+[Authorize(Policy = "PropertyManagerPolicy")]
 public class PropertyController : Controller
     {
         private readonly IPropertyService propertyService;
@@ -103,31 +103,6 @@ public class PropertyController : Controller
             return this.View(model);
         }
 
-        /*[HttpGet("/index")]
-        public async Task<IActionResult> Index()
-        {
-            var properties = await this.propertyService.GetAllPropertiesAsync();
-            var viewModels = new List<PropertyViewModel>();
-
-            foreach (var property in properties)
-            {
-                viewModels.Add(new PropertyViewModel
-                {
-                    Id = property.Id,
-                    Name = property.Name,
-                    Description = property.Description,
-                    Type = property.Type,
-                    Location = property.Location,
-                    Owner = property.Owner,
-                    Price = property.Price,
-                    IsForRent = property.IsForRent,
-                    IsForSale = property.IsForSale,
-                });
-            }
-
-            return this.View(viewModels);
-        }*/
-
         [HttpGet("property/create")]
         public async Task<IActionResult> Create()
         {
@@ -193,53 +168,6 @@ public class PropertyController : Controller
             return this.RedirectToAction("Index");
         }
 
-        /*[HttpPost("/create")]
-        public async Task<IActionResult> Create(PropertyViewModel viewModel)
-        {
-            if (!this.ModelState.IsValid)
-            {
-                /*viewModel.AvailableAreas = await this.propertyService.GetPropertyAreasAsync();#1# // Reload types if validation fails
-                viewModel.AvailablePropertyTypes = await this.propertyService.GetPropertyTypesAsync(); // Reload types if validation fails
-                viewModel.AvailableConstructionTypes = await this.propertyService.GetConstructionTypesAsync();
-                viewModel.AvailableDegreesOfCompletion = await this.propertyService.GetDegreesOfCompletionAsync();
-                viewModel.AvailableFloors = await this.propertyService.GetFloorsAsync();
-                return this.View(viewModel);
-            }
-
-            var property = new Property
-            {
-                Id = viewModel.Id,
-                Name = viewModel.Name,
-                Space = viewModel.Space,
-                ConstructionTypeId = viewModel.ConstructionTypeId,
-                YearOfConstruction = viewModel.YearOfConstruction,
-                DegreeOfCompletionId = viewModel.DegreeOfCompletionId,
-                FloorId = viewModel.FloorId,
-                FloorNumber = viewModel.FloorNumber,
-                Yard = viewModel.Yard,
-                /*AreaId = viewModel.AreaId,#1#
-                Description = viewModel.Description,
-                PropertyTypeId = viewModel.PropertyTypeId,
-                Location = viewModel.Location,
-                Owner = viewModel.Owner,
-                Price = viewModel.Price!.Value,
-                IsForRent = viewModel.IsForRent,
-                IsForSale = viewModel.IsForSale,
-                Furnished = viewModel.Furnished,
-                Unfurnished = viewModel.Unfurnished,
-                SeaPanorama = viewModel.SeaPanorama,
-                MountainPanorama = viewModel.MountainPanorama,
-                GarageOrParkingSpace = viewModel.GarageOrParkingSpace,
-                AfterRepair = viewModel.AfterRepair,
-                ForRepair = viewModel.ForRepair,
-                InAClosedComplex = viewModel.InAClosedComplex,
-                Gasified = viewModel.Gasified,
-            };
-
-            await this.propertyService.AddPropertyAsync(property);
-            return this.RedirectToAction("Index");
-        }*/
-
         [HttpGet("/edit/{id}")]
         public async Task<IActionResult> Edit(int id)
         {
@@ -299,13 +227,6 @@ public class PropertyController : Controller
         [HttpPost("/edit/{id}")]
         public async Task<IActionResult> Edit(PropertyViewModel viewModel, List<string>? imagesToRemove)
         {
-            /*viewModel.ImageFiles ??= imageFiles;*/
-            /*var existingProperty = await this.propertyService.GetPropertyByIdAsync(viewModel.Id);*/
-            /*if (existingProperty == null)
-            {
-                return this.NotFound();
-            }*/
-
             if (!this.ModelState.IsValid)
             {
                 viewModel.AvailableAreas = await this.propertyService.GetPropertyAreasAsync();

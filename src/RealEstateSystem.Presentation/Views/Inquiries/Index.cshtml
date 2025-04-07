@@ -1,0 +1,182 @@
+@model RealEstateSystem.Presentation.Models.InquiryListViewModel
+
+@{
+    Layout = "_Layout";
+    ViewData["Title"] = "Запитвания за имоти";
+}
+
+<head>
+    <style>
+        .action-buttons .btn.btn-icon:hover {
+            background-color: transparent !important;
+        }
+        .badge {
+            white-space: normal;
+            word-wrap: break-word;
+            word-break: break-word;
+            max-width: 200px;
+        }
+    </style>
+    <link rel="stylesheet" href="~/css/propertiesTable.css">
+</head>
+
+<div class="container mt-5">
+    <div class="card property-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="header-title">
+                <h2 class="display-7 fw-bold text-primary">Запитвания за имоти</h2>
+            </div>
+        </div>
+
+        <div class="card-body">
+            @if (!Model.Inquiries.Any())
+            {
+            <div class="alert alert-info">
+                <p class="mb-0">Нямате запитвания за имоти все още.</p>
+            </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered">
+                        <thead>
+                        <tr>
+                            <th>Статус</th>
+                            <th>Имот</th>
+                            <th>Клиент</th>
+                            <th>Вид</th>
+                            <th>Получено на</th>
+                            <th>Действия</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var inquiry in Model.Inquiries)
+                        {
+                            <tr class="@(!inquiry.IsRead ? "unread-row" : "")">
+                                <td>
+                                    @switch (inquiry.StatusName?.ToLower())
+                                    {
+                                        default:
+                                            <span class="badge bg-primary">@inquiry.StatusName</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>@inquiry.PropertyName</td>
+                                <td>
+                                    <div>@inquiry.ClientName</div>
+                                    <small class="text-muted">@inquiry.ClientEmail</small>
+                                </td>
+                                <td>
+                                    @switch (inquiry.InquiryTypeName?.ToLower())
+                                    {
+                                        default:
+                                            <span class="badge bg-primary">@inquiry.InquiryTypeName</span>
+                                            break;
+                                    }
+                                </td>
+                                <td>
+                                    @inquiry.CreatedAt.ToString("MMM dd, yyyy")
+                                    <div>
+                                        <small class="text-muted">@inquiry.CreatedAt.ToString("HH:mm")</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="action-buttons d-flex">
+                                        <div class="d-flex gap-2">
+                                            <a asp-action="Details" asp-route-id="@inquiry.Id" class="btn btn-sm btn-icon text-primary flex-end" data-bs-toggle="tooltip" aria-label="ViewDetails" data-bs-original-title="Детайли">
+                                                <span class="btn-inner">
+                                                    <svg class="icon-20" width="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M15.1614 12.0531C15.1614 13.7991 13.7454 15.2141 11.9994 15.2141C10.2534 15.2141 8.83838 13.7991 8.83838 12.0531C8.83838 10.3061 10.2534 8.89111 11.9994 8.89111C13.7454 8.89111 15.1614 10.3061 15.1614 12.0531Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M11.998 19.355C15.806 19.355 19.289 16.617 21.25 12.053C19.289 7.48898 15.806 4.75098 11.998 4.75098H12.002C8.194 4.75098 4.711 7.48898 2.75 12.053C4.711 16.617 8.194 19.355 12.002 19.355H11.998Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                    </svg>
+                                                </span>
+                                            </a>
+                                            <a href="#" class="delete-inquiry-btn" data-id="@inquiry.Id">
+                                                <i class="btn btn-sm btn-icon text-danger" data-bs-toggle="tooltip" aria-label="Delete Inquiry" data-bs-original-title="Изтрий">
+                                                    <span class="btn-inner">
+                                                        <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor">
+                                                            <path d="M19.3248 9.46826C19.3248 9.46826 18.7818 16.2033 18.4668 19.0403C18.3168 20.3953 17.4798 21.1893 16.1088 21.2143C13.4998 21.2613 10.8878 21.2643 8.27979 21.2093C6.96079 21.1823 6.13779 20.3783 5.99079 19.0473C5.67379 16.1853 5.13379 9.46826 5.13379 9.46826" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                            <path d="M20.708 6.23975H3.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                            <path d="M17.4406 6.23973C16.6556 6.23973 15.9796 5.68473 15.8256 4.91573L15.5826 3.69973C15.4326 3.13873 14.9246 2.75073 14.3456 2.75073H10.1126C9.53358 2.75073 9.02558 3.13873 8.87558 3.69973L8.63258 4.91573C8.47858 5.68473 7.80258 6.23973 7.01758 6.23973" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                        </svg>
+                                                    </span>
+                                                </i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+                
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(Model.PagingInfo.CurrentPage == 1 ? "disabled" : "")">
+                        <a class="page-link" href="?page=@(Model.PagingInfo.CurrentPage - 1)" aria-label="Previous">
+                            <span aria-hidden="true">«</span>
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= Model.PagingInfo.TotalPages; i++)
+                    {
+                    <li class="page-item @(i == Model.PagingInfo.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="?page=@i">@i</a>
+                    </li>
+                    }
+
+                    <li class="page-item @(Model.PagingInfo.CurrentPage == Model.PagingInfo.TotalPages ? "disabled" : "")">
+                        <a class="page-link" href="?page=@(Model.PagingInfo.CurrentPage + 1)" aria-label="Next">
+                            <span aria-hidden="true">»</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    $(".delete-inquiry-btn").on("click", function () {
+        const inquiryId = $(this).data("id");
+        Swal.fire({
+            title: "Сигурни ли сте?",
+            text: "Наистина ли искате да изтриете това запитване?",
+            icon: "question",
+            showCancelButton: true,
+            confirmButtonColor: "#3a57e8",
+            cancelButtonColor: "#c03221",
+            confirmButtonText: "Да",
+            cancelButtonText: "Не"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                fetch(`${inquiryId}`, {
+                    method: "DELETE",
+                })
+                    .then(r => r.json().then(result => {
+                        if (result.succeeded) {
+                            Swal.fire({
+                                title: "Изтрито!",
+                                text: "Запитването беше изтрито.",
+                                icon: "success",
+                                confirmButtonColor: "#3a57e8",
+                            }).then(() => {
+                                window.location.reload();
+                            });
+                        } else {
+                            Swal.fire({
+                                title: "Error!",
+                                text: "Something went wrong.",
+                                icon: "error",
+                                confirmButtonColor: "#c03221",
+                            });
+                        }
+                    }));
+            }
+        });
+    });
+</script>
+}

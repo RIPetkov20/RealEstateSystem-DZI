@@ -257,7 +257,7 @@ Layout = "_Layout";
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label fw-bold">Existing Images</label>
+                            <label class="form-label fw-bold">@Properties.ExistingImages</label>
                             <div class="row g-3 existing-images-container">
                                 @if (Model.ExistingImagePaths != null && Model.ExistingImagePaths.Any())
                                 {
@@ -276,7 +276,7 @@ Layout = "_Layout";
                                                    value="@imagePath"
                                                    class="form-check-input delete-image-checkbox"/>
                                             <label class="form-check-label" for="removeImage-@imagePath">
-                                                Remove
+                                                @Properties.Delete
                                             </label>
                                         </div>
                                     </div>
@@ -285,13 +285,13 @@ Layout = "_Layout";
                                 }
                                 else
                                 {
-                                    <p class="text-muted">No images uploaded yet.</p>
+                                    <p class="text-muted">Все още няма качени снимки.</p>
                                 }
                             </div>
                         </div>
 
                         <div class="mb-3">
-                            <label asp-for="ImageFiles" class="form-label fw-bold">Add More Images</label>
+                            <label asp-for="ImageFiles" class="form-label fw-bold">@Properties.AddMoreImages</label>
                             <input asp-for="ImageFiles" type="file" multiple class="form-control" />
                             <span class="text-danger" asp-validation-for="ImageFiles"></span>
                         </div>

@@ -12,22 +12,21 @@ body {
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 .card-header {
-    padding: 1.6rem; /* Consistent padding with the table */
+    padding: 1.6rem;
     font-size: 1.25rem;
-    /* Optional: Add background color to match the design */
-    color: white; /* Ensure text is visible */
-    border-bottom: 1px solid #dee2e6; /* Optional: Add a border to separate header and body */
+    color: white;
+    border-bottom: 1px solid #dee2e6;
 }
 .card-body {
-    padding: 1.5rem; /* Match the padding of the card-header */
+    padding: 1.5rem;
 }
 
 .table-responsive {
-    margin: 0; /* Remove any default margin */
+    margin: 0;
 }
 .table {
-    width: 100%; /* Ensure the table takes full width */
-    margin-bottom: 0; /* Remove default margin */
+    width: 100%;
+    margin-bottom: 0;
     border-radius: 20px;
 }
 
@@ -42,11 +41,11 @@ body {
     word-wrap: break-word;
 }
 .table th, .table td {
-    padding: 0.5rem; /* Consistent padding with the header */
+    padding: 0.5rem;
 }
 .header-title {
     display: flex;
-    align-items: center; /* Align items vertically */
+    align-items: center;
     padding: 0.2rem;
 }
 .table tbody td {
@@ -120,4 +119,8 @@ td:nth-child(4) {
     word-wrap: break-word;
     word-break: break-word;
     max-width: 200px;
+}
+.action-buttons {
+    justify-content: center;
+    width: 100%;
 }

@@ -1,7 +1,7 @@
 @model RealEstateSystem.Presentation.Models.ContractFormViewModel
 
 @{
-ViewData["Title"] = "Edit Contract";
+ViewData["Title"] = @Contracts.EditContractTitle;
 }
 
 <head>
@@ -15,7 +15,7 @@ ViewData["Title"] = "Edit Contract";
 <div class="container mt-5"><div>
 <br>
 <div style="box-shadow: 0 4px 10px #3a57e8!important;" class="card shadow-lg card-body bg-white py-3 rounded-3">
-    <h1 class="text-primary text-center">Edit Contract</h1>
+    <h1 class="text-primary text-center">@Contracts.EditContractTitle</h1>
 </div>
 
 <br>
@@ -24,44 +24,44 @@ ViewData["Title"] = "Edit Contract";
 
 <div class="card mb-4">
     <div class="card-header card-header bg-primary py-3">
-        <h4 class="text-white text-center">Contract Information</h4>
+        <h4 class="text-white text-center">@Contracts.ContractInformation</h4>
     </div>
     <div class="card-body">
         <div class="row">
             <div class="col-md-6">
                 <div class="form-group">
-                    <label asp-for="PropertyId" class="control-label fw-bold text-primary">Property <span class="text-danger">*</span></label>
+                    <label asp-for="PropertyId" class="control-label fw-bold text-primary">@Contracts.PropertyName <span class="text-danger">*</span></label>
                     <select asp-for="PropertyId" class="form-control" asp-items="ViewBag.PropertyId" required>
-                        <option value="">-- Select Property --</option>
+                        <option value="">@Contracts.SelectProperty</option>
                     </select>
                     <span asp-validation-for="PropertyId" class="text-danger"></span>
                 </div>
                 <div class="form-group">
-                    <label asp-for="ContractTypeId" class="control-label fw-bold text-primary">Contract Type <span class="text-danger">*</span></label>
+                    <label asp-for="ContractTypeId" class="control-label fw-bold text-primary">@Contracts.ContractTypeName <span class="text-danger">*</span></label>
                     <select asp-for="ContractTypeId" class="form-control" asp-items="ViewBag.ContractTypeId" required id="ContractTypeId">
-                        <option value="">-- Select Contract Type --</option>
+                        <option value="">@Contracts.SelectContractType</option>
                     </select>
                     <span asp-validation-for="ContractTypeId" class="text-danger"></span>
                 </div>
                 <div class="form-group">
-                    <label asp-for="ContractDate" class="control-label fw-bold text-primary">Contract Date <span class="text-danger">*</span></label>
+                    <label asp-for="ContractDate" class="control-label fw-bold text-primary">@Contracts.ContractDate <span class="text-danger">*</span></label>
                     <input asp-for="ContractDate" class="form-control" type="date" required/>
                     <span asp-validation-for="ContractDate" class="text-danger"></span>
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <label asp-for="StartDate" class="control-label fw-bold text-primary">Start Date</label>
+                    <label asp-for="StartDate" class="control-label fw-bold text-primary">@Contracts.StartDate</label>
                     <input asp-for="StartDate" class="form-control" type="date"/>
                     <span asp-validation-for="StartDate" class="text-danger"></span>
                 </div>
                 <div class="form-group">
-                    <label asp-for="ExpiryDate" class="control-label fw-bold text-primary">Expiry Date</label>
+                    <label asp-for="ExpiryDate" class="control-label fw-bold text-primary">@Contracts.ExpiryDate</label>
                     <input asp-for="ExpiryDate" class="form-control" type="date"/>
                     <span asp-validation-for="ExpiryDate" class="text-danger"></span>
                 </div>
                 <div class="form-group">
-                    <label asp-for="FinalPriceOrRent" class="control-label fw-bold text-primary">Final Price/Rent <span class="text-danger">*</span></label>
+                    <label asp-for="FinalPriceOrRent" class="control-label fw-bold text-primary">@Contracts.FinalPriceOrRent <span class="text-danger">*</span></label>
                     <input asp-for="FinalPriceOrRent" class="form-control" type="number" step="0.01" required/>
                     <span asp-validation-for="FinalPriceOrRent" class="text-danger"></span>
                 </div>
@@ -71,14 +71,14 @@ ViewData["Title"] = "Edit Contract";
         <div class="row" id="rentalFields">
             <div class="col-md-6">
                 <div class="form-group">
-                    <label asp-for="MonthlyRent" class="control-label fw-bold text-primary">Monthly Rent</label>
+                    <label asp-for="MonthlyRent" class="control-label fw-bold text-primary">@Contracts.MonthlyRent</label>
                     <input asp-for="MonthlyRent" class="form-control" type="number" step="0.01"/>
                     <span asp-validation-for="MonthlyRent" class="text-danger"></span>
                 </div>
             </div>
             <div class="col-md-6">
                 <div class="form-group">
-                    <label asp-for="SecurityDeposit" class="control-label fw-bold text-primary">Security Deposit</label>
+                    <label asp-for="SecurityDeposit" class="control-label fw-bold text-primary">@Contracts.SecurityDeposit</label>
                     <input asp-for="SecurityDeposit" class="form-control" type="number" step="0.01"/>
                     <span asp-validation-for="SecurityDeposit" class="text-danger"></span>
                 </div>
@@ -86,21 +86,21 @@ ViewData["Title"] = "Edit Contract";
         </div>
 
         <div class="form-group">
-            <label asp-for="PaymentMethodId" class="control-label fw-bold text-primary">Начин на плащане</label>
+            <label asp-for="PaymentMethodId" class="control-label fw-bold text-primary">@Contracts.PaymentMethod</label>
             <select asp-for="PaymentMethodId" class="form-control" asp-items="ViewBag.PaymentMethodId">
-                <option value="">-- Изберете начин на плащане --</option>
+                <option value="">@Contracts.ChoosePaymentMethod</option>
             </select>
             <span asp-validation-for="PaymentMethodId" class="text-danger"></span>
         </div>
 
         <div class="form-group">
-            <label asp-for="PaymentTerms" class="control-label fw-bold text-primary">Payment Terms</label>
+            <label asp-for="PaymentTerms" class="control-label fw-bold text-primary">@Contracts.PaymentTerms</label>
             <textarea asp-for="PaymentTerms" class="form-control" rows="3"></textarea>
             <span asp-validation-for="PaymentTerms" class="text-danger"></span>
         </div>
 
         <div class="form-group">
-            <label asp-for="AdditionalConditions" class="control-label fw-bold text-primary">Additional Conditions</label>
+            <label asp-for="AdditionalConditions" class="control-label fw-bold text-primary">@Contracts.AdditionalConditions</label>
             <textarea asp-for="AdditionalConditions" class="form-control" rows="3"></textarea>
             <span asp-validation-for="AdditionalConditions" class="text-danger"></span>
         </div>
@@ -112,55 +112,53 @@ ViewData["Title"] = "Edit Contract";
     <div class="col-md-6">
         <div class="card mb-4">
             <div class="card-header card-header bg-primary py-3">
-                <h4 class="text-white text-center">Client Information</h4>
+                <h4 class="text-white text-center">@Contracts.ClientInformation</h4>
             </div>
             <div class="card-body">
 
                 <div class="form-group">
-                    <label asp-for="Client!.EntityTypeId" class="control-label fw-bold text-primary">Entity Type <span class="text-danger">*</span></label>
+                    <label asp-for="Client!.EntityTypeId" class="control-label fw-bold text-primary">@Contracts.EntityType <span class="text-danger">*</span></label>
                     <select asp-for="Client!.EntityTypeId" class="form-control" asp-items="ViewBag.EntityTypeId" id="clientEntityTypeId" required>
                     </select>
                     <span asp-validation-for="Client!.EntityTypeId" class="text-danger"></span>
                 </div>
                 <input type="hidden" asp-for="Client!.IsLegalEntity" id="clientIsLegalEntity"/>
                 <input type="hidden" asp-for="Client!.Id"/>
-
-                <!-- Common fields for both natural persons and legal entities -->
+                
                 <div class="form-group">
-                    <label asp-for="Client!.Name" class="control-label fw-bold text-primary">Name <span class="text-danger">*</span></label>
+                    <label asp-for="Client!.Name" class="control-label fw-bold text-primary">@Contracts.Name <span class="text-danger">*</span></label>
                     <input asp-for="Client!.Name" class="form-control" required/>
                     <span asp-validation-for="Client!.Name" class="text-danger"></span>
                 </div>
                 <div class="form-group">
-                    <label asp-for="Client!.Address" class="control-label fw-bold text-primary">Address <span class="text-danger">*</span></label>
+                    <label asp-for="Client!.Address" class="control-label fw-bold text-primary">@Contracts.Address <span class="text-danger">*</span></label>
                     <input asp-for="Client!.Address" class="form-control" required/>
                     <span asp-validation-for="Client!.Address" class="text-danger"></span>
                 </div>
                 <div class="form-group">
-                    <label asp-for="Client!.PhoneNumber" class="control-label fw-bold text-primary">Phone Number <span class="text-danger">*</span></label>
+                    <label asp-for="Client!.PhoneNumber" class="control-label fw-bold text-primary">@Contracts.PhoneNumber <span class="text-danger">*</span></label>
                     <input asp-for="Client!.PhoneNumber" class="form-control" type="number" required/>
                     <span asp-validation-for="Client!.PhoneNumber" class="text-danger"></span>
                 </div>
-
-                <!-- Natural person fields -->
+                
                 <div id="clientNaturalPersonFields">
                     <div class="form-group">
-                        <label asp-for="Client!.IdentificationNumber" class="control-label fw-bold text-primary">Identification Number <span class="text-danger">*</span></label>
+                        <label asp-for="Client!.IdentificationNumber" class="control-label fw-bold text-primary">@Contracts.IdentificationNumber <span class="text-danger">*</span></label>
                         <input asp-for="Client!.IdentificationNumber" class="form-control client-natural-person-required" type="number"/>
                         <span asp-validation-for="Client!.IdentificationNumber" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="Client!.IdCardNumber" class="control-label fw-bold text-primary">ID Card Number <span class="text-danger">*</span></label>
+                        <label asp-for="Client!.IdCardNumber" class="control-label fw-bold text-primary">@Contracts.IDCardNumber <span class="text-danger">*</span></label>
                         <input asp-for="Client!.IdCardNumber" class="form-control client-natural-person-required"/>
                         <span asp-validation-for="Client!.IdCardNumber" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="Client!.IssuedOn" class="control-label fw-bold text-primary">Issued On <span class="text-danger">*</span></label>
+                        <label asp-for="Client!.IssuedOn" class="control-label fw-bold text-primary">@Contracts.IssuedOn <span class="text-danger">*</span></label>
                         <input asp-for="Client!.IssuedOn" class="form-control client-natural-person-required" type="date"/>
                         <span asp-validation-for="Client!.IssuedOn" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="Client!.IssuedBy" class="control-label fw-bold text-primary">Issued By <span class="text-danger">*</span></label>
+                        <label asp-for="Client!.IssuedBy" class="control-label fw-bold text-primary">@Contracts.IssuedBy <span class="text-danger">*</span></label>
                         <input asp-for="Client!.IssuedBy" class="form-control client-natural-person-required"/>
                         <span asp-validation-for="Client!.IssuedBy" class="text-danger"></span>
                     </div>
@@ -169,12 +167,12 @@ ViewData["Title"] = "Edit Contract";
                 <!-- Legal entity fields -->
                 <div id="clientLegalEntityFields" style="display: none;">
                     <div class="form-group">
-                        <label asp-for="Client!.UIC" class="control-label fw-bold text-primary">UIC (Unique Identification Code) <span class="text-danger">*</span></label>
+                        <label asp-for="Client!.UIC" class="control-label fw-bold text-primary">@Contracts.UIC <span class="text-danger">*</span></label>
                         <input asp-for="Client!.UIC" class="form-control client-legal-entity-required"/>
                         <span asp-validation-for="Client!.UIC" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="Client!.RepresentativeOfficeName" class="control-label fw-bold text-primary">Representative Office Name <span class="text-danger">*</span></label>
+                        <label asp-for="Client!.RepresentativeOfficeName" class="control-label fw-bold text-primary">@Contracts.RepresentativeOfficeName <span class="text-danger">*</span></label>
                         <input asp-for="Client!.RepresentativeOfficeName" class="form-control client-legal-entity-required"/>
                         <span asp-validation-for="Client!.RepresentativeOfficeName" class="text-danger"></span>
                     </div>
@@ -182,37 +180,35 @@ ViewData["Title"] = "Edit Contract";
             </div>
         </div>
     </div>
-
-    <!-- Landlord/Seller Information -->
+    
     <div class="col-md-6">
         <div class="card mb-4">
             <div class="card-header card-header bg-primary py-3">
-                <h4 class="text-white text-center">Landlord/Seller Information</h4>
+                <h4 class="text-white text-center">@Contracts.LandlordOrSellerInformation</h4>
             </div>
             <div class="card-body">
 
                 <div class="form-group">
-                    <label asp-for="LandlordOrSeller!.EntityTypeId" class="control-label fw-bold text-primary">Entity Type <span class="text-danger">*</span></label>
+                    <label asp-for="LandlordOrSeller!.EntityTypeId" class="control-label fw-bold text-primary">@Contracts.EntityType <span class="text-danger">*</span></label>
                     <select asp-for="LandlordOrSeller!.EntityTypeId" class="form-control" asp-items="ViewBag.EntityTypeId" id="landlordEntityTypeId" required>
                     </select>
                     <span asp-validation-for="LandlordOrSeller!.EntityTypeId" class="text-danger"></span>
                 </div>
                 <input type="hidden" asp-for="LandlordOrSeller!.IsLegalEntity" id="landlordIsLegalEntity"/>
                 <input type="hidden" asp-for="LandlordOrSeller!.Id"/>
-
-                <!-- Common fields for both natural persons and legal entities -->
+                
                 <div class="form-group">
-                    <label asp-for="LandlordOrSeller!.Name" class="control-label fw-bold text-primary">Name <span class="text-danger">*</span></label>
+                    <label asp-for="LandlordOrSeller!.Name" class="control-label fw-bold text-primary">@Contracts.Name <span class="text-danger">*</span></label>
                     <input asp-for="LandlordOrSeller!.Name" class="form-control" required/>
                     <span asp-validation-for="LandlordOrSeller!.Name" class="text-danger"></span>
                 </div>
                 <div class="form-group">
-                    <label asp-for="LandlordOrSeller!.Address" class="control-label fw-bold text-primary">Address <span class="text-danger">*</span></label>
+                    <label asp-for="LandlordOrSeller!.Address" class="control-label fw-bold text-primary">@Contracts.Address <span class="text-danger">*</span></label>
                     <input asp-for="LandlordOrSeller!.Address" class="form-control" required/>
                     <span asp-validation-for="LandlordOrSeller!.Address" class="text-danger"></span>
                 </div>
                 <div class="form-group">
-                    <label asp-for="LandlordOrSeller!.PhoneNumber" class="control-label fw-bold text-primary">Phone Number <span class="text-danger">*</span></label>
+                    <label asp-for="LandlordOrSeller!.PhoneNumber" class="control-label fw-bold text-primary">@Contracts.PhoneNumber <span class="text-danger">*</span></label>
                     <input asp-for="LandlordOrSeller!.PhoneNumber" class="form-control" type="number" required/>
                     <span asp-validation-for="LandlordOrSeller!.PhoneNumber" class="text-danger"></span>
                 </div>
@@ -220,22 +216,22 @@ ViewData["Title"] = "Edit Contract";
                 <!-- Natural person fields -->
                 <div id="landlordNaturalPersonFields">
                     <div class="form-group">
-                        <label asp-for="LandlordOrSeller!.IdentificationNumber" class="control-label fw-bold text-primary">Identification Number <span class="text-danger">*</span></label>
+                        <label asp-for="LandlordOrSeller!.IdentificationNumber" class="control-label fw-bold text-primary">@Contracts.IdentificationNumber <span class="text-danger">*</span></label>
                         <input asp-for="LandlordOrSeller!.IdentificationNumber" class="form-control landlord-natural-person-required" type="number"/>
                         <span asp-validation-for="LandlordOrSeller!.IdentificationNumber" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="LandlordOrSeller!.IdCardNumber" class="control-label fw-bold text-primary">ID Card Number <span class="text-danger">*</span></label>
+                        <label asp-for="LandlordOrSeller!.IdCardNumber" class="control-label fw-bold text-primary">@Contracts.IDCardNumber <span class="text-danger">*</span></label>
                         <input asp-for="LandlordOrSeller!.IdCardNumber" class="form-control landlord-natural-person-required"/>
                         <span asp-validation-for="LandlordOrSeller!.IdCardNumber" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="LandlordOrSeller!.IssuedOn" class="control-label fw-bold text-primary">Issued On <span class="text-danger">*</span></label>
+                        <label asp-for="LandlordOrSeller!.IssuedOn" class="control-label fw-bold text-primary">@Contracts.IssuedOn <span class="text-danger">*</span></label>
                         <input asp-for="LandlordOrSeller!.IssuedOn" class="form-control landlord-natural-person-required" type="date"/>
                         <span asp-validation-for="LandlordOrSeller!.IssuedOn" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="LandlordOrSeller!.IssuedBy" class="control-label fw-bold text-primary">Issued By <span class="text-danger">*</span></label>
+                        <label asp-for="LandlordOrSeller!.IssuedBy" class="control-label fw-bold text-primary">@Contracts.IssuedBy <span class="text-danger">*</span></label>
                         <input asp-for="LandlordOrSeller!.IssuedBy" class="form-control landlord-natural-person-required"/>
                         <span asp-validation-for="LandlordOrSeller!.IssuedBy" class="text-danger"></span>
                     </div>
@@ -244,12 +240,12 @@ ViewData["Title"] = "Edit Contract";
                 <!-- Legal entity fields -->
                 <div id="landlordLegalEntityFields" style="display: none;">
                     <div class="form-group">
-                        <label asp-for="LandlordOrSeller!.UIC" class="control-label fw-bold text-primary">UIC (Unique Identification Code) <span class="text-danger">*</span></label>
+                        <label asp-for="LandlordOrSeller!.UIC" class="control-label fw-bold text-primary">@Contracts.UIC <span class="text-danger">*</span></label>
                         <input asp-for="LandlordOrSeller!.UIC" class="form-control landlord-legal-entity-required"/>
                         <span asp-validation-for="LandlordOrSeller!.UIC" class="text-danger"></span>
                     </div>
                     <div class="form-group">
-                        <label asp-for="LandlordOrSeller!.RepresentativeOfficeName" class="control-label fw-bold text-primary">Representative Office Name <span class="text-danger">*</span></label>
+                        <label asp-for="LandlordOrSeller!.RepresentativeOfficeName" class="control-label fw-bold text-primary">@Contracts.RepresentativeOfficeName <span class="text-danger">*</span></label>
                         <input asp-for="LandlordOrSeller!.RepresentativeOfficeName" class="form-control landlord-legal-entity-required"/>
                         <span asp-validation-for="LandlordOrSeller!.RepresentativeOfficeName" class="text-danger"></span>
                     </div>
@@ -261,10 +257,10 @@ ViewData["Title"] = "Edit Contract";
 
 <div class="form-group text-center">
     <button type="submit" class="btn btn-primary">
-        <i class="fas fa-save"></i> Save Changes
+        <i class="fas fa-save"></i>@Contracts.SaveChanges
     </button>
     <a asp-action="Index" class="btn btn-danger">
-        <i class="fas fa-arrow-left"></i> Undo Changes
+        <i class="fas fa-arrow-left"></i>@Contracts.UndoChanges
     </a>
 </div>
 </form></div>

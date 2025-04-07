@@ -5,6 +5,8 @@ using Microsoft.Extensions.Hosting;
 using RealEstateSystem.Data;
 using RealEstateSystem.Presentation;
 using RealEstateSystem.Services;
+using RealEstateSystem.Services.Identity.Constants;
+using RealEstateSystem.Services.Identity.Seeders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,12 +21,29 @@ builder.Services
             options.Cookie.Path = "/";
         });
 
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy(DefaultPolicies.PropertyManagerPolicy, policyBuilder =>
+    {
+        policyBuilder.RequireAuthenticatedUser();
+        policyBuilder.AddAuthenticationSchemes(CookieAuthenticationDefaults.AuthenticationScheme);
+        policyBuilder.RequireRole(DefaultRoles.PropertyManager);
+    });
+    options.AddPolicy(DefaultPolicies.ClientPolicy, policyBuilder =>
+    {
+        policyBuilder.RequireAuthenticatedUser();
+        policyBuilder.AddAuthenticationSchemes(CookieAuthenticationDefaults.AuthenticationScheme);
+        policyBuilder.RequireRole(DefaultRoles.Client);
+    });
+});
+
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddHttpContextAccessor();
 
 builder.Services.AddData(builder.Configuration);
 builder.Services.AddServices(builder.Configuration);
+//builder.Services.AddInquiryServices();
 
 builder.Services.AddMvc();
 

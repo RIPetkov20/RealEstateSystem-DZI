@@ -180,8 +180,8 @@
     <data name="PropertyDetails" xml:space="preserve">
         <value>Детайли</value>
     </data>
-    <data name="PropertyImage" xml:space="preserve">
-        <value>Изображение на имота</value>
+    <data name="PropertyImages" xml:space="preserve">
+        <value>Снимки на имота</value>
     </data>
     <data name="PropertyFilter" xml:space="preserve">
         <value>Филтрирай</value>
@@ -224,5 +224,17 @@
     </data>
     <data name="CreateContract" xml:space="preserve">
         <value>Създай договор</value>
+    </data>
+    <data name="ExistingImages" xml:space="preserve">
+        <value>Качени снимки</value>
+    </data>
+    <data name="Delete" xml:space="preserve">
+        <value>Изтрий</value>
+    </data>
+    <data name="AddMoreImages" xml:space="preserve">
+        <value>Добави още снимки</value>
+    </data>
+    <data name="BackToList" xml:space="preserve">
+        <value>Обратно към таблица с имоти</value>
     </data>
 </root>

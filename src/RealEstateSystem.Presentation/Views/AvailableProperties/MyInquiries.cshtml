@@ -1,0 +1,147 @@
+@model RealEstateSystem.Presentation.Models.InquiryListViewModel
+
+@{
+Layout = "_Layout";
+ViewData["Title"] = "Моите запитвания";
+}
+
+<head>
+    <style>
+        .action-buttons .btn.btn-icon:hover {
+            background-color: transparent !important;
+        }
+    </style>
+    <link rel="stylesheet" href="~/css/propertiesTable.css">
+</head>
+
+<div class="container mt-5">
+    <div class="card property-card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <div class="header-title">
+                <h2 class="display-7 fw-bold text-primary">Моите запитвания за имоти</h2>
+            </div>
+            <div>
+                <a asp-controller="AvailableProperties" asp-action="Index" class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path>
+                    </svg>
+                    Преглед на имоти
+                </a>
+            </div>
+        </div>
+
+        <div class="card-body">
+            @if (!Model.Inquiries.Any())
+            {
+            <div class="alert alert-info">
+                <p class="mb-0">Все още не сте изпратили никакви запитвания за имоти.</p>
+                <a asp-controller="AvailableProperties" asp-action="Index" class="btn btn-outline-primary mt-3">Разгледайте наличните имоти</a>
+            </div>
+            }
+            else
+            {
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered">
+                    <thead>
+                    <tr>
+                        <th>Имот</th>
+                        <th>Вид</th>
+                        <th>Статус</th>
+                        <th>Изпратено на</th>
+                        <th>Действия</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    @foreach (var inquiry in Model.Inquiries)
+                    {
+                    <tr>
+                        <td>@inquiry.PropertyName</td>
+                        <td>
+                            @switch (inquiry.InquiryTypeName?.ToLower())
+                            {
+                            default:
+                                <span class="badge bg-light text-dark" style="color: #000 !important;">@inquiry.InquiryTypeName</span>
+                            break;
+                            }
+                        </td>
+                        <td>
+                            @switch (inquiry.StatusId)
+                            {
+                            case 1: // New
+                            <span class="badge bg-warning">@inquiry.StatusName</span>
+                            break;
+                            case 2: // Read
+                            <span class="badge bg-info">@inquiry.StatusName</span>
+                            break;
+                            case 3: // Contacted
+                            <span class="badge bg-success">@inquiry.StatusName</span>
+                            break;
+                            case 4: // Closed
+                            <span class="badge bg-secondary">@inquiry.StatusName</span>
+                            break;
+                            default:
+                            <span class="badge bg-secondary">@inquiry.StatusName</span>
+                            break;
+                            }
+                        </td>
+                        <td>
+                            @inquiry.CreatedAt.ToString("MMM dd, yyyy")
+                            <div>
+                                <small class="text-muted">@inquiry.CreatedAt.ToString("HH:mm")</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons d-flex">
+                                <div class="d-flex gap-2">
+                                    <a asp-action="InquiryDetails" asp-route-id="@inquiry.Id" class="btn btn-sm btn-icon text-primary flex-end" data-bs-toggle="tooltip" aria-label="Details" data-bs-original-title="Детайли за запитване">
+                                        <span class="btn-inner">
+                                            <svg class="icon-20" width="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M15.1614 12.0531C15.1614 13.7991 13.7454 15.2141 11.9994 15.2141C10.2534 15.2141 8.83838 13.7991 8.83838 12.0531C8.83838 10.3061 10.2534 8.89111 11.9994 8.89111C13.7454 8.89111 15.1614 10.3061 15.1614 12.0531Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.998 19.355C15.806 19.355 19.289 16.617 21.25 12.053C19.289 7.48898 15.806 4.75098 11.998 4.75098H12.002C8.194 4.75098 4.711 7.48898 2.75 12.053C4.711 16.617 8.194 19.355 12.002 19.355H11.998Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </svg>
+                                        </span>
+                                    </a>
+                                    <a asp-controller="AvailableProperties" asp-action="Details" asp-route-id="@inquiry.PropertyId" class="btn btn-sm btn-icon text-primary flex-end" data-bs-toggle="tooltip" aria-label="View Property" data-bs-original-title="Детайли за имот">
+                                        <span class="btn-inner">
+                                            <svg class="icon-20" width="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M19.7515 2.11739L11.3574 10.5115L8.5222 7.67631C7.90633 7.06044 6.92014 7.06044 6.30426 7.67631C5.68839 8.29219 5.68839 9.27838 6.30426 9.89425L10.2486 13.8386C10.5466 14.1365 10.9519 14.2855 11.3574 14.2855C11.7628 14.2855 12.1681 14.1365 12.466 13.8386L21.9694 4.33516C22.5853 3.71928 22.5853 2.73309 21.9694 2.11722C21.3535 1.50134 20.3673 1.50151 19.7515 2.11739Z" fill="currentColor"/>
+                                                <path d="M18.2145 7.98572V18.5713C18.2145 19.917 17.1317 20.9998 15.786 20.9998H5.21451C3.86879 20.9998 2.786 19.917 2.786 18.5713V7.99997C2.786 6.65425 3.86879 5.57147 5.21451 5.57147H11.0002" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                                            </svg>
+                                        </span>
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Page navigation" class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(Model.PagingInfo.CurrentPage == 1 ? "disabled" : "")">
+                        <a class="page-link" href="?page=@(Model.PagingInfo.CurrentPage - 1)" aria-label="Previous">
+                            <span aria-hidden="true">«</span>
+                        </a>
+                    </li>
+
+                    @for (int i = 1; i <= Model.PagingInfo.TotalPages; i++)
+                    {
+                    <li class="page-item @(i == Model.PagingInfo.CurrentPage ? "active" : "")">
+                        <a class="page-link" href="?page=@i">@i</a>
+                    </li>
+                    }
+
+                    <li class="page-item @(Model.PagingInfo.CurrentPage == Model.PagingInfo.TotalPages ? "disabled" : "")">
+                        <a class="page-link" href="?page=@(Model.PagingInfo.CurrentPage + 1)" aria-label="Next">
+                            <span aria-hidden="true">»</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            }
+        </div>
+    </div>
+</div>

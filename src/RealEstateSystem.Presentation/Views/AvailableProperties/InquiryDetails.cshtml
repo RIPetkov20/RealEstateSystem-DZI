@@ -1,0 +1,76 @@
+@model RealEstateSystem.Presentation.Models.InquiryDetailsViewModel
+
+@{
+Layout = "_Layout";
+ViewData["Title"] = "Детайли за запитването";
+}
+
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h2 class="text-primary mb-0">Детайли за запитването</h2>
+        </div>
+        <br>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-12 mb-4">
+                    <h5>Информация за имота</h5>
+                    <br>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Име на имота</strong> @Model.PropertyName</p>
+                            <p><strong>Адрес</strong> @Model.PropertyLocation</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Цена/Наем</strong> @(Model.PropertyPrice?.ToString("N0") ?? "N/A") €</p>
+                            <p>
+                                <a asp-controller="AvailableProperties" asp-action="Details" asp-route-id="@Model.PropertyId" class="btn btn-sm btn-outline-primary">
+                                    Вижте имота
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-4">
+                    <h5>Детайли за запитването</h5>
+                    <ruby></ruby>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <p><strong>Вид на запитването</strong> @Model.InquiryTypeName</p>
+                            <p><strong>Изпратено на</strong> @Model.CreatedAt.ToString("yyyy-MM-dd HH:mm")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Статус</strong> @Model.StatusName</p>
+                            @if (Model.ReadAt.HasValue)
+                            {
+                            <p><strong>Прочетено от мениджъра на имотите</strong> @Model.ReadAt.Value.ToString("yyyy-MM-dd HH:mm")</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12 mb-4">
+                    <h4>Вашето съобщение</h4>
+                    <br>
+                    <div style="border:1px solid #3a57e8!important;" class="card">
+                        <div class="card-body">
+                            <p class="mb-0">@Model.Message</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="alert alert-info">
+                        <p><strong>Какво се случва след това?</strong></p>
+                        <p>Управителят на имота ще прегледа вашето запитване и ще се свърже с вас, използвайки информацията 
+                            предоставени във вашия профил. Можете да проверите статуса на вашето запитване на тази страница.</p>
+                    </div>
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a asp-action="MyInquiries" class="btn btn-outline-secondary">Назад към моите запитвания</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

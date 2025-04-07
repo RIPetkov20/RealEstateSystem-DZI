@@ -1,0 +1,50 @@
+@model RealEstateSystem.Presentation.Models.InquiryFormViewModel
+
+@{
+Layout = "_Layout";
+ViewData["Title"] = $"Изпрати запитване - {Model.PropertyName}";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-primary">Изпратете запитване за @Model.PropertyName</h3>
+                    <p class="text-muted mb-0">Моля, попълнете формата по-долу, за да се свържете с мениджъра на имота</p>
+                </div>
+                <div class="card-body">
+                    <form asp-action="CreateInquiry" asp-route-id="@Model.PropertyId" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <input type="hidden" asp-for="PropertyId" />
+                        <input type="hidden" asp-for="PropertyName" />
+
+                        <div class="mb-3">
+                            <label asp-for="InquiryTypeId" class="form-label">Вид на запитването</label>
+                            <select asp-for="InquiryTypeId" asp-items="Model.AvailableInquiryTypes" class="form-select"></select>
+                            <span asp-validation-for="InquiryTypeId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Message" class="form-label">Вашето съобщение</label>
+                            <textarea asp-for="Message" class="form-control" rows="5"></textarea>
+                            <span asp-validation-for="Message" class="text-danger"></span>
+                            <div class="form-text">
+                                Включете всякакви въпроси или конкретни подробности за имота, които искате да знаете.
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Index" asp-route-id="@Model.PropertyId" class="btn btn-outline-secondary">Отхвърли</a>
+                            <button type="submit" class="btn btn-primary">Изпратете запитване</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+@{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

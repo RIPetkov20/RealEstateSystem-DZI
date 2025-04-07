@@ -204,8 +204,7 @@ namespace RealEstateSystem.Data.Migrations
 
                     b.Property<string>("UserName")
                         .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)")
-                        .UseCollation("Latin1_General_100_CI_AS_SC_UTF8");
+                        .HasColumnType("nvarchar(256)");
 
                     b.HasKey("Id");
 
@@ -452,6 +451,72 @@ namespace RealEstateSystem.Data.Migrations
                     b.ToTable("Floors");
                 });
 
+            modelBuilder.Entity("RealEstateSystem.Data.InquiryStatusEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("InquiryStatuses");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Ново"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Прочетено"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Name = "Установена връзка с клиента"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Name = "Затворено"
+                        });
+                });
+
+            modelBuilder.Entity("RealEstateSystem.Data.InquiryTypeEntity", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("InquiryTypes");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Name = "Наемане"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Name = "Покупка"
+                        });
+                });
+
             modelBuilder.Entity("RealEstateSystem.Data.LandlordOrSeller", b =>
                 {
                     b.Property<int>("Id")
@@ -692,6 +757,52 @@ namespace RealEstateSystem.Data.Migrations
                     b.ToTable("PropertyImages");
                 });
 
+            modelBuilder.Entity("RealEstateSystem.Data.PropertyInquiry", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<Guid?>("ClientId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("InquiryTypeId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("PropertyId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("PropertyManagerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("ReadAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int?>("StatusId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClientId");
+
+                    b.HasIndex("InquiryTypeId");
+
+                    b.HasIndex("PropertyId");
+
+                    b.HasIndex("StatusId");
+
+                    b.ToTable("PropertyInquiries");
+                });
+
             modelBuilder.Entity("RealEstateSystem.Data.PropertyStatus", b =>
                 {
                     b.Property<int>("Id")
@@ -909,6 +1020,35 @@ namespace RealEstateSystem.Data.Migrations
                     b.Navigation("Property");
                 });
 
+            modelBuilder.Entity("RealEstateSystem.Data.PropertyInquiry", b =>
+                {
+                    b.HasOne("RealEstateSystem.Data.ApplicationUser", "Client")
+                        .WithMany()
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("RealEstateSystem.Data.InquiryTypeEntity", "InquiryType")
+                        .WithMany("PropertyInquiries")
+                        .HasForeignKey("InquiryTypeId");
+
+                    b.HasOne("RealEstateSystem.Data.Property", "Property")
+                        .WithMany()
+                        .HasForeignKey("PropertyId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("RealEstateSystem.Data.InquiryStatusEntity", "Status")
+                        .WithMany("PropertyInquiries")
+                        .HasForeignKey("StatusId");
+
+                    b.Navigation("Client");
+
+                    b.Navigation("InquiryType");
+
+                    b.Navigation("Property");
+
+                    b.Navigation("Status");
+                });
+
             modelBuilder.Entity("RealEstateSystem.Data.ApplicationUser", b =>
                 {
                     b.Navigation("Contracts");
@@ -922,6 +1062,16 @@ namespace RealEstateSystem.Data.Migrations
             modelBuilder.Entity("RealEstateSystem.Data.ContractType", b =>
                 {
                     b.Navigation("Contracts");
+                });
+
+            modelBuilder.Entity("RealEstateSystem.Data.InquiryStatusEntity", b =>
+                {
+                    b.Navigation("PropertyInquiries");
+                });
+
+            modelBuilder.Entity("RealEstateSystem.Data.InquiryTypeEntity", b =>
+                {
+                    b.Navigation("PropertyInquiries");
                 });
 
             modelBuilder.Entity("RealEstateSystem.Data.Property", b =>

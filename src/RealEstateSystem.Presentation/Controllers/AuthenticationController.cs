@@ -12,9 +12,8 @@ using RealEstateSystem.Common;
 using RealEstateSystem.Data;
 using RealEstateSystem.Presentation.Extensions;
 using RealEstateSystem.Presentation.Models;
-using RealEstateSystem.Services.Common.Constants;
 using RealEstateSystem.Services.Common.Contracts;
-using RealEstateSystem.Services.Common.Models;
+using RealEstateSystem.Services.Identity.Constants;
 using RealEstateSystem.Services.Identity.Extensions;
 
 namespace RealEstateSystem.Presentation.Controllers;
@@ -24,18 +23,21 @@ public class AuthenticationController : Controller
 {
     private readonly SignInManager<ApplicationUser> signInManager;
     private readonly UserManager<ApplicationUser> userManager;
+    private readonly RoleManager<ApplicationRole> roleManager;
     private readonly IEmailService emailService;
     private readonly ILogger<AuthenticationController> logger;
 
     public AuthenticationController(
         UserManager<ApplicationUser> userManager,
         SignInManager<ApplicationUser> signInManager,
+        RoleManager<ApplicationRole> roleManager,
         IEmailService emailService,
         UrlEncoder urlEncoder,
         ILogger<AuthenticationController> logger)
     {
         this.signInManager = signInManager;
         this.userManager = userManager;
+        this.roleManager = roleManager;
         this.emailService = emailService;
         this.logger = logger;
     }
@@ -80,6 +82,17 @@ public class AuthenticationController : Controller
 
             await this.SignInAsync(user, model.RememberMe);
 
+            var roles = await this.userManager.GetRolesAsync(user);
+
+            if (roles.Contains(DefaultRoles.PropertyManager))
+            {
+                return this.RedirectToAction("Index", "Property");
+            }
+            else if (roles.Contains(DefaultRoles.Client))
+            {
+                return this.RedirectToAction("Index", "AvailableProperties");
+            }
+
             return this.RedirectToDefault();
         }
 
@@ -96,6 +109,7 @@ public class AuthenticationController : Controller
         }
 
         var model = new RegisterViewModel();
+        model.Role = DefaultRoles.Client;
         return this.View(model);
     }
 
@@ -111,16 +125,24 @@ public class AuthenticationController : Controller
 
         if (this.ModelState.IsValid)
         {
-            var result = await this.userManager.CreateAsync(
-                new ApplicationUser
+            var user = new ApplicationUser
             {
                 UserName = model.UserName,
                 Email = model.Email,
-            },
-                model.Password!);
+                PhoneNumber = model.PhoneNumber,
+            };
+
+            var result = await this.userManager.CreateAsync(user, model.Password!);
 
             if (result.Succeeded)
             {
+                if (!await this.roleManager.RoleExistsAsync(model.Role))
+                {
+                    model.Role = DefaultRoles.Client;
+                }
+
+                await this.userManager.AddToRoleAsync(user, model.Role);
+
                 this.TempData["MessageText"] = T.RegisterSuccessMessage;
                 this.TempData["MessageVariant"] = "success";
                 return this.RedirectToAction(nameof(this.Login));
@@ -166,14 +188,6 @@ public class AuthenticationController : Controller
                 var resetPasswordUrl = this.HttpContext
                     .GetAbsoluteRoute($"/reset-password?email={user.Email}&token={resetPasswordEncodedToken}");
 
-                /*var result = await this.emailService.SendEmailAsync(
-                    new EmailModel
-                    {
-                        Email = user.Email!,
-                        Subject = T.ResetPasswordTitle,
-                        Message = $"{Emails.ResetPassword}" + resetPasswordUrl,
-                    },
-                    EmailSenderStrategies.SendGrid);*/
                 var result = await this.emailService.SendResetPasswordEmailAsync(
                     user.Email!,
                     resetPasswordUrl);

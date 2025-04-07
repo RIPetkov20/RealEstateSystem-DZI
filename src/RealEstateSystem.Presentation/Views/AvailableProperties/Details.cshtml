@@ -1,0 +1,508 @@
+@model RealEstateSystem.Presentation.Models.PropertyViewModel
+
+@{
+Layout = "_Layout";
+ViewData["Title"] = $"Property Details - {Model.Name}";
+}
+
+<head>
+    <style>
+        /* Property Details Styles */
+        .property-details-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .property-details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .property-details-header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #333;
+            margin: 0;
+        }
+
+        .property-price {
+            background-color: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .property-price .currency {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .property-price .amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-right: 10px;
+        }
+
+        .property-price .price-type {
+            background-color: #4CAF50;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-left: 5px;
+        }
+
+        /* Modified: Changed from grid to flexbox with column direction */
+        .property-details-body {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* Modified: Changed to have top section in grid */
+        .property-top-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .property-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            width: 100%;
+        }
+
+        .info-section {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .info-section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            margin-bottom: 4px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #34495e;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            transition: transform 0.2s;
+        }
+
+        .feature-item i {
+            font-size: 1.2rem;
+            color: #3498db;
+        }
+
+        .description {
+            line-height: 1.6;
+            color: #555;
+            white-space: pre-line;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .property-actions .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .property-actions .btn-primary {
+            background-color: #3498db;
+            border-color: #3498db;
+        }
+
+        .property-actions .btn-secondary {
+            background-color: #95a5a6;
+            border-color: #95a5a6;
+        }
+
+        .property-actions .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .property-details-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .info-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .property-images {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            height: 100%;
+        }
+        .main-image-container {
+            position: relative;
+            height: 100%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .main-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+        .navigation-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: transparent;
+            color: rgba(255,255,255,0.7);
+            border: none;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 48px;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .navigation-arrow:hover {
+            color: rgba(255,255,255,0.9);
+        }
+        .prev-arrow {
+            left: 10px;
+        }
+        .next-arrow {
+            right: 10px;
+        }
+        .no-image {
+            text-align: center;
+            color: #888;
+            padding: 20px;
+        }
+
+        /* Contact section styles */
+        /*.contact-card {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+
+        .contact-card h5 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }*/
+
+        .inquiry-btn {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .inquiry-btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .back-btn {
+            background-color: transparent;
+            color: #7f8c8d;
+            border: 1px solid #bdc3c7;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .back-btn:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Include Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<div class="property-details-container">
+    <div class="property-details-header">
+        <h1>@Model.Name</h1>
+        <div class="property-price">
+            <span class="amount">@String.Format("{0:n0}", Model.Price)</span>
+            <span class="currency">€</span>
+            @if(Model.IsForRent) {
+            <span class="price-type">@Properties.PropertyIsForRent</span>
+            }
+            @if(Model.IsForSale) {
+            <span class="price-type">@Properties.PropertyIsForSale</span>
+            }
+        </div>
+    </div>
+
+    <div class="property-details-body">
+        <!-- Top section with image and basic info side by side -->
+        <div class="property-top-section">
+            <div class="property-images">
+                @if (Model.ExistingImagePaths != null && Model.ExistingImagePaths.Any()) {
+                <div class="main-image-container">
+                    <button class="navigation-arrow prev-arrow" onclick="changeImage(-1)">&#10094;</button>
+                    <img id="mainImage" class="main-image" src="~/images/properties/@Model.ExistingImagePaths.First()" alt="@Model.Name" />
+                    <button class="navigation-arrow next-arrow" onclick="changeImage(1)">&#10095;</button>
+                </div>
+                }
+                else
+                {
+                <div class="no-image">No images available</div>
+                }
+            </div>
+
+            <div class="info-section">
+                <h2>@Properties.BasicInformation</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyType</span>
+                        <span class="info-value">@Model.PropertyTypeName</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertySpace</span>
+                        <span class="info-value">@Model.Space m²</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyConstructionType</span>
+                        <span class="info-value">@Model.ConstructionTypeName</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyYearOfConstruction</span>
+                        <span class="info-value">@Model.YearOfConstruction</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyDegreeOfCompletion</span>
+                        <span class="info-value">@Model.DegreeOfCompletionName</span>
+                    </div>
+
+                    @if (Model.PropertyTypeId == 1)
+                    {
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyFloor</span>
+                        <span class="info-value">@Model.FloorName</span>
+                    </div>
+                    @if (Model.Yard.HasValue)
+                    {
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyYard</span>
+                        <span class="info-value">@Model.Yard m²</span>
+                    </div>
+                    }
+                    }
+                    else
+                    {
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyFloorNumber</span>
+                        <span class="info-value">@Model.FloorNumber</span>
+                    </div>
+                    }
+
+                    <div class="info-item">
+                        <span class="info-label">@Properties.PropertyLocation</span>
+                        <span class="info-value">@Model.Location</span>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- Features section, now full width -->
+        <div class="info-section">
+            <h2>@Properties.Features</h2>
+            <div class="features-grid">
+                @if (Model.Furnished)
+                {
+                <div class="feature-item">
+                    <i class="fas fa-couch"></i>
+                    <span>@Properties.PropertyIsFurnished</span>
+                </div>
+                }
+                @if (Model.Unfurnished)
+                {
+                <div class="feature-item">
+                    <i class="fas fa-couch"></i>
+                    <span>@Properties.PropertyIsUnfurnished</span>
+                </div>
+                }
+                @if (Model.SeaPanorama)
+                {
+                <div class="feature-item">
+                    <i class="fas fa-water"></i>
+                    <span>@Properties.PropertyIsSeaPanorama</span>
+                </div>
+                }
+                @if (Model.MountainPanorama)
+                {
+                <div class="feature-item">
+                    <i class="fas fa-mountain"></i>
+                    <span>@Properties.PropertyIsMountainPanorama</span>
+                </div>
+                }
+                @if (Model.GarageOrParkingSpace)
+                {
+                <div class="feature-item">
+                    <i class="fas fa-car"></i>
+                    <span>@Properties.PropertyIsGarageOrParkingSpace</span>
+                </div>
+                }
+                @if (Model.AfterRepair)
+                {
+                <div class="feature-item">
+                    <i class="fas fa-hammer"></i>
+                    <span>@Properties.PropertyIsAfterRepair</span>
+                </div>
+                }
+                @if (Model.ForRepair)
+                {
+                <div class="feature-item">
+                    <i class="fas fa-tools"></i>
+                    <span>@Properties.PropertyIsForRepair</span>
+                </div>
+                }
+                @if (Model.InAClosedComplex)
+                {
+                <div class="feature-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>@Properties.PropertyIsInAClosedComplex</span>
+                </div>
+                }
+                @if (Model.Gasified)
+                {
+                <div class="feature-item">
+                    <i class="fas fa-fire"></i>
+                    <span>@Properties.PropertyIsGasified</span>
+                </div>
+                }
+            </div>
+        </div>
+        
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+        <div class="info-section">
+            <h2>@Properties.PropertyDescription</h2>
+            <div class="description">
+                @Html.Raw(Model.Description)
+            </div>
+        </div>
+        }
+    </div>
+    
+    <div class="info-section">
+        <h2>Информация за контакт</h2>
+        <br>
+        <p class="mb-1"><strong>Собственик </strong> @(string.IsNullOrEmpty(Model.Owner) ? "Contact for details" : Model.Owner)</p>
+        <br>
+        <a asp-action="CreateInquiry" asp-route-id="@Model.Id" class="btn btn-primary d-inline-block">
+            Изпрати запитване
+        </a>
+    </div>
+    
+    <div id="map" style="height: 300px; margin-top: 10px;"></div>
+
+    <div class="property-actions">
+        <a asp-action="Index" class="btn btn-secondary">Обратно към всички имоти</a>
+    </div>
+</div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Convert comma-separated numbers to dot-separated for JavaScript compatibility
+        var lat = parseFloat('@Model.LocationLat'.replace(',', '.'));
+        var lng = parseFloat('@Model.LocationLng'.replace(',', '.'));
+
+        var map = L.map('map').setView([lat, lng], 15);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        var marker = L.marker([lat, lng]).addTo(map);
+
+    });
+
+    let currentImageIndex = 0;
+    const imagePaths = [
+        @Html.Raw(string.Join(",", Model.ExistingImagePaths?.Select(p => $"'~/images/properties/{p}'") ?? Enumerable.Empty<string>()))
+    ];
+
+    function changeImage(direction) {
+        if (imagePaths.length <= 1) return;
+
+        currentImageIndex = (currentImageIndex + direction + imagePaths.length) % imagePaths.length;
+
+        const mainImage = document.getElementById('mainImage');
+        mainImage.src = imagePaths[currentImageIndex].replace(/^~/, '');
+    }
+
+</script>

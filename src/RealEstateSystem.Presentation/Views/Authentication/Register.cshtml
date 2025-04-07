@@ -1,4 +1,4 @@
-@using Microsoft.AspNetCore.Components.Web
+@using RealEstateSystem.Services.Identity.Constants
 @model RegisterViewModel
 
 @{
@@ -6,7 +6,7 @@
    ViewData["Title"] = @T.RegisterTitle;
 }
 
-<body class="d-flex align-items-center justify-content-center">
+@*<body class="d-flex align-items-center justify-content-center">
 <div class="wrapper">
    <section class="login-content">
       <div class="container">
@@ -61,4 +61,92 @@
       </div>
    </section>
 </div>
+</body>*@
+
+<br>
+<br>
+<br>
+<body class="d-flex align-items-center justify-content-center min-vh-100 py-5">
+<div class="wrapper w-100">
+   <section class="login-content w-100">
+      <div class="container-fluid">
+         <div class="row justify-content-center">
+            <div class="col-xl-11 col-lg-12">
+               <div class="card auth-card">
+                  <div class="card-body">
+                     <h2 class="mb-3 text-center text-primary" style="font-size: 20px;">@T.RegisterTitle</h2>
+                     <form class="user" asp-action="Register" method="post">
+                        <div class="row">
+                           <div class="col-12">
+                              <div class="form-group">
+                                 <label for="userName" class="form-label">@T.UserNameText</label>
+                                 <input asp-for="UserName" class="form-control" id="userName">
+                                 <span class="text-danger text-small" asp-validation-for="UserName"></span>
+                              </div>
+                           </div>
+                           <div class="col-12">
+                              <div class="form-group">
+                                 <label for="email" class="form-label">@T.EmailText</label>
+                                 <input asp-for="Email" class="form-control" id="email">
+                                 <span class="text-danger text-small" asp-validation-for="Email"></span>
+                              </div>
+                           </div>
+                           <!-- Add Phone Number field -->
+                           <div class="col-12">
+                              <div class="form-group">
+                                 <label asp-for="PhoneNumber" class="form-label">Телефонен номер</label>
+                                 <input asp-for="PhoneNumber" class="form-control">
+                                 <span class="text-danger text-small" asp-validation-for="PhoneNumber"></span>
+                              </div>
+                           </div>
+                           <div class="col-12">
+                              <div class="form-group">
+                                 <label for="password" class="form-label">@T.PasswordText</label>
+                                 <input type="password" asp-for="Password" class="form-control" id="password">
+                                 <span class="text-danger text-small" asp-validation-for="Password"></span>
+                              </div>
+                              <p class="small text-muted">Вашата парола трябва да е от поне 6 знака с поне една главна буква и един специален знак</p>
+                           </div>
+                           <div class="col-12">
+                              <div class="form-group">
+                                 <label for="confirm-password" class="form-label">@T.ConfirmPasswordText</label>
+                                 <input type="password" asp-for="ConfirmPassword" class="form-control" id="confirm-password">
+                                 <span class="text-danger text-small" asp-validation-for="ConfirmPassword"></span>
+                              </div>
+                           </div>
+                           <!-- Add Role Selection -->
+                           <div class="col-12">
+                              <div class="form-group">
+                                 <label asp-for="Role" class="form-label">Регистрирайте се като</label>
+                                 <div class="form-check mb-2">
+                                    <input class="form-check-input" type="radio" name="Role" id="clientRole" value="@DefaultRoles.Client" checked="@(Model.Role == DefaultRoles.Client)">
+                                    <label class="form-check-label" for="clientRole">
+                                       Клиент - Разглеждайте имоти и изпращайте запитвания
+                                    </label>
+                                 </div>
+                                 <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="Role" id="propertyManagerRole" value="@DefaultRoles.PropertyManager" checked="@(Model.Role == DefaultRoles.PropertyManager)">
+                                    <label class="form-check-label" for="propertyManagerRole">
+                                       Мениджър на имоти - Управлявайте и публикувайте имоти
+                                    </label>
+                                 </div>
+                                 <span class="text-danger text-small" asp-validation-for="Role"></span>
+                              </div>
+                           </div>
+                        </div>
+                        <div class="text-center mt-3">
+                           <button type="submit" class="btn btn-primary px-5">@T.RegisterButtonText</button>
+                        </div>
+                        <p class="mt-2 text-center">
+                           Вече имате акаунт? <a href="@Url.Action("Login")" class="">@T.LoginLinkText</a>
+                        </p>
+                     </form>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </section>
+</div>
 </body>
+

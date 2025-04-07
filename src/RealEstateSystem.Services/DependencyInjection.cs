@@ -4,6 +4,7 @@ using QuestPDF.Infrastructure;
 using RealEstateSystem.Services.Common;
 using RealEstateSystem.Services.Contract;
 using RealEstateSystem.Services.Identity;
+using RealEstateSystem.Services.Inquiry;
 using RealEstateSystem.Services.PdfExport;
 using RealEstateSystem.Services.Property;
 
@@ -21,6 +22,7 @@ public static class DependencyInjection
         services.AddPropertyServices(configuration);
         services.AddContractServices(configuration);
         services.AddPdfExportServices(configuration);
+        services.AddInquiryServices(configuration);
 
         return services;
     }

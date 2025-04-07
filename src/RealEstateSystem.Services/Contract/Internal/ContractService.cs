@@ -134,7 +134,6 @@ internal class ContractService : IContractService
         var contractType = await this.context.ContractTypes.FindAsync(model.ContractTypeId);
         if (contractType!.Name != null && contractType.Name.Contains("За наемане"))
         {
-            // Set rental-specific fields only for Rent contracts
             contract.MonthlyRent = model.MonthlyRent;
             contract.SecurityDeposit = model.SecurityDeposit;
         }
@@ -144,23 +143,19 @@ internal class ContractService : IContractService
 
         await this.context.Contracts.AddAsync(contract);
 
-        // Update property status based on contract type
         var property = await this.context.Properties
             .Where(p => p.Id == model.PropertyId && p.UserId == userId)
             .FirstOrDefaultAsync();
 
         if (property != null)
         {
-            // Assuming contract types "Rent" has Id=1 and "Sale" has Id=2
             if (contractType.Name != null && contractType.Name.Contains("За наемане"))
             {
-                // Set property status to "Rented" (assuming Id=2)
-                property.PropertyStatusId = 2; // Rented status
+                property.PropertyStatusId = 2;
             }
             else if (contractType.Name != null && contractType.Name.Contains("За продажба"))
             {
-                // Set property status to "Sold" (assuming Id=3)
-                property.PropertyStatusId = 3; // Sold status
+                property.PropertyStatusId = 3;
             }
         }
 
@@ -181,10 +176,8 @@ internal class ContractService : IContractService
             throw new InvalidOperationException($"Contract with ID {id} not found or doesn't belong to current user.");
         }
 
-        // Update or create client
         var client = await this.GetOrCreateClientAsync(model.Client!);
 
-        // Update or create landlord/seller
         var landlordOrSeller = await this.GetOrCreateLandlordOrSellerAsync(model.LandlordOrSeller!);
 
         contract.PropertyId = model.PropertyId;
@@ -200,22 +193,18 @@ internal class ContractService : IContractService
         contract.AdditionalConditions = model.AdditionalConditions;
         contract.UpdatedAt = DateTime.UtcNow;
 
-        // Check the contract type and set appropriate fields
         var contractType = await this.context.ContractTypes.FindAsync(model.ContractTypeId);
         if (contractType!.Name != null && contractType.Name.Contains("За наемане"))
         {
-            // Set rental-specific fields only for Rent contracts
             contract.MonthlyRent = model.MonthlyRent;
             contract.SecurityDeposit = model.SecurityDeposit;
         }
         else
         {
-            // For non-rental contracts, clear the rental-specific fields
             contract.MonthlyRent = null;
             contract.SecurityDeposit = null;
         }
 
-        // Check if contract type has changed and update property status accordingly
         var oldContractType = await this.context.ContractTypes.FindAsync(contract.ContractTypeId);
         var newContractType = await this.context.ContractTypes.FindAsync(model.ContractTypeId);
 
@@ -227,49 +216,19 @@ internal class ContractService : IContractService
 
             if (property != null)
             {
-                // Assuming contract types "Rent" has Id=1 and "Sale" has Id=2
                 if (newContractType.Name != null && newContractType.Name.Contains("За наемане"))
                 {
-                    // Set property status to "Rented" (assuming Id=2)
-                    property.PropertyStatusId = 2; // Rented status
+                    property.PropertyStatusId = 2;
                 }
                 else if (newContractType.Name != null && newContractType.Name.Contains("За продажба"))
                 {
-                    // Set property status to "Sold" (assuming Id=3)
-                    property.PropertyStatusId = 3; // Sold status
+                    property.PropertyStatusId = 3;
                 }
             }
         }
 
         await this.context.SaveChangesAsync();
     }
-
-    /*public async Task DeleteAsync(int id)
-    {
-        var userId = this.GetCurrentUserId();
-
-        var contract = await this.context.Contracts
-            .Where(c => c.Id == id && c.UserId == userId)
-            .FirstOrDefaultAsync();
-
-        if (contract == null)
-        {
-            throw new InvalidOperationException($"Contract with ID {id} not found or doesn't belong to current user.");
-        }
-
-        // Update property status back to Available (assuming Id=1)
-        var property = await this.context.Properties
-            .Where(p => p.Id == contract.PropertyId && p.UserId == userId)
-            .FirstOrDefaultAsync();
-
-        if (property != null)
-        {
-            property.PropertyStatusId = 1; // Available status
-        }
-
-        this.context.Contracts.Remove(contract);
-        await this.context.SaveChangesAsync();
-    }*/
 
     public async Task<IEnumerable<PaymentMethodModel>> GetPaymentMethodsAsync()
     {
@@ -291,7 +250,6 @@ internal class ContractService : IContractService
 
         if (contract != null)
         {
-            // Update property status back to Available (assuming Id=1)
             var property = await this.context.Properties
                 .Where(p => p.Id == contract.PropertyId && p.UserId == userId)
                 .FirstOrDefaultAsync();
@@ -328,7 +286,6 @@ internal class ContractService : IContractService
 
     public async Task<IEnumerable<EntityTypeModel>> GetEntityTypesAsync()
     {
-        // Create a list of entity types
         return new List<EntityTypeModel>
         {
             new EntityTypeModel { Id = 0, Name = "Физическо лице" },

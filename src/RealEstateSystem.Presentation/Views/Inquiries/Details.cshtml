@@ -1,0 +1,113 @@
+@model RealEstateSystem.Presentation.Models.InquiryDetailsViewModel
+
+@{
+Layout = "_Layout";
+ViewData["Title"] = "Детайли на запитването";
+}
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="text-primary mb-0">Детайли на запитването</h3>
+                </div>
+                <div class="card-body">
+                    <h5>Информация за имота</h5>
+                    <br>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p><strong>Име на имота</strong> @Model.PropertyName</p>
+                            <p><strong>Адрес</strong> @Model.PropertyLocation</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Цена/Наем</strong> @(Model.PropertyPrice?.ToString("N0") ?? "N/A") €</p>
+                            <p>
+                                <a asp-controller="Property" asp-action="Details" asp-route-id="@Model.PropertyId" class="btn btn-sm btn-outline-primary">
+                                    Разгледай имота
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <h5>Детайли за запитването</h5>
+                    <br>
+                    <div class="row mb-4">
+                        <div class="col-md-6">
+                            <p><strong>Вид</strong> @Model.InquiryTypeName</p>
+                            <p><strong>Получено на</strong> @Model.CreatedAt.ToString("yyyy-MM-dd HH:mm")</p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Статус</strong> @Model.StatusName</p>
+                            @if (Model.ReadAt.HasValue)
+                            {
+                            <p><strong>Прочетено на</strong> @Model.ReadAt.Value.ToString("yyyy-MM-dd HH:mm")</p>
+                            }
+                        </div>
+                    </div>
+                    
+                    <h4>Съобщение</h4>
+                    <br>
+                    <div style="border:1px solid #3a57e8!important;" class="card mb-4">
+                        <div class="card-body">
+                            <p class="mb-0">@Model.Message</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="mb-0">Информация за клиента</h4>
+                </div>
+                <div class="card-body">
+                    <p><strong>Име </strong> @Model.ClientName</p>
+                    <p><strong>Имейл </strong>@Model.ClientEmail</p>
+
+                    @if (!string.IsNullOrEmpty(Model.ClientPhone))
+                    {
+                    <p><strong>Телефонен номер </strong>@Model.ClientPhone</p>
+                    }
+
+                    <hr>
+
+                    <h5>Обнови статуса</h5>
+                    <br>
+                    <form asp-action="UpdateStatus" asp-route-id="@Model.Id" method="post">
+                        <div class="mb-3">
+                            <select name="statusId" class="form-select">
+                                @{
+                                var statusOptions = new[] {
+                                new { Value = "2", Display = "Маркирай като прочетено" },
+                                new { Value = "3", Display = "Маркирай като установена връзка с клиент" },
+                                new { Value = "4", Display = "Маркирай като затворено" }
+                                };
+                                }
+                                @foreach (var option in statusOptions)
+                                {
+                                bool isSelected = Model.StatusId.ToString() == option.Value;
+                                <option value="@option.Value" selected="@isSelected">
+                                    @option.Display
+                                </option>
+                                }
+                            </select>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Обнови статуса</button>
+                        </div>
+                    </form>
+
+                    <hr>
+
+                    <div class="d-grid">
+                        <a asp-action="Index" class="btn btn-primary">
+                            Обратно към таблица със запитвания
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

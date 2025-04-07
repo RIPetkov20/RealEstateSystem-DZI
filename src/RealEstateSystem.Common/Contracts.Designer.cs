@@ -69,6 +69,51 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Допълнителни условия.
+        /// </summary>
+        public static string AdditionalConditions {
+            get {
+                return ResourceManager.GetString("AdditionalConditions", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Адрес.
+        /// </summary>
+        public static string Address {
+            get {
+                return ResourceManager.GetString("Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Обратно към списък с имоти.
+        /// </summary>
+        public static string BackToList {
+            get {
+                return ResourceManager.GetString("BackToList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Изберете начин на плащане.
+        /// </summary>
+        public static string ChoosePaymentMethod {
+            get {
+                return ResourceManager.GetString("ChoosePaymentMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Информация за клиента.
+        /// </summary>
+        public static string ClientInformation {
+            get {
+                return ResourceManager.GetString("ClientInformation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Име на клиент.
         /// </summary>
         public static string ClientName {
@@ -83,6 +128,24 @@ namespace RealEstateSystem.Common {
         public static string ContractDate {
             get {
                 return ResourceManager.GetString("ContractDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Детайли за договор.
+        /// </summary>
+        public static string ContractDetailsTitle {
+            get {
+                return ResourceManager.GetString("ContractDetailsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Информация за договор.
+        /// </summary>
+        public static string ContractInformation {
+            get {
+                return ResourceManager.GetString("ContractInformation", resourceCulture);
             }
         }
         
@@ -110,6 +173,24 @@ namespace RealEstateSystem.Common {
         public static string ContractTypeName {
             get {
                 return ResourceManager.GetString("ContractTypeName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Създай договор.
+        /// </summary>
+        public static string CreateContract {
+            get {
+                return ResourceManager.GetString("CreateContract", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Създаване на договор.
+        /// </summary>
+        public static string CreateContractTitle {
+            get {
+                return ResourceManager.GetString("CreateContractTitle", resourceCulture);
             }
         }
         
@@ -150,6 +231,24 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Редактирай договор.
+        /// </summary>
+        public static string EditContractTitle {
+            get {
+                return ResourceManager.GetString("EditContractTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Вид лице.
+        /// </summary>
+        public static string EntityType {
+            get {
+                return ResourceManager.GetString("EntityType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Изтича на.
         /// </summary>
         public static string ExpiryDate {
@@ -159,11 +258,128 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Крайна цена.
+        ///   Looks up a localized string similar to Крайна цена (Наем/Продажба).
         /// </summary>
         public static string FinalPriceOrRent {
             get {
                 return ResourceManager.GetString("FinalPriceOrRent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Генерирай отчет.
+        /// </summary>
+        public static string GeneratePDF {
+            get {
+                return ResourceManager.GetString("GeneratePDF", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Номер на лична карта.
+        /// </summary>
+        public static string IDCardNumber {
+            get {
+                return ResourceManager.GetString("IDCardNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ЕГН.
+        /// </summary>
+        public static string IdentificationNumber {
+            get {
+                return ResourceManager.GetString("IdentificationNumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Издадена от.
+        /// </summary>
+        public static string IssuedBy {
+            get {
+                return ResourceManager.GetString("IssuedBy", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Издадена на.
+        /// </summary>
+        public static string IssuedOn {
+            get {
+                return ResourceManager.GetString("IssuedOn", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Информация за наемодател/продавач.
+        /// </summary>
+        public static string LandlordOrSellerInformation {
+            get {
+                return ResourceManager.GetString("LandlordOrSellerInformation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Юридическо лице.
+        /// </summary>
+        public static string LegalEntity {
+            get {
+                return ResourceManager.GetString("LegalEntity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Месечен наем.
+        /// </summary>
+        public static string MonthlyRent {
+            get {
+                return ResourceManager.GetString("MonthlyRent", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Име.
+        /// </summary>
+        public static string Name {
+            get {
+                return ResourceManager.GetString("Name", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Физическо лице.
+        /// </summary>
+        public static string NaturalPerson {
+            get {
+                return ResourceManager.GetString("NaturalPerson", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Начин на плащане.
+        /// </summary>
+        public static string PaymentMethod {
+            get {
+                return ResourceManager.GetString("PaymentMethod", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Условия за плащане.
+        /// </summary>
+        public static string PaymentTerms {
+            get {
+                return ResourceManager.GetString("PaymentTerms", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Телефонен номер.
+        /// </summary>
+        public static string PhoneNumber {
+            get {
+                return ResourceManager.GetString("PhoneNumber", resourceCulture);
             }
         }
         
@@ -173,6 +389,78 @@ namespace RealEstateSystem.Common {
         public static string PropertyName {
             get {
                 return ResourceManager.GetString("PropertyName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Име на представителство.
+        /// </summary>
+        public static string RepresentativeOfficeName {
+            get {
+                return ResourceManager.GetString("RepresentativeOfficeName", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Запази промените.
+        /// </summary>
+        public static string SaveChanges {
+            get {
+                return ResourceManager.GetString("SaveChanges", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Депозит.
+        /// </summary>
+        public static string SecurityDeposit {
+            get {
+                return ResourceManager.GetString("SecurityDeposit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Вид на договор.
+        /// </summary>
+        public static string SelectContractType {
+            get {
+                return ResourceManager.GetString("SelectContractType", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Избери имот.
+        /// </summary>
+        public static string SelectProperty {
+            get {
+                return ResourceManager.GetString("SelectProperty", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Начална дата.
+        /// </summary>
+        public static string StartDate {
+            get {
+                return ResourceManager.GetString("StartDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to ЕИК.
+        /// </summary>
+        public static string UIC {
+            get {
+                return ResourceManager.GetString("UIC", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Отхвърли промените.
+        /// </summary>
+        public static string UndoChanges {
+            get {
+                return ResourceManager.GetString("UndoChanges", resourceCulture);
             }
         }
         

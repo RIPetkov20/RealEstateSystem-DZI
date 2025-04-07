@@ -60,6 +60,15 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Добави още снимки.
+        /// </summary>
+        public static string AddMoreImages {
+            get {
+                return ResourceManager.GetString("AddMoreImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Добави имот.
         /// </summary>
         public static string AddProperty {
@@ -92,6 +101,15 @@ namespace RealEstateSystem.Common {
         public static string Apartment {
             get {
                 return ResourceManager.GetString("Apartment", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Обратно към таблица с имоти.
+        /// </summary>
+        public static string BackToList {
+            get {
+                return ResourceManager.GetString("BackToList", resourceCulture);
             }
         }
         
@@ -188,6 +206,15 @@ namespace RealEstateSystem.Common {
         /// <summary>
         ///   Looks up a localized string similar to Изтрий.
         /// </summary>
+        public static string Delete {
+            get {
+                return ResourceManager.GetString("Delete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Изтрий.
+        /// </summary>
         public static string DeleteProperty {
             get {
                 return ResourceManager.GetString("DeleteProperty", resourceCulture);
@@ -209,6 +236,15 @@ namespace RealEstateSystem.Common {
         public static string EditPropertyDetailsTitle {
             get {
                 return ResourceManager.GetString("EditPropertyDetailsTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Качени снимки.
+        /// </summary>
+        public static string ExistingImages {
+            get {
+                return ResourceManager.GetString("ExistingImages", resourceCulture);
             }
         }
         
@@ -357,11 +393,11 @@ namespace RealEstateSystem.Common {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Изображение на имота.
+        ///   Looks up a localized string similar to Снимки на имота.
         /// </summary>
-        public static string PropertyImage {
+        public static string PropertyImages {
             get {
-                return ResourceManager.GetString("PropertyImage", resourceCulture);
+                return ResourceManager.GetString("PropertyImages", resourceCulture);
             }
         }
         
