@@ -249,8 +249,8 @@ Layout = "_Layout";
         // Function to replace dots with commas in latitude & longitude
         function updateHiddenInputs(lat, lng) {
             // Ensure the correct decimal format for ASP.NET
-            const formattedLat = lat.toString().replace('.', ',');
-            const formattedLng = lng.toString().replace('.', ',');
+            const formattedLat = lat.toString().replace(',', '.');
+            const formattedLng = lng.toString().replace(',', '.');
 
             document.getElementById("latitude").value = formattedLat;
             document.getElementById("longitude").value = formattedLng;

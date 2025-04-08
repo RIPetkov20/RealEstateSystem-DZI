@@ -21,9 +21,7 @@ public class RealEstateDbContext : IdentityDbContext<ApplicationUser, Applicatio
     public DbSet<DegreeOfCompletion> DegreesOfCompletion { get; set; }
     public DbSet<Floor> Floors { get; set; }
     public DbSet<PropertyImage> PropertyImages { get; set; }
-    public DbSet<ContractStatus> ContractStatuses { get; set; }
     public DbSet<ContractType> ContractTypes { get; set; }
-    public DbSet<PartyType> PartyTypes { get; set; }
     public DbSet<Client> Clients { get; set; }
     public DbSet<LandlordOrSeller> LandlordOrSellers { get; set; }
     public DbSet<PropertyStatus> PropertyStatuses { get; set; }
