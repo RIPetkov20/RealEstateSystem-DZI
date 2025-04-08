@@ -334,8 +334,8 @@ Layout = "_Layout";
 
         // Function to replace dots with commas before saving
         function updateHiddenInputs(lat, lng) {
-            const formattedLat = lat.toString().replace('.', ',');
-            const formattedLng = lng.toString().replace('.', ',');
+            const formattedLat = lat.toString().replace(',', '.');
+            const formattedLng = lng.toString().replace(',', '.');
 
             document.getElementById("latitude").value = formattedLat;
             document.getElementById("longitude").value = formattedLng;

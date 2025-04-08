@@ -1,11 +1,4 @@
-namespace RealEstateSystem.Services.Tests.Management;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Security.Claims;
-using System.Threading.Tasks;
-using Essentials.Results;
 using FluentAssertions;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -13,8 +6,9 @@ using Microsoft.EntityFrameworkCore;
 using Moq;
 using RealEstateSystem.Data;
 using RealEstateSystem.Services.Property.Internal;
-using RealEstateSystem.Services.Property.Models;
 using Xunit;
+
+namespace RealEstateSystem.Services.Tests.PropertyManagement;
 
 public class PropertyServiceTests
 {
@@ -33,8 +27,8 @@ public class PropertyServiceTests
         // Assert
         result.Should().NotBeNull();
         result.Should().HaveCount(2);
-        result.ElementAt(0).Name.Should().Be("Test Property 1");
-        result.ElementAt(1).Name.Should().Be("Test Property 2");
+        result.ElementAt(0).Name.Should().Be("Тестов имот 2");
+        result.ElementAt(1).Name.Should().Be("Тестов имот 1");
     }
 
     [Fact]
@@ -65,7 +59,7 @@ public class PropertyServiceTests
         // Assert
         result.Should().NotBeNull();
         result!.Id.Should().Be(1);
-        result.Name.Should().Be("Test Property 1");
+        result.Name.Should().Be("Тестов имот 1");
         result.Space.Should().Be(100);
         result.Price.Should().Be(200000);
     }
@@ -90,9 +84,9 @@ public class PropertyServiceTests
         // Arrange
         var dbContext = TestHelpers.CreateDbContext();
         dbContext.PropertyTypes.AddRange(
-            new Data.PropertyType { Id = 1, Name = "Apartment" },
-            new Data.PropertyType { Id = 2, Name = "House" },
-            new Data.PropertyType { Id = 3, Name = "Office" }
+            new Data.PropertyType { Id = 1, Name = "Апартамент" },
+            new Data.PropertyType { Id = 2, Name = "Къща" },
+            new Data.PropertyType { Id = 3, Name = "Офис" }
         );
         await dbContext.SaveChangesAsync();
 
@@ -104,7 +98,7 @@ public class PropertyServiceTests
         // Assert
         result.Should().NotBeNull();
         result.Should().HaveCount(3);
-        result.Select(pt => pt.Name).Should().Contain(new[] { "Apartment", "House", "Office" });
+        result.Select(pt => pt.Name).Should().Contain(new[] { "Апартамент", "Къща", "Офис" });
     }
 
     [Fact]
@@ -116,7 +110,7 @@ public class PropertyServiceTests
 
         var propertyModel = new RealEstateSystem.Services.Property.Models.Property
         {
-            Name = "New Property",
+            Name = "Нов имот",
             Space = 150,
             ConstructionTypeId = 1,
             YearOfConstruction = 2020,
@@ -125,12 +119,12 @@ public class PropertyServiceTests
             FloorNumber = 3,
             Yard = 0,
             AreaId = 1,
-            Description = "Test description",
+            Description = "Тестово описание",
             PropertyTypeId = 1,
-            Location = "Test location",
+            Location = "Тестово местоположение",
             LocationLat = 42.6977M,
             LocationLng = 23.3219M,
-            Owner = "Test Owner",
+            Owner = "Тестов собственик",
             Price = 250000,
             IsForSale = true,
             IsForRent = false
@@ -140,14 +134,14 @@ public class PropertyServiceTests
         await service.AddPropertyAsync(propertyModel, null);
 
         // Assert
-        var addedProperty = await dbContext.Properties.FirstOrDefaultAsync(p => p.Name == "New Property");
+        var addedProperty = await dbContext.Properties.FirstOrDefaultAsync(p => p.Name == "Нов имот");
         addedProperty.Should().NotBeNull();
-        addedProperty!.Name.Should().Be("New Property");
+        addedProperty!.Name.Should().Be("Нов имот");
         addedProperty.Space.Should().Be(150);
         addedProperty.Price.Should().Be(250000);
         addedProperty.IsForSale.Should().BeTrue();
         addedProperty.IsForRent.Should().BeFalse();
-        addedProperty.PropertyStatusId.Should().Be(4); // Status for "For Sale"
+        addedProperty.PropertyStatusId.Should().Be(4); // Status for "За продажба"
         addedProperty.UserId.Should().Be(_testUserId);
     }
 
@@ -161,7 +155,7 @@ public class PropertyServiceTests
         var propertyToUpdate = new RealEstateSystem.Services.Property.Models.Property
         {
             Id = 1,
-            Name = "Updated Property",
+            Name = "Обновен имот",
             Space = 120,
             Price = 220000,
             IsForRent = true,
@@ -174,12 +168,12 @@ public class PropertyServiceTests
         // Assert
         var updatedProperty = await dbContext.Properties.FindAsync(1);
         updatedProperty.Should().NotBeNull();
-        updatedProperty!.Name.Should().Be("Updated Property");
+        updatedProperty!.Name.Should().Be("Обновен имот");
         updatedProperty.Space.Should().Be(120);
         updatedProperty.Price.Should().Be(220000);
         updatedProperty.IsForRent.Should().BeTrue();
         updatedProperty.IsForSale.Should().BeFalse();
-        updatedProperty.PropertyStatusId.Should().Be(5); // Status for "For Rent"
+        updatedProperty.PropertyStatusId.Should().Be(5); // Status for "Под наем"
     }
 
     [Fact]
@@ -226,19 +220,19 @@ public class PropertyServiceTests
         // Assert
         result.Should().NotBeNull();
         result.Should().HaveCount(2);
-        result.Select(p => p.Name).Should().Contain(new[] { "Test Property 1", "Test Property 2" });
+        result.Select(p => p.Name).Should().Contain(new[] { "Тестов имот 1", "Тестов имот 2" });
     }
 
     private RealEstateDbContext SetupDbContextWithTestData()
     {
         var dbContext = TestHelpers.CreateDbContext();
 
-        var propertyType = new Data.PropertyType { Id = 1, Name = "Apartment" };
-        var constructionType = new Data.ConstructionType { Id = 1, Name = "Brick" };
-        var degreeOfCompletion = new Data.DegreeOfCompletion { Id = 1, Name = "Completed" };
-        var floor = new Data.Floor { Id = 1, Name = "First Floor" };
-        var area = new Data.Area { Id = 1, Name = "Downtown" };
-        var propertyStatus = new Data.PropertyStatus { Id = 1, Name = "Active" };
+        var propertyType = new Data.PropertyType { Id = 1, Name = "Апартамент" };
+        var constructionType = new Data.ConstructionType { Id = 1, Name = "Тухла" };
+        var degreeOfCompletion = new Data.DegreeOfCompletion { Id = 1, Name = "Завършен" };
+        var floor = new Data.Floor { Id = 1, Name = "Първи етаж" };
+        var area = new Data.Area { Id = 1, Name = "Център" };
+        var propertyStatus = new Data.PropertyStatus { Id = 1, Name = "Активен" };
 
         dbContext.PropertyTypes.Add(propertyType);
         dbContext.ConstructionTypes.Add(constructionType);
@@ -246,15 +240,15 @@ public class PropertyServiceTests
         dbContext.Floors.Add(floor);
         dbContext.Areas.Add(area);
         dbContext.PropertyStatuses.Add(propertyStatus);
-        dbContext.PropertyStatuses.Add(new Data.PropertyStatus { Id = 4, Name = "For Sale" });
-        dbContext.PropertyStatuses.Add(new Data.PropertyStatus { Id = 5, Name = "For Rent" });
+        dbContext.PropertyStatuses.Add(new Data.PropertyStatus { Id = 4, Name = "За продажба" });
+        dbContext.PropertyStatuses.Add(new Data.PropertyStatus { Id = 5, Name = "Под наем" });
 
         dbContext.Properties.AddRange(
             new Data.Property
             {
                 Id = 1,
                 UserId = _testUserId,
-                Name = "Test Property 1",
+                Name = "Тестов имот 1",
                 Space = 100,
                 ConstructionTypeId = 1,
                 YearOfConstruction = 2010,
@@ -263,12 +257,12 @@ public class PropertyServiceTests
                 FloorNumber = 2,
                 Yard = 0,
                 AreaId = 1,
-                Description = "Description 1",
+                Description = "Описание 1",
                 PropertyTypeId = 1,
-                Location = "Location 1",
+                Location = "Местоположение 1",
                 LocationLat = 42.6977M,
                 LocationLng = 23.3219M,
-                Owner = "Owner 1",
+                Owner = "Собственик 1",
                 Price = 200000,
                 IsForSale = true,
                 IsForRent = false,
@@ -279,7 +273,7 @@ public class PropertyServiceTests
                     {
                         Id = 1,
                         PropertyId = 1,
-                        ImagePath = "test_image1.jpg"
+                        ImagePath = "тестово_изображение1.jpg"
                     }
                 }
             },
@@ -287,7 +281,7 @@ public class PropertyServiceTests
             {
                 Id = 2,
                 UserId = _testUserId,
-                Name = "Test Property 2",
+                Name = "Тестов имот 2",
                 Space = 150,
                 ConstructionTypeId = 1,
                 YearOfConstruction = 2015,
@@ -296,12 +290,12 @@ public class PropertyServiceTests
                 FloorNumber = 1,
                 Yard = 50,
                 AreaId = 1,
-                Description = "Description 2",
+                Description = "Описание 2",
                 PropertyTypeId = 1,
-                Location = "Location 2",
+                Location = "Местоположение 2",
                 LocationLat = 42.6977M,
                 LocationLng = 23.3219M,
-                Owner = "Owner 2",
+                Owner = "Собственик 2",
                 Price = 300000,
                 IsForSale = true,
                 IsForRent = false,
