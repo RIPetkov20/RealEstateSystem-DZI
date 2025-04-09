@@ -21,13 +21,9 @@ public class ContractDetailsViewModel
 
     public string? ContractTypeName { get; set; }
 
-    [DisplayFormat(DataFormatString = "{0:C}")]
     public decimal? MonthlyRent { get; set; }
 
-    [DisplayFormat(DataFormatString = "{0:C}")]
     public decimal? SecurityDeposit { get; set; }
-
-    [DisplayFormat(DataFormatString = "{0:C}")]
     public decimal FinalPriceOrRent { get; set; }
 
     public string? PaymentTerms { get; set; }

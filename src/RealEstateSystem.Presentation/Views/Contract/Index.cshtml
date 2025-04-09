@@ -1,7 +1,7 @@
 @model RealEstateSystem.Presentation.Models.ContractListViewModel
 
 @{
-ViewData["Title"] = @Contracts.ContractsTitle;
+    ViewData["Title"] = @Contracts.ContractsTitle;
 }
 
 <head>
@@ -44,7 +44,7 @@ ViewData["Title"] = @Contracts.ContractsTitle;
                     </tr>
                     </thead>
                     <tbody>
-                    
+
                     @foreach (var item in Model.Contracts)
                     {
                         <tr>
@@ -53,7 +53,7 @@ ViewData["Title"] = @Contracts.ContractsTitle;
                             <td>@(item.ExpiryDate.HasValue ? item.ExpiryDate.Value.ToString("d") : "N/A")</td>
                             <td>@Html.DisplayFor(modelItem => item.ContractTypeName)</td>
                             <td>@Html.DisplayFor(modelItem => item.ClientName)</td>
-                            <td>@item.FinalPriceOrRent.ToString("C")</td>
+                            <td>@item.FinalPriceOrRent €</td>
                             <td>
                                 <div class="action-buttons d-flex gap-2">
                                     <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-icon text-primary flex-end" data-bs-toggle="tooltip" aria-label="Details" data-bs-original-title="@Contracts.ViewContractDetails">
@@ -121,12 +121,12 @@ ViewData["Title"] = @Contracts.ContractsTitle;
 
                     @if (Model.PagingInfo != null)
                     {
-                    for (int i = 1; i <= Model.PagingInfo.TotalPages; i++)
-                    {
-                    <li class="page-item @(i == Model.PagingInfo.CurrentPage ? "active" : "")">
-                        <a class="page-link" href="?page=@i">@i</a>
-                    </li>
-                    }
+                        for (int i = 1; i <= Model.PagingInfo.TotalPages; i++)
+                        {
+                            <li class="page-item @(i == Model.PagingInfo.CurrentPage ? "active" : "")">
+                                <a class="page-link" href="?page=@i">@i</a>
+                            </li>
+                        }
                     }
 
                     <li class="page-item @(Model.PagingInfo != null && Model.PagingInfo.CurrentPage == Model.PagingInfo.TotalPages ? "disabled" : "")">
@@ -143,44 +143,44 @@ ViewData["Title"] = @Contracts.ContractsTitle;
 
 @section Scripts {
     <script>
-    $(".delete-contract-btn").on("click", function () {
-        const contractId = $(this).data("id");
-        Swal.fire({
-            title: "Сигурни ли сте?",
-            text: "Наистина ли искате да изтриете този договор",
-            icon: "question",
-            showCancelButton: true,
-            confirmButtonColor: "#3a57e8",
-            cancelButtonColor: "#c03221",
-            confirmButtonText: "Да",
-            cancelButtonText: "Не",
-        }).then((result) => {
-            if (result.isConfirmed) {
-                fetch(`${contractId}`, {
-                    method: "DELETE",
-                })
-                    .then(r => r.json().then(result => {
-                        if (result.succeeded) {
-                            Swal.fire({
-                                title: "Изтрит!",
-                                text: "Договорът беше изтрит.",
-                                icon: "success",
-                                confirmButtonColor: "#3a57e8",
-                            }).then(() => {
-                                window.location.reload();
-                            });
-                        } else {
-                            Swal.fire({
-                                title: "Грешка!",
-                                text: "Нещо се обърка.",
-                                icon: "error",
-                                confirmButtonColor: "#c03221",
-                            });
-                        }
-                    }));
-            }
+        $(".delete-contract-btn").on("click", function () {
+            const contractId = $(this).data("id");
+            Swal.fire({
+                title: "Сигурни ли сте?",
+                text: "Наистина ли искате да изтриете този договор",
+                icon: "question",
+                showCancelButton: true,
+                confirmButtonColor: "#3a57e8",
+                cancelButtonColor: "#c03221",
+                confirmButtonText: "Да",
+                cancelButtonText: "Не",
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    fetch(`${contractId}`, {
+                        method: "DELETE",
+                    })
+                        .then(r => r.json().then(result => {
+                            if (result.succeeded) {
+                                Swal.fire({
+                                    title: "Изтрит!",
+                                    text: "Договорът беше изтрит.",
+                                    icon: "success",
+                                    confirmButtonColor: "#3a57e8",
+                                }).then(() => {
+                                    window.location.reload();
+                                });
+                            } else {
+                                Swal.fire({
+                                    title: "Грешка!",
+                                    text: "Нещо се обърка.",
+                                    icon: "error",
+                                    confirmButtonColor: "#c03221",
+                                });
+                            }
+                        }));
+                }
+            });
         });
-    });
-    
-</script>
+
+    </script>
 }
