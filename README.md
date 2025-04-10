@@ -74,7 +74,7 @@
    git clone https://github.com/yourusername/RealEstateSystem.git
 2. **Конфигурация на базата данни с LocalDB**
 Проектът е предварително зададен за свързване с инстанцията LocalDB в SSMS.
-Ако не е свързан, за да осъществите достъп до базата данни, отворете файла `appsettings.json` в проекта `RealEstateSystem.Presentation` и актуализирайте секцията `ConnectionStrings` със следния пример за инстанцията LocalDB в SSMS: "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=RealEstateSystemDB;Trusted_Connection=True;MultipleActiveResultSets=true". Ако машината, на която се клонира проекта използва друг сървър напишете неговото име вместо "(localdb)\\MSSQLLocalDB".
+Ако не е свързан, за да осъществите достъп до базата данни, отворете файла `appsettings.json` в проекта `RealEstateSystem.Presentation` и актуализирайте секцията `ConnectionStrings` със следния пример за инстанцията LocalDB в SSMS: "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=RealEstateSystemDB;Trusted_Connection=True;MultipleActiveResultSets=true". Ако машината, на която се клонира проекта използва друг сървър напишете неговото име вместо "(localdb)\\MSSQLLocalDB". За стартиране на интеграционните тестове трябва да се изпълнят същите действия и за файла "appsettings.Test.json".
  
 3. **Стартиране на проекта**
 Ако сте задали правилният сървър във файла `appsettings.json` значи сте гототви да стартирате приложението. Няма нужда от обновяване на базата данни, за да се приложи последната миграция понеже файлът `AppPreparation.cs` го прави автоматично.
