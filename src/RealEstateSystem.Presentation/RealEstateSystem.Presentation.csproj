@@ -105,6 +105,11 @@
       <_ContentIncludedByDefault Remove="wwwroot\images\dashboard\top-header4.png" />
       <_ContentIncludedByDefault Remove="wwwroot\images\dashboard\top-header5.png" />
       <_ContentIncludedByDefault Remove="wwwroot\images\dashboard\top-image.jpg" />
+      <_ContentIncludedByDefault Remove="wwwroot\vendor\flatpickr\dist\flatpickr.min.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\vendor\flatpickr\dist\flatpickr.min.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\vendor\lodash\lodash.min.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\vendor\swiperSlider\swiper-bundle.min.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\vendor\swiperSlider\swiper-bundle.min.js" />
     </ItemGroup>
 
     <ItemGroup>

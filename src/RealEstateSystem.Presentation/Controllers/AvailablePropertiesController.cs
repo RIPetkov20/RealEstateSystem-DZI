@@ -250,8 +250,8 @@ public class AvailablePropertiesController : Controller
 
             await this.inquiryService.CreateAsync(inquiryModel);
 
-            this.TempData["MessageText"] = "Your inquiry has been sent successfully!";
-            this.TempData["MessageVariant"] = "success";
+            //this.TempData["MessageText"] = "Your inquiry has been sent successfully!";
+            //this.TempData["MessageVariant"] = "success";
             return this.RedirectToAction(nameof(this.Index));
         }
         catch (Exception ex)

@@ -45,12 +45,12 @@ ViewData["Title"] = @Contracts.CreateContractTitle;
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label asp-for="StartDate" class="control-label fw-bold text-primary">@Contracts.StartDate</label>
+                            <label asp-for="StartDate" class="control-label fw-bold text-primary">@Contracts.StartDate<span class="text-danger">*</span></label>
                             <input asp-for="StartDate" class="form-control" type="date" />
                             <span asp-validation-for="StartDate" class="text-danger"></span>
                         </div>
                         <div class="form-group">
-                            <label asp-for="ExpiryDate" class="control-label fw-bold text-primary">@Contracts.ExpiryDate</label>
+                            <label asp-for="ExpiryDate" class="control-label fw-bold text-primary">@Contracts.ExpiryDate<span class="text-danger">*</span></label>
                             <input asp-for="ExpiryDate" class="form-control" type="date" />
                             <span asp-validation-for="ExpiryDate" class="text-danger"></span>
                         </div>
@@ -65,14 +65,14 @@ ViewData["Title"] = @Contracts.CreateContractTitle;
                 <div class="row" id="rentalFields">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label asp-for="MonthlyRent" class="control-label fw-bold text-primary">@Contracts.MonthlyRent</label>
+                            <label asp-for="MonthlyRent" class="control-label fw-bold text-primary">@Contracts.MonthlyRent<span class="text-danger">*</span></label>
                             <input asp-for="MonthlyRent" class="form-control" type="number" step="0.01" />
                             <span asp-validation-for="MonthlyRent" class="text-danger"></span>
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label asp-for="SecurityDeposit" class="control-label fw-bold text-primary">@Contracts.SecurityDeposit</label>
+                            <label asp-for="SecurityDeposit" class="control-label fw-bold text-primary">@Contracts.SecurityDeposit<span class="text-danger">*</span></label>
                             <input asp-for="SecurityDeposit" class="form-control" type="number" step="0.01" />
                             <span asp-validation-for="SecurityDeposit" class="text-danger"></span>
                         </div>
@@ -80,7 +80,7 @@ ViewData["Title"] = @Contracts.CreateContractTitle;
                 </div>
 
                 <div class="form-group">
-                    <label asp-for="PaymentMethodId" class="control-label fw-bold text-primary">@Contracts.PaymentMethod</label>
+                    <label asp-for="PaymentMethodId" class="control-label fw-bold text-primary">@Contracts.PaymentMethod<span class="text-danger">*</span></label>
                     <select asp-for="PaymentMethodId" class="form-control" asp-items="ViewBag.PaymentMethodId">
                         <option value="">@Contracts.ChoosePaymentMethod</option>
                     </select>
@@ -88,7 +88,7 @@ ViewData["Title"] = @Contracts.CreateContractTitle;
                 </div>
                 
                 <div class="form-group">
-                    <label asp-for="PaymentTerms" class="control-label fw-bold text-primary">@Contracts.PaymentTerms</label>
+                    <label asp-for="PaymentTerms" class="control-label fw-bold text-primary">@Contracts.PaymentTerms<span class="text-danger">*</span></label>
                     <textarea asp-for="PaymentTerms" class="form-control" rows="3"></textarea>
                     <span asp-validation-for="PaymentTerms" class="text-danger"></span>
                 </div>

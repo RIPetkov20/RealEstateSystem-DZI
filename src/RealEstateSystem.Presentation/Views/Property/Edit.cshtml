@@ -332,7 +332,7 @@ Layout = "_Layout";
 
         var marker = L.marker([lat, lng], { draggable: true }).addTo(map);
 
-        // Function to replace dots with commas before saving
+        // Function to replace commas with dots before saving
         function updateHiddenInputs(lat, lng) {
             const formattedLat = lat.toString().replace(',', '.');
             const formattedLng = lng.toString().replace(',', '.');
