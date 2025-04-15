@@ -90,7 +90,7 @@ Layout = "_Layout";
                                         <option value="@degreeOfCompletion.Id">@degreeOfCompletion.Name</option>
                                     }
                                 </select>
-                                <span class="text-danger text-small" asp-validation-for="ConstructionTypeId"></span>
+                                <span class="text-danger text-small" asp-validation-for="DegreeOfCompletionId"></span>
                             </div>
                         </div>
 
@@ -221,27 +221,6 @@ Layout = "_Layout";
                             <input type="text" asp-for="Location" class="form-control" id="locationInput" autocomplete="off" />
                         </div>
                         </div>
-                        <!-- Property Type -->
-                        @*<div class="mb-3">
-                            <label asp-for="Type" class="form-label fw-bold">@Properties.PropertyType</label>
-                            <select asp-for="Type" class="form-select">
-                                <option value="">@Properties.Select</option>
-                                <option value="@Properties.Apartment">@Properties.Apartment</option>
-                                <option value="@Properties.House">@Properties.House</option>
-                                <option value="@Properties.Office">@Properties.Office</option>
-                            </select>
-                            <span class="text-danger text-small" asp-validation-for="Type"></span>
-                        </div>*@
-
-                        <!-- Property Location -->
-                        @*<div class="mb-3">
-                            <label asp-for="Location" class="form-label fw-bold">@Properties.PropertyLocation</label>
-                            <input asp-for="Location" class="form-control" id="locationInput"/>
-                            <span class="text-danger text-small" asp-validation-for="Location"></span>
-                        </div>*@
-
-                        <!-- Property Rent/Sale Options -->
-                        
                         
                         <div id="map" style="height: 300px; margin-top: 10px;"></div>
 
