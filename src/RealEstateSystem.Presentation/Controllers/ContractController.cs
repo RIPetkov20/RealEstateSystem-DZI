@@ -12,12 +12,13 @@ using RealEstateSystem.Data;
 using RealEstateSystem.Presentation.Models;
 using RealEstateSystem.Services.Contract.Contract;
 using RealEstateSystem.Services.Contract.Models;
+using RealEstateSystem.Services.Identity.Constants;
 using RealEstateSystem.Services.PdfExport.Contract;
 using RealEstateSystem.Services.Property.Contract;
 
 namespace RealEstateSystem.Presentation.Controllers;
 
-[Authorize(AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
+[Authorize(Roles = nameof(DefaultRoles.PropertyManager), AuthenticationSchemes = CookieAuthenticationDefaults.AuthenticationScheme)]
 public class ContractController : Controller
 {
     private readonly IContractService contractService;
